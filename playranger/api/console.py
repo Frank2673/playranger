@@ -131,8 +131,21 @@ def _set_session_cookie(response: Response, token: str) -> None:
     )
 
 
+def _registration_allowed() -> bool:
+    """公开注册开关：PLAYRANGER_ALLOW_REGISTER=0 时仅允许首位用户注册。
+
+    部署指南要求首个账号成为管理员后即可关闭公开注册，避免陌生人占用实例。
+    """
+    raw = os.environ.get("PLAYRANGER_ALLOW_REGISTER", "1").strip().lower()
+    if raw in {"0", "false", "no", "off"}:
+        return not db.list_users()
+    return True
+
+
 @router.post("/auth/register")
 def register(req: RegisterRequest, response: Response) -> dict:
+    if not _registration_allowed():
+        raise HTTPException(status_code=403, detail="该实例已关闭公开注册")
     try:
         user, token = auth.register(req.username, req.password)
     except auth.AuthError as exc:
