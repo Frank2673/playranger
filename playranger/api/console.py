@@ -11,7 +11,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Query, Response
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -25,6 +25,9 @@ router = APIRouter(prefix="/api/console", tags=["console"])
 
 # ─── 鉴权 ───────────────────────────────────────────────────────
 
+SESSION_COOKIE = "pr_session"
+SESSION_MAX_AGE = 7 * 24 * 3600
+
 
 def _bearer(authorization: str | None) -> str | None:
     if not authorization:
@@ -35,8 +38,22 @@ def _bearer(authorization: str | None) -> str | None:
     return token.strip()
 
 
-def require_user(authorization: str | None = Header(default=None)) -> dict:
-    user = auth.authenticate(_bearer(authorization))
+def _session_token(authorization: str | None, session_cookie: str | None) -> str | None:
+    """Cookie 优先，Bearer 兜底。
+
+    魔搭创空间的反向代理会拦截 Authorization 头，浏览器端只能靠 Cookie；
+    本地/脚本调用仍可用 Bearer 头，两条通道并存以保持向后兼容。
+    """
+    if session_cookie and session_cookie.strip():
+        return session_cookie.strip()
+    return _bearer(authorization)
+
+
+def require_user(
+    authorization: str | None = Header(default=None),
+    pr_session: str | None = Cookie(default=None),
+) -> dict:
+    user = auth.authenticate(_session_token(authorization, pr_session))
     if user is None:
         raise HTTPException(status_code=401, detail="未登录或 Token 已过期")
     return user
@@ -103,28 +120,46 @@ class FixValidateRequest(BaseModel):
 # ─── 账号 ───────────────────────────────────────────────────────
 
 
+def _set_session_cookie(response: Response, token: str) -> None:
+    response.set_cookie(
+        SESSION_COOKIE,
+        token,
+        max_age=SESSION_MAX_AGE,
+        httponly=True,
+        samesite="lax",
+        path="/",
+    )
+
+
 @router.post("/auth/register")
-def register(req: RegisterRequest) -> dict:
+def register(req: RegisterRequest, response: Response) -> dict:
     try:
         user, token = auth.register(req.username, req.password)
     except auth.AuthError as exc:
         raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
     db.add_event(None, "info", f"新用户注册：{user['username']}（{user['role']}）")
+    _set_session_cookie(response, token)
     return {"token": token, "user": auth.public_user(user)}
 
 
 @router.post("/auth/login")
-def login(req: LoginRequest) -> dict:
+def login(req: LoginRequest, response: Response) -> dict:
     try:
         user, token = auth.login(req.username, req.password)
     except auth.AuthError as exc:
         raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
+    _set_session_cookie(response, token)
     return {"token": token, "user": user}
 
 
 @router.post("/auth/logout")
-def logout(authorization: str | None = Header(default=None)) -> dict:
-    auth.logout(_bearer(authorization))
+def logout(
+    response: Response,
+    authorization: str | None = Header(default=None),
+    pr_session: str | None = Cookie(default=None),
+) -> dict:
+    auth.logout(_session_token(authorization, pr_session))
+    response.delete_cookie(SESSION_COOKIE, path="/")
     return {"ok": True}
 
 

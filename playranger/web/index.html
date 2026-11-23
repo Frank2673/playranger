@@ -906,8 +906,8 @@
 
   async function api(path, options = {}) {
     const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
-    if (state.token) headers.Authorization = "Bearer " + state.token;
-    const resp = await fetch("/api/console" + path, Object.assign({}, options, { headers }));
+    // 会话走 HttpOnly Cookie：魔搭创空间的反向代理会拦截 Authorization 头
+    const resp = await fetch("/api/console" + path, Object.assign({}, options, { headers, credentials: "same-origin" }));
     let data = null;
     try { data = await resp.json(); } catch (_) { data = null; }
     if (resp.status === 401) {
@@ -1693,7 +1693,7 @@
   }
 
   async function refreshAll() {
-    if (!state.token || state.busy) return;
+    if (!state.user || state.busy) return;
     state.busy = true;
     try {
       const [systemData] = await Promise.all([api("/system"), refreshTasks(), refreshEvents()]);
@@ -1724,7 +1724,7 @@
   // ─── 初始化 ───
   async function boot() {
     setAuthMode("login");
-    if (!state.token) { showAuth(); return; }
+    // 会话由 HttpOnly Cookie 携带，localStorage 无 token 时也要尝试恢复会话
     try {
       const data = await api("/auth/me");
       state.user = data.user;

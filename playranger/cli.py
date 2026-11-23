@@ -683,6 +683,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     """主入口。"""
+    # Windows 控制台默认用 GBK/cp1252，打印中文会抛 UnicodeEncodeError。
+    # 统一改成 UTF-8 + replace，保证任何终端都能输出（不因编码崩溃）。
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            if hasattr(stream, "reconfigure"):
+                stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
     parser = build_parser()
     args = parser.parse_args(argv)
 
