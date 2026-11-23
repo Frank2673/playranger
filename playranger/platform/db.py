@@ -125,7 +125,15 @@ def connect() -> Iterator[sqlite3.Connection]:
     conn.row_factory = sqlite3.Row
     conn.isolation_level = None  # 手动事务，避免隐式 BEGIN 冲突
     try:
-        conn.execute("PRAGMA journal_mode=WAL")
+        # WAL 需要共享内存文件（-shm），在 NFS/网络盘（如魔搭 /mnt/workspace）上会
+        # 抛 sqlite3.OperationalError: disk I/O error。默认用 DELETE，单机可显式开 WAL。
+        journal = os.environ.get("PLAYRANGER_SQLITE_JOURNAL", "DELETE").strip().upper()
+        if journal not in {"DELETE", "TRUNCATE", "PERSIST", "MEMORY", "WAL", "OFF"}:
+            journal = "DELETE"
+        try:
+            conn.execute(f"PRAGMA journal_mode={journal}")
+        except sqlite3.OperationalError:
+            conn.execute("PRAGMA journal_mode=DELETE")
         conn.execute("PRAGMA foreign_keys=ON")
         conn.execute("PRAGMA busy_timeout=10000")
         key = str(path)
