@@ -20,7 +20,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple \
+    PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ \
     PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
     PLAYRANGER_DB_PATH=/mnt/workspace/data/platform.db \
     PLAYRANGER_TASKS_DIR=/mnt/workspace/data/tasks \
@@ -40,16 +40,23 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # 先装依赖，利用镜像层缓存
+# pip 源三级回退：阿里云镜像 → 清华镜像 → 官方源（镜像源偶发返回空列表会导致构建失败）
 COPY requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt \
-    && pip install --no-cache-dir pillow
+RUN pip install --no-cache-dir -r /app/requirements.txt -i https://mirrors.aliyun.com/pypi/simple/ \
+    || pip install --no-cache-dir -r /app/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple \
+    || pip install --no-cache-dir -r /app/requirements.txt
+RUN pip install --no-cache-dir pillow -i https://mirrors.aliyun.com/pypi/simple/ \
+    || pip install --no-cache-dir pillow -i https://pypi.tuna.tsinghua.edu.cn/simple \
+    || pip install --no-cache-dir pillow
 
 # 再复制源码
 COPY pyproject.toml README.md LICENSE /app/
 COPY playranger/ /app/playranger/
 COPY examples/ /app/examples/
 
-RUN pip install --no-cache-dir -e /app
+RUN pip install --no-cache-dir -e /app -i https://mirrors.aliyun.com/pypi/simple/ \
+    || pip install --no-cache-dir -e /app -i https://pypi.tuna.tsinghua.edu.cn/simple \
+    || pip install --no-cache-dir -e /app
 
 # 健康检查：确认 API 起来
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
