@@ -337,7 +337,7 @@ def retry_task(task_id: str, user: dict = Depends(require_user)) -> dict:
     return {"task": _public_task(new_task)}
 
 
-@router.get("/tasks/{task_id}/artifacts/{name}")
+@router.get("/tasks/{task_id}/artifacts/{name:path}")
 def get_artifact(task_id: str, name: str, user: dict = Depends(require_user)):
     task = _load_task(task_id, user)
     out_dir = Path(task.get("output_dir") or task_output_dir(task["id"])).resolve()

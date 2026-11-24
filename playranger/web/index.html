@@ -381,6 +381,39 @@
   .b-ok { background: rgba(45, 212, 167, 0.12); color: var(--green); }
   .b-fail { background: rgba(239, 68, 68, 0.12); color: var(--red-2); }
   .b-corr { background: rgba(245, 158, 11, 0.12); color: var(--yellow-2); }
+  .step-row { cursor: pointer; }
+  .step-row.active { background: rgba(255, 152, 89, 0.10); box-shadow: inset 2px 0 0 var(--accent-2); }
+
+  /* ─── 试玩回放 ─── */
+  .replay-panel {
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    margin-top: 12px; background: linear-gradient(180deg, #111722, #0f141d);
+  }
+  .replay-ctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .replay-ctl .btn.small { padding: 5px 10px; }
+  .replay-ctl select {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 7px; padding: 4px 6px; font-size: 12px;
+  }
+  .replay-pos { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-left: auto; }
+  .replay-frame { display: grid; grid-template-columns: 1fr 240px; gap: 12px; margin-top: 10px; }
+  .replay-meta { font-size: 12.5px; line-height: 1.7; color: var(--muted); overflow: hidden; }
+  .replay-meta .act { font-family: var(--mono); color: var(--accent-2); font-size: 12px; }
+  .replay-shot {
+    border: 1px solid var(--line); border-radius: 9px; background: #080c12;
+    min-height: 120px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .replay-shot img { width: 100%; height: auto; display: block; }
+  .replay-shot .shot-note { color: var(--muted); font-size: 11.5px; padding: 20px 12px; text-align: center; }
+  .replay-steps { display: flex; gap: 4px; margin-top: 10px; overflow-x: auto; padding-bottom: 3px; }
+  .replay-dot {
+    flex: 0 0 auto; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--muted);
+    font-family: var(--mono); font-size: 10px; cursor: pointer;
+  }
+  .replay-dot.ok { color: var(--green); }
+  .replay-dot.fail { color: var(--red-2); }
+  .replay-dot.active { border-color: var(--accent-2); color: var(--text); background: rgba(255, 152, 89, 0.14); }
 
   /* ─── Bug 卡片 ─── */
   .bug-card {
@@ -419,6 +452,35 @@
   }
   .fix-result.ok { color: var(--green); }
   .fix-result.bad { color: var(--red-2); }
+
+  /* ─── 修复工单 ─── */
+  .fix-ticket {
+    border: 1px dashed rgba(70, 90, 120, 0.55); border-radius: 9px;
+    padding: 10px 12px; margin-top: 10px; background: rgba(13, 18, 27, 0.6);
+  }
+  .fix-ticket-head { display: flex; align-items: center; gap: 8px; }
+  .fix-badge {
+    font-size: 10px; padding: 3px 8px; border-radius: 5px;
+    font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
+    background: rgba(148, 163, 184, 0.14); color: var(--muted);
+  }
+  .fix-ready { background: rgba(59, 130, 246, 0.14); color: var(--blue-2); }
+  .fix-validated { background: rgba(245, 158, 11, 0.16); color: var(--yellow-2); }
+  .fix-applied { background: rgba(59, 130, 246, 0.18); color: var(--blue-2); }
+  .fix-passed { background: rgba(45, 212, 167, 0.14); color: var(--green); }
+  .fix-failed { background: rgba(239, 68, 68, 0.16); color: var(--red-2); }
+  .fix-ts { font-size: 11px; color: #586579; font-family: var(--mono); }
+  .fix-cmd {
+    width: 100%; margin-top: 8px; padding: 8px 10px;
+    background: #080c12; color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; font-family: var(--mono); font-size: 11.5px;
+  }
+  .fix-cmd:focus { outline: none; border-color: var(--accent); }
+  .fix-steps { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+  .fix-line { font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; color: var(--muted); }
+  .fix-line time { font-family: var(--mono); font-size: 10.5px; color: #586579; margin-right: 8px; }
+  .fix-line.ok { color: var(--green); }
+  .fix-line.bad { color: var(--red-2); }
 
   /* ─── 事件流 ─── */
   .events {
@@ -1221,7 +1283,12 @@
     busy: false,
     poll: null,
     fixRoot: localStorage.getItem("pr_fix_root") || "",
+    fixOrders: {}, // 修复工单持久状态（键：taskId::bugId）
+    fixBusy: null, // 正在执行的工单键，用于防重复提交
     trendHistory: [], // 历史任务状态快照
+    // 试玩回放：位置与播放状态放这里，轮询重渲染后可恢复
+    replay: { taskId: null, idx: -1, playing: false, speed: 1, ticker: null, lastTick: 0, seek: null },
+    replayShots: {}, // 截图缓存：taskId::stepNo -> { url, promise }
   };
 
   function esc(text) {
@@ -1256,6 +1323,86 @@
     }
     return data;
   }
+
+  // ─── 修复工单状态（持久化，避免轮询重渲染丢失） ───
+  const FIX_STAGE_LABEL = {
+    none: "无方案", ready: "待校验", validated: "校验通过",
+    applied: "沙箱已应用", passed: "回归通过", failed: "失败",
+  };
+
+  function clock() {
+    return new Date().toTimeString().slice(0, 8);
+  }
+
+  function logLine(level, text) {
+    return { t: clock(), level: level, text: String(text || "") };
+  }
+
+  function fixOrderKey(taskId, bug, index) {
+    return String(taskId) + "::" + String((bug && bug.bug_id) || ("bug-" + index));
+  }
+
+  function loadFixOrders() {
+    try {
+      const raw = JSON.parse(localStorage.getItem("pr_fix_orders") || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveFixOrders() {
+    try {
+      localStorage.setItem("pr_fix_orders", JSON.stringify(state.fixOrders));
+    } catch (_) { /* 配额或隐私模式受限时忽略，内存状态仍有效 */ }
+  }
+
+  function patchFixOrder(key, fields, logs) {
+    const prev = state.fixOrders[key] || { log: [] };
+    const next = Object.assign({}, prev, fields || {});
+    if (logs) next.log = (prev.log || []).concat(Array.isArray(logs) ? logs : [logs]);
+    else next.log = prev.log || [];
+    next.updatedAt = clock();
+    state.fixOrders[key] = next;
+    saveFixOrders();
+    return next;
+  }
+
+  function renderFixTicket(task, bug, index) {
+    const patch = (bug.fix_plan || {}).patch || "";
+    const key = fixOrderKey(task.id, bug, index);
+    const order = state.fixOrders[key] || null;
+    const stage = patch ? ((order && order.stage) || "ready") : "none";
+    const cmd = (order && order.cmd) || "";
+    const busy = state.fixBusy === key;
+
+    const head = '<div class="fix-ticket-head">' +
+      '<span class="fix-badge fix-' + esc(stage) + '">' + esc(FIX_STAGE_LABEL[stage] || stage) + "</span>" +
+      (order && order.updatedAt ? '<span class="fix-ts">更新于 ' + esc(order.updatedAt) + "</span>" : "") +
+      "</div>";
+
+    const logHtml = order && order.log && order.log.length
+      ? '<div class="fix-steps">' + order.log.map((line) =>
+          '<div class="fix-line ' + esc(line.level) + '"><time>' + esc(line.t) + "</time>" + esc(line.text) + "</div>"
+        ).join("") + "</div>"
+      : "";
+
+    const body = patch
+      ? '<div class="patch-box">' + esc(patch) + "</div>" +
+        '<input class="fix-cmd" data-order-key="' + esc(key) + '" value="' + esc(cmd) +
+          '" placeholder="回归测试命令（如 pytest -q），留空则只应用不测" spellcheck="false" />' +
+        '<div class="btn-row">' +
+          '<button class="btn small" data-fix="validate" data-index="' + index + '"' + (busy ? " disabled" : "") + ">校验 patch</button>" +
+          '<button class="btn small" data-fix="verify" data-index="' + index + '"' + (busy ? " disabled" : "") + ">沙箱应用</button>" +
+          '<button class="btn small" data-fix="loop" data-index="' + index + '"' + (busy ? " disabled" : "") + ">一键闭环</button>" +
+          '<button class="btn small ghost" data-fix="reset" data-index="' + index + '"' + (busy ? " disabled" : "") + ">重置工单</button>" +
+        "</div>"
+      : '<div class="bug-desc">该缺陷暂未生成 patch（可能缺少源码根目录，或规则未覆盖）。</div>';
+
+    return '<div class="fix-ticket" data-order-key="' + esc(key) + '">' + head + body + logHtml + "</div>";
+  }
+
+  state.fixOrders = loadFixOrders();
 
   // ─── 视图切换 ───
   function showView(name) {
@@ -1843,9 +1990,10 @@
   });
 
   // 统一的“打开任务”入口：供任务列表、最近任务卡片、3D 数据场复用
-  async function openTask(id) {
+  async function openTask(id, seekStep) {
     if (!id) return;
     state.selectedId = String(id);
+    if (seekStep !== undefined && seekStep !== null && seekStep !== "") state.replay.seek = Number(seekStep);
     showView("tasks");
     renderTasks();
     await refreshDetail(true);
@@ -1860,10 +2008,213 @@
     return state.tasks.find((task) => task.id === state.selectedId) || null;
   }
 
+  // ─── 试玩回放 ───
+  function clearReplayShots() {
+    Object.keys(state.replayShots).forEach((key) => {
+      const entry = state.replayShots[key];
+      if (entry && entry.url) URL.revokeObjectURL(entry.url);
+    });
+    state.replayShots = {};
+  }
+
+  function stopReplay() {
+    state.replay.playing = false;
+    if (state.replay.ticker) {
+      clearInterval(state.replay.ticker);
+      state.replay.ticker = null;
+    }
+  }
+
+  // 轮询刷新详情后同步回放位置：切任务重置、外部 seek 定位、任务未变时跟随新增步骤
+  function syncReplay(prevLen, steps) {
+    state.steps = steps || [];
+    const taskId = state.selectedId;
+    const switched = state.replay.taskId !== taskId;
+    if (switched) {
+      clearReplayShots();
+      stopReplay();
+      state.replay.taskId = taskId;
+      state.replay.idx = state.steps.length - 1;
+    }
+    if (state.replay.seek != null) {
+      const target = Number(state.replay.seek);
+      state.replay.seek = null;
+      const found = state.steps.findIndex((step) => Number(step.step) === target);
+      if (found >= 0) {
+        stopReplay();
+        state.replay.idx = found;
+      }
+    } else if (!switched && prevLen && state.replay.idx >= prevLen - 1 && state.steps.length > prevLen) {
+      state.replay.idx = state.steps.length - 1;
+    }
+    if (state.replay.idx > state.steps.length - 1) state.replay.idx = state.steps.length - 1;
+    if (!state.steps.length) state.replay.idx = -1;
+  }
+
+  function replayDotsHtml() {
+    return state.steps.map((step, idx) => {
+      const verification = step.verification || {};
+      const ok = verification.success !== false && step.execution_ok !== false;
+      return '<button class="replay-dot ' + (ok ? "ok" : "fail") + (idx === state.replay.idx ? " active" : "") +
+        '" data-replay="seek" data-step="' + idx + '" title="第 ' + esc(step.step || (idx + 1)) + ' 步">' +
+        esc(step.step || (idx + 1)) + "</button>";
+    }).join("");
+  }
+
+  function replayPanelHtml() {
+    if (!state.steps.length) return "";
+    const speeds = [0.5, 1, 2, 4];
+    return '<div class="panel-head" style="margin-top:18px"><h3>试玩回放</h3><span class="sub">' +
+      state.steps.length + " 步 · 可逐帧查看</span></div>" +
+      '<div class="replay-panel" id="replay-panel">' +
+      '<div class="replay-ctl">' +
+      '<button class="btn small" data-replay="prev" title="上一步">⏮ 上一步</button>' +
+      '<button class="btn small" data-replay="toggle" id="replay-toggle">▶ 播放</button>' +
+      '<button class="btn small" data-replay="next" title="下一步">下一步 ⏭</button>' +
+      '<select data-replay="speed" title="回放速度">' +
+      speeds.map((value) => '<option value="' + value + '"' + (Number(state.replay.speed) === value ? " selected" : "") + ">" + value + "x</option>").join("") +
+      "</select>" +
+      '<span class="replay-pos" id="replay-pos"></span>' +
+      "</div>" +
+      '<div class="replay-frame"><div class="replay-meta" id="replay-meta"></div>' +
+      '<div class="replay-shot" id="replay-shot"><div class="shot-note">截图加载中…</div></div></div>' +
+      '<div class="replay-steps">' + replayDotsHtml() + "</div>" +
+      '<p class="note" style="margin:8px 0 0">截图仅在任务开启截图采集时生成；缺失时自动降级为纯数据回放。</p>' +
+      "</div>";
+  }
+
+  function paintReplay() {
+    const panel = document.getElementById("replay-panel");
+    if (!panel || !state.steps.length) return;
+    const task = state.detail || selectedTask();
+    if (!task) return;
+    const total = state.steps.length;
+    const idx = Math.max(0, Math.min(total - 1, state.replay.idx));
+    state.replay.idx = idx;
+    const step = state.steps[idx];
+    const action = step.action || {};
+    const actName = action.type || action.action_type || "action";
+    const target = action.target || action.selector || action.key || "";
+    const verification = step.verification || {};
+    const ok = verification.success !== false && step.execution_ok !== false;
+    const reason = verification.reason || step.execution_error || "";
+    const st = step.state || {};
+    const stateText = ["scene", "hp", "score", "level", "game_over", "victory"]
+      .filter((key) => st[key] !== undefined && st[key] !== null)
+      .map((key) => key + "=" + st[key]).join(" · ");
+    const meta = document.getElementById("replay-meta");
+    if (meta) {
+      meta.innerHTML =
+        '<div><span class="act">#' + esc(step.step || (idx + 1)) + " " + esc(actName) +
+        (target ? " → " + esc(target) : "") + "</span>" +
+        '<span class="badge ' + (ok ? "b-ok" : "b-fail") + '">' + (ok ? "通过" : "失败") + "</span>" +
+        (step.correction_level && step.correction_level !== "none"
+          ? '<span class="badge b-corr">' + esc(step.correction_level) + "</span>" : "") + "</div>" +
+        '<div style="margin-top:6px">' + (reason ? "<b>" + esc(reason) + "</b>" : "无异常描述") + "</div>" +
+        (stateText ? "<div>状态 · " + esc(stateText) + "</div>" : "") +
+        (step.timestamp ? "<div>时间 · " + esc(String(step.timestamp).replace("T", " ").slice(0, 19)) + "</div>" : "");
+    }
+    const pos = document.getElementById("replay-pos");
+    if (pos) pos.textContent = "第 " + (idx + 1) + " / " + total + " 步";
+    const toggle = document.getElementById("replay-toggle");
+    if (toggle) toggle.textContent = state.replay.playing ? "⏸ 暂停" : "▶ 播放";
+    panel.querySelectorAll(".replay-dot").forEach((dot) => {
+      dot.classList.toggle("active", Number(dot.getAttribute("data-step")) === idx);
+    });
+    document.querySelectorAll("#detail-body .step-row").forEach((row) => {
+      row.classList.toggle("active", Number(row.getAttribute("data-step-index")) === idx);
+    });
+    paintReplayShot(task.id, Number(step.step || (idx + 1)));
+  }
+
+  async function loadReplayShot(taskId, stepNo) {
+    const names = [
+      "screenshots/step_" + String(stepNo).padStart(3, "0") + "_after.png",
+      "screenshots/step_" + String(stepNo).padStart(3, "0") + "_before.png",
+    ];
+    for (const name of names) {
+      try {
+        const resp = await fetch(
+          "/api/console/tasks/" + encodeURIComponent(taskId) + "/artifacts/" +
+          name.split("/").map(encodeURIComponent).join("/"),
+          { headers: state.token ? { "X-Pr-Session": state.token } : {}, credentials: "same-origin" }
+        );
+        if (!resp.ok) continue;
+        const type = resp.headers.get("content-type") || "";
+        if (!/image\//.test(type)) continue;
+        return URL.createObjectURL(await resp.blob());
+      } catch (_) { /* 无截图或请求失败：继续下一候选 */ }
+    }
+    return null;
+  }
+
+  // 截图槽按 key 防串台；缓存 Promise，轮询重渲染不重复下载
+  async function paintReplayShot(taskId, stepNo) {
+    const slot = document.getElementById("replay-shot");
+    if (!slot) return;
+    const key = taskId + "::" + stepNo;
+    slot.setAttribute("data-shot-key", key);
+    let entry = state.replayShots[key];
+    if (!entry) {
+      entry = { url: null, promise: null };
+      entry.promise = loadReplayShot(taskId, stepNo).then((url) => { entry.url = url; return url; });
+      state.replayShots[key] = entry;
+    }
+    const url = await entry.promise;
+    const fresh = document.getElementById("replay-shot");
+    if (!fresh || fresh.getAttribute("data-shot-key") !== key) return;
+    fresh.innerHTML = url
+      ? '<img alt="第 ' + esc(stepNo) + ' 步截图" src="' + url + '" />'
+      : '<div class="shot-note">无截图 · 纯数据回放</div>';
+  }
+
+  function toggleReplay() {
+    if (!state.steps.length) return;
+    if (state.replay.playing) {
+      stopReplay();
+      paintReplay();
+      return;
+    }
+    if (state.replay.idx >= state.steps.length - 1) state.replay.idx = 0;
+    state.replay.playing = true;
+    state.replay.lastTick = Date.now();
+    state.replay.ticker = setInterval(replayTick, 120);
+    paintReplay();
+  }
+
+  function replayTick() {
+    if (!state.replay.playing) return;
+    const now = Date.now();
+    const gap = 900 / (Number(state.replay.speed) || 1);
+    if (now - state.replay.lastTick < gap) return;
+    state.replay.lastTick = now;
+    if (state.replay.idx >= state.steps.length - 1) {
+      stopReplay();
+      paintReplay();
+      return;
+    }
+    state.replay.idx += 1;
+    paintReplay();
+  }
+
+  function seekReplay(idx) {
+    if (!state.steps.length) return;
+    stopReplay();
+    state.replay.idx = Math.max(0, Math.min(state.steps.length - 1, idx));
+    paintReplay();
+  }
+
   function renderDetail() {
     const body = $("detail-body");
+    // 轮询会周期性重渲染详情；记下正在输入的测试命令，渲染后还原焦点与光标
+    const active = document.activeElement;
+    const focusKey = active && active.classList && active.classList.contains("fix-cmd")
+      ? active.getAttribute("data-order-key") : null;
+    const focusStart = focusKey ? active.selectionStart : 0;
+    const focusEnd = focusKey ? active.selectionEnd : 0;
     const task = state.detail || selectedTask();
     if (!task) {
+      stopReplay();
       body.innerHTML = '<div class="empty"><span class="emoji">👈</span>点击左侧任务卡片，查看逐步试玩轨迹、缺陷证据与修复建议。</div>';
       $("detail-sub").textContent = "选择任务查看步骤与缺陷";
       return;
@@ -1879,7 +2230,8 @@
     info.push('<span>缺陷 <b>' + (task.bugs_found || 0) + "</b></span>");
 
     const stepsHtml = state.steps.length
-      ? state.steps.slice().reverse().map((step) => {
+      ? state.steps.slice().reverse().map((step, revIndex) => {
+          const idx = state.steps.length - 1 - revIndex;
           const action = step.action || {};
           const actName = action.type || action.action_type || "action";
           const target = action.target || action.selector || action.key || "";
@@ -1895,7 +2247,8 @@
           const stateText = ["scene", "hp", "score", "level"]
             .filter((key) => st[key] !== undefined && st[key] !== null)
             .map((key) => key + "=" + st[key]).join(" · ");
-          return '<div class="step-row">' +
+          return '<div class="step-row' + (idx === state.replay.idx ? " active" : "") +
+            '" data-step-index="' + idx + '">' +
             '<span class="step-no">#' + (step.step || "?") + "</span>" +
             '<span class="step-act">' + esc(actName) + (target ? " → " + esc(target) : "") + "</span>" +
             '<span class="step-info"><b>' + esc(reason) + "</b>" + badges.join("") +
@@ -1907,14 +2260,7 @@
     const bugsHtml = state.bugs.length
       ? state.bugs.map((bug, index) => {
           const fix = bug.fix_plan || {};
-          const patch = fix.patch || "";
           const severity = bug.severity || "info";
-          const resultId = "fix-result-" + index;
-          const patchBox = patch
-            ? '<div class="patch-box">' + esc(patch) + "</div>" +
-              '<div class="btn-row"><button class="btn small" data-fix="validate" data-index="' + index + '">校验 patch</button>' +
-              '<button class="btn small" data-fix="verify" data-index="' + index + '">沙箱验证</button></div>'
-            : '<div class="bug-desc">该缺陷暂未生成 patch（可能缺少源码根目录，或规则未覆盖）。</div>';
           const evidence = fix.root_causes && fix.root_causes.length
             ? '<div class="bug-desc">根因：' + fix.root_causes.map((item) => esc(item)).join("；") + "</div>"
             : "";
@@ -1922,8 +2268,7 @@
             '<div class="bug-title"><span>' + esc(bug.bug_id || "BUG") + " · " + esc(bug.title || "") + "</span>" +
             '<span class="sev sev-' + esc(severity) + '">' + esc(severity) + "</span></div>" +
             '<div class="bug-desc">' + esc(bug.anomaly_type || "") + (bug.description ? " — " + esc(bug.description) : "") + "</div>" +
-            evidence + patchBox +
-            '<div class="fix-result" id="' + resultId + '"></div>' +
+            evidence + renderFixTicket(task, bug, index) +
             "</div>";
         }).join("")
       : '<div class="empty">该任务暂未发现缺陷。缺陷会包含动作序列、状态差异、截图、种子与源码定位。</div>';
@@ -1934,55 +2279,155 @@
       '<div class="kv">' + info.join("") + "</div></div>" +
       '<div class="panel-head" style="margin-top:18px"><h3>试玩轨迹</h3><span class="sub">' + state.steps.length + " 步</span></div>" +
       '<div class="timeline">' + stepsHtml + "</div>" +
+      replayPanelHtml() +
       '<div class="panel-head" style="margin-top:18px"><h3>缺陷审查</h3><span class="sub">' + state.bugs.length + " 个</span></div>" +
       '<div id="bug-list">' + bugsHtml + "</div>" +
       '<p class="note">修复只在沙箱副本中应用，不会改动你的原始源码；运行测试命令时也限制在沙箱目录内。</p>';
+
+    if (focusKey) {
+      const input = Array.prototype.find.call(
+        body.querySelectorAll(".fix-cmd"),
+        (el) => el.getAttribute("data-order-key") === focusKey
+      );
+      if (input) {
+        input.focus();
+        try { input.setSelectionRange(focusStart, focusEnd); } catch (_) { /* 非文本输入忽略 */ }
+      }
+    }
+    paintReplay();
   }
 
   $("detail-body").addEventListener("click", async (event) => {
     const button = event.target.closest("button[data-fix]");
     if (!button) return;
+    if (state.fixBusy) { toast("上一个修复工单还在执行，请稍候", "error"); return; }
     const index = Number(button.getAttribute("data-index"));
     const bug = state.bugs[index];
     if (!bug) return;
     const task = state.detail || selectedTask();
-    const root = (task && task.source_root) || state.fixRoot;
+    if (!task) return;
+    const mode = button.getAttribute("data-fix");
+    const key = fixOrderKey(task.id, bug, index);
+    const patch = (bug.fix_plan || {}).patch || "";
+
+    if (mode === "reset") {
+      delete state.fixOrders[key];
+      saveFixOrders();
+      renderDetail();
+      toast("已重置该缺陷的修复工单");
+      return;
+    }
+    if (!patch) { toast("该缺陷没有可用的 patch", "error"); return; }
+
+    const card = button.closest(".fix-ticket");
+    const cmdEl = card ? card.querySelector(".fix-cmd") : null;
+    const testCommand = cmdEl ? cmdEl.value.trim() : "";
+    patchFixOrder(key, { cmd: testCommand });
+
+    let root = (task.source_root) || state.fixRoot;
     if (!root) {
       const input = prompt("请输入源码根目录（需在白名单内）：", state.fixRoot || "");
       if (!input) return;
       state.fixRoot = input.trim();
       localStorage.setItem("pr_fix_root", state.fixRoot);
+      root = state.fixRoot;
     }
-    const patch = (bug.fix_plan || {}).patch || "";
-    if (!patch) { toast("该缺陷没有可用的 patch", "error"); return; }
-    const mode = button.getAttribute("data-fix");
-    const resultBox = $("fix-result-" + index);
-    button.disabled = true;
-    resultBox.className = "fix-result";
-    resultBox.textContent = mode === "validate" ? "正在执行 git apply --check..." : "正在复制沙箱并应用 patch...";
+
+    const modeLabel = mode === "loop" ? "一键闭环" : mode === "validate" ? "校验 patch" : "沙箱应用";
+    state.fixBusy = key;
+    patchFixOrder(key, { stage: "ready", sandbox: "", returncode: null },
+      logLine("info", "开始" + modeLabel + (testCommand ? " · 回归命令 " + testCommand : " · 未配置回归命令")));
+    renderDetail();
+
     try {
-      const data = await api("/fixes/" + mode, {
+      if (mode === "validate" || mode === "loop") {
+        const check = await api("/fixes/validate", {
+          method: "POST",
+          body: JSON.stringify({ root: root, patch: patch, test_command: "" }),
+        });
+        if (!check.ok) {
+          patchFixOrder(key, { stage: "failed" },
+            logLine("bad", "校验失败 · " + ((check.check && check.check.stderr) || check.message || "patch 无法应用")));
+          toast("patch 校验失败", "error");
+          return;
+        }
+        patchFixOrder(key, { stage: "validated", files: check.files || [] },
+          logLine("ok", "校验通过 · 涉及文件 " + ((check.files || []).join(", ") || "（未返回文件列表）")));
+        renderDetail();
+        // 仅校验：到此为止，不落沙箱；沙箱应用与一键闭环继续往下走
+        if (mode === "validate") { toast("patch 校验通过"); return; }
+      }
+
+      const run = await api("/fixes/verify", {
         method: "POST",
-        body: JSON.stringify({ root: root, patch: patch, test_command: "" }),
+        body: JSON.stringify({ root: root, patch: patch, test_command: testCommand }),
       });
-      const ok = !!data.ok;
-      resultBox.className = "fix-result " + (ok ? "ok" : "bad");
-      if (mode === "validate") {
-        resultBox.textContent = ok
-          ? "✓ patch 可应用。涉及文件：" + (data.files || []).join(", ")
-          : "✗ patch 无法应用。\n" + ((data.check && data.check.stderr) || data.message || "");
+      if (!run.applied) {
+        patchFixOrder(key, { stage: "failed", sandbox: run.sandbox_dir || "" },
+          logLine("bad", "应用失败 · " + ((run.apply && run.apply.stderr) || run.message || "未知错误")));
+        toast("沙箱应用失败", "error");
+        return;
+      }
+      patchFixOrder(key, { sandbox: run.sandbox_dir || "" },
+        logLine("info", "沙箱已应用 · 副本 " + (run.sandbox_dir || "-")));
+      const test = run.test;
+      const tested = !!(test && test.returncode !== undefined && test.returncode !== null);
+      if (tested && test.returncode !== 0) {
+        const tail = String(test.stdout || test.stderr || "").trim().slice(-400);
+        patchFixOrder(key, { stage: "failed", returncode: test.returncode },
+          logLine("bad", "回归失败 · 退出码 " + test.returncode + (tail ? "\n" + tail : "")));
+        toast("沙箱回归未通过", "error");
+      } else if (tested) {
+        const tail = String(test.stdout || "").trim().slice(-400);
+        patchFixOrder(key, { stage: "passed", returncode: test.returncode },
+          logLine("ok", "回归通过 · 退出码 0" + (tail ? "\n" + tail : "")));
+        toast("闭环完成：回归通过", "success");
       } else {
-        const test = data.test;
-        resultBox.textContent = ok
-          ? "✓ 沙箱验证通过。副本：" + data.sandbox_dir + (test ? "\n测试命令退出码：" + test.returncode : "")
-          : "✗ 沙箱验证失败。\n" + ((data.apply && data.apply.stderr) || data.message || "");
+        patchFixOrder(key, { stage: "applied", returncode: null },
+          logLine("info", "未配置回归命令，仅完成沙箱应用；填入测试命令后再跑一次即可结单"));
+        toast("已在沙箱应用，未配置回归命令", "success");
       }
     } catch (error) {
-      resultBox.className = "fix-result bad";
-      resultBox.textContent = error.message;
+      patchFixOrder(key, { stage: "failed" }, logLine("bad", "执行异常 · " + error.message));
+      toast(error.message, "error");
     } finally {
-      button.disabled = false;
+      state.fixBusy = null;
+      renderDetail();
     }
+  });
+
+  // 回放控件与轨迹行：点击即可定位到对应步骤（轮询重渲染不丢当前帧）
+  $("detail-body").addEventListener("click", (event) => {
+    const ctl = event.target.closest("[data-replay]");
+    if (ctl) {
+      const mode = ctl.getAttribute("data-replay");
+      if (mode === "toggle") { toggleReplay(); return; }
+      if (mode === "prev") { seekReplay(state.replay.idx - 1); return; }
+      if (mode === "next") { seekReplay(state.replay.idx + 1); return; }
+      if (mode === "seek") { seekReplay(Number(ctl.getAttribute("data-step"))); return; }
+      return; // 速度下拉等由 change 处理
+    }
+    const row = event.target.closest(".step-row[data-step-index]");
+    if (row) seekReplay(Number(row.getAttribute("data-step-index")));
+  });
+  $("detail-body").addEventListener("change", (event) => {
+    const speed = event.target.closest('select[data-replay="speed"]');
+    if (!speed) return;
+    state.replay.speed = Number(speed.value) || 1;
+    if (state.replay.playing) state.replay.lastTick = Date.now();
+  });
+
+  // 测试命令输入：内存中跟随输入，失焦时落盘（轮询重渲染不丢内容）
+  $("detail-body").addEventListener("input", (event) => {
+    const input = event.target.closest(".fix-cmd");
+    if (!input) return;
+    const key = input.getAttribute("data-order-key");
+    if (!key) return;
+    const prev = state.fixOrders[key] || { log: [] };
+    state.fixOrders[key] = Object.assign({}, prev, { cmd: input.value });
+  });
+  $("detail-body").addEventListener("change", (event) => {
+    if (event.target.closest(".fix-cmd")) saveFixOrders();
   });
 
   // ─── 事件流 ───
@@ -2022,7 +2467,7 @@
       const taskData = await api("/tasks/" + encodeURIComponent(state.selectedId));
       state.detail = taskData.task;
       const stepsData = await api("/tasks/" + encodeURIComponent(state.selectedId) + "/steps?limit=500");
-      state.steps = stepsData.steps || [];
+      syncReplay(state.steps.length, stepsData.steps || []);
       if (force || (state.detail && state.detail.bugs_found > 0) || state.bugs.length) {
         const bugsData = await api("/tasks/" + encodeURIComponent(state.selectedId) + "/bugs");
         state.bugs = bugsData.bugs || [];
@@ -2389,7 +2834,7 @@
       wrap.addEventListener("pointerleave", () => { dragging = false; hover = -1; });
       wrap.addEventListener("click", () => {
         if (hover >= 0 && bars[hover] && typeof openTask === "function") {
-          openTask(bars[hover].id);
+          openTask(bars[hover].id, bars[hover].steps);
         }
       });
       appearance.onChange(readPalette);
