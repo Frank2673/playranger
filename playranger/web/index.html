@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="klein" data-skin="glass" data-font="sans" data-motion="on" data-radius="md">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PlayRanger 试玩队 · 自动化试玩测试控制台</title>
+<script>
+/* 渲染前应用个性化配置，避免主题闪烁（FOUC）。纯本地、无依赖、可离线。 */
+(function () {
+  try {
+    var p = JSON.parse(localStorage.getItem("pr_appearance") || "{}");
+    var root = document.documentElement;
+    if (p.theme) root.setAttribute("data-theme", p.theme);
+    if (p.skin) root.setAttribute("data-skin", p.skin);
+    if (p.font) root.setAttribute("data-font", p.font);
+    if (p.motion) root.setAttribute("data-motion", p.motion);
+    if (p.radius) root.setAttribute("data-radius", p.radius);
+  } catch (_) {}
+})();
+</script>
 <style>
   :root {
     --bg: #0a0e15;
@@ -530,6 +544,251 @@
     .kpi-grid { grid-template-columns: 1fr; }
     .kpi-card .value { font-size: 26px; }
   }
+
+  /* ════════════════════════════════════════════════════════════
+     设计系统 · 个性化主题（Design Tokens / Themes / Skins）
+     纯 CSS 变量驱动，切换零重排、可离线、随 localStorage 持久化
+     ════════════════════════════════════════════════════════════ */
+
+  /* 字体档位 */
+  [data-font="sans"]  { --font-ui: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif; }
+  [data-font="mono"]  { --font-ui: var(--mono); }
+  [data-font="serif"] { --font-ui: "Georgia", "Noto Serif SC", "Songti SC", "SimSun", serif; }
+  html[data-font] body { font-family: var(--font-ui); }
+  [data-font="serif"] .brand h1, [data-font="serif"] h2, [data-font="serif"] h3 { letter-spacing: 0.2px; }
+  .kpi-card .value, .mem-big .num, .scale-number, .stat b { font-variant-numeric: tabular-nums; }
+
+  /* 圆角档位 */
+  [data-radius="sm"] { --radius: 8px; }
+  [data-radius="md"] { --radius: 14px; }
+  [data-radius="lg"] { --radius: 22px; }
+
+  /* ── 主题 1：克莱因蓝（默认，IKB 国际克莱因蓝） ── */
+  [data-theme="klein"] {
+    --bg: #05081a; --bg-2: #080d24; --panel: #0c1330; --panel-2: #141d44;
+    --line: #202c5c; --text: #e9efff; --muted: #8b98c9;
+    --accent: #2b4bff; --accent-2: #71e7ff; --accent-glow: rgba(43, 75, 255, 0.40);
+    --grad-a: #002fa7; --grad-b: #21d4fd; --glow-1: rgba(0, 47, 167, .55); --glow-2: rgba(33, 212, 253, .22);
+  }
+  [data-theme="klein"] body { background:
+      radial-gradient(1100px 620px at 6% -8%, var(--glow-1), transparent 60%),
+      radial-gradient(900px 560px at 96% 4%, var(--glow-2), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, #03050f 100%); }
+  [data-theme="klein"] .brand-mark { background: linear-gradient(135deg, var(--grad-b), var(--grad-a)); color: #04102e; }
+
+  /* ── 主题 2：落日熔金（暖橙 × 紫罗兰，原品牌色） ── */
+  [data-theme="sunset"] {
+    --bg: #0a0e15; --bg-2: #0f141d; --panel: #161c27; --panel-2: #1c2432;
+    --line: #243042; --text: #e4ecf7; --muted: #7a8aa3;
+    --accent: #ff6b2d; --accent-2: #ffb35c; --accent-glow: rgba(255, 107, 45, 0.32);
+    --grad-a: #ff4515; --grad-b: #b06bff; --glow-1: rgba(255, 107, 45, .16); --glow-2: rgba(176, 107, 255, .18);
+  }
+  [data-theme="sunset"] body { background:
+      radial-gradient(1200px 600px at 8% -5%, var(--glow-1), transparent 60%),
+      radial-gradient(900px 500px at 95% 10%, var(--glow-2), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, #070a10 100%); }
+  [data-theme="sunset"] .brand-mark { background: linear-gradient(135deg, var(--accent), var(--grad-a)); color: #1a0602; }
+
+  /* ── 主题 3：极光（青绿 × 冰蓝） ── */
+  [data-theme="aurora"] {
+    --bg: #04120f; --bg-2: #071a17; --panel: #0b2320; --panel-2: #123029;
+    --line: #1c4438; --text: #e6fff8; --muted: #7fb3a6;
+    --accent: #19e3b1; --accent-2: #67e8f9; --accent-glow: rgba(25, 227, 177, 0.32);
+    --grad-a: #0ea5a4; --grad-b: #a3f7bf; --glow-1: rgba(14, 165, 164, .30); --glow-2: rgba(163, 247, 191, .16);
+  }
+  [data-theme="aurora"] body { background:
+      radial-gradient(1200px 620px at 6% -6%, var(--glow-1), transparent 60%),
+      radial-gradient(900px 520px at 96% 8%, var(--glow-2), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, #020b09 100%); }
+  [data-theme="aurora"] .brand-mark { background: linear-gradient(135deg, var(--grad-b), var(--grad-a)); color: #04201b; }
+
+  /* ── 主题 4：星黛紫（电光紫 × 品红） ── */
+  [data-theme="violet"] {
+    --bg: #0c0717; --bg-2: #140c24; --panel: #1b1133; --panel-2: #261845;
+    --line: #37235c; --text: #f1eaff; --muted: #a692cf;
+    --accent: #9b6bff; --accent-2: #f0abfc; --accent-glow: rgba(155, 107, 255, 0.38);
+    --grad-a: #7c3aed; --grad-b: #f472d0; --glow-1: rgba(124, 58, 237, .34); --glow-2: rgba(244, 114, 208, .18);
+  }
+  [data-theme="violet"] body { background:
+      radial-gradient(1200px 620px at 6% -6%, var(--glow-1), transparent 60%),
+      radial-gradient(900px 520px at 96% 8%, var(--glow-2), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, #080411 100%); }
+  [data-theme="violet"] .brand-mark { background: linear-gradient(135deg, var(--grad-b), var(--grad-a)); color: #1c0833; }
+
+  /* ── 主题 5：玫瑰（绯红 × 珊瑚） ── */
+  [data-theme="rose"] {
+    --bg: #16070c; --bg-2: #200a12; --panel: #2a0f1a; --panel-2: #3a1624;
+    --line: #562034; --text: #ffedf2; --muted: #cf8ba2;
+    --accent: #fb5d8a; --accent-2: #ffc067; --accent-glow: rgba(251, 93, 138, 0.34);
+    --grad-a: #f43f6e; --grad-b: #ffb86b; --glow-1: rgba(244, 63, 110, .28); --glow-2: rgba(255, 184, 107, .16);
+  }
+  [data-theme="rose"] body { background:
+      radial-gradient(1200px 620px at 6% -6%, var(--glow-1), transparent 60%),
+      radial-gradient(900px 520px at 96% 8%, var(--glow-2), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, #0e0307 100%); }
+  [data-theme="rose"] .brand-mark { background: linear-gradient(135deg, var(--grad-b), var(--grad-a)); color: #2a0714; }
+
+  /* ── 主题 6：石墨（冷灰 × 钛蓝，极简） ── */
+  [data-theme="graphite"] {
+    --bg: #0b0d10; --bg-2: #101317; --panel: #15191f; --panel-2: #1d232b;
+    --line: #2b323d; --text: #eef2f7; --muted: #8a94a3;
+    --accent: #5b9dff; --accent-2: #8fd0ff; --accent-glow: rgba(91, 157, 255, 0.28);
+    --grad-a: #3a4452; --grad-b: #5b9dff; --glow-1: rgba(91, 157, 255, .14); --glow-2: rgba(143, 208, 255, .10);
+  }
+  [data-theme="graphite"] body { background:
+      radial-gradient(1200px 620px at 6% -6%, var(--glow-1), transparent 60%),
+      radial-gradient(900px 520px at 96% 8%, var(--glow-2), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, #06080b 100%); }
+  [data-theme="graphite"] .brand-mark { background: linear-gradient(135deg, var(--grad-b), #2f3a48); color: #06090d; }
+
+  /* 渐变文字与渐变描边工具类 */
+  .text-grad {
+    background: linear-gradient(120deg, var(--accent-2), var(--accent) 55%, var(--grad-b));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .btn.primary, .brand-mark { background-image: linear-gradient(135deg, var(--accent), var(--grad-a)); }
+
+  /* ── 皮肤质感：玻璃拟态（默认） ── */
+  [data-skin="glass"] .panel,
+  [data-skin="glass"] .kpi-card,
+  [data-skin="glass"] .auth-card,
+  [data-skin="glass"] .form-card,
+  [data-skin="glass"] .appearance-drawer {
+    background: linear-gradient(155deg, color-mix(in srgb, var(--panel) 82%, transparent), color-mix(in srgb, var(--panel-2) 66%, transparent));
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    backdrop-filter: blur(18px) saturate(1.35);
+    border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .05);
+  }
+  [data-skin="glass"] header.top {
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  }
+
+  /* ── 皮肤质感：实心（高对比 / 省性能） ── */
+  [data-skin="solid"] .panel,
+  [data-skin="solid"] .kpi-card,
+  [data-skin="solid"] .auth-card,
+  [data-skin="solid"] .form-card,
+  [data-skin="solid"] .appearance-drawer {
+    background: var(--panel); backdrop-filter: none; -webkit-backdrop-filter: none;
+    border: 1px solid var(--line); box-shadow: var(--shadow-md);
+  }
+
+  /* ── 皮肤质感：霓虹（深色辉光） ── */
+  [data-skin="neon"] .panel,
+  [data-skin="neon"] .kpi-card,
+  [data-skin="neon"] .auth-card,
+  [data-skin="neon"] .form-card,
+  [data-skin="neon"] .appearance-drawer {
+    background: color-mix(in srgb, var(--bg-2) 88%, black);
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  [data-skin="neon"] .kpi-card:hover { box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 30%, transparent); border-color: var(--accent); }
+  [data-skin="neon"] .btn.primary { box-shadow: 0 0 22px var(--accent-glow); }
+
+  /* ── 动效：入场与微交互 ── */
+  @keyframes pr-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes pr-pop  { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes pr-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes pr-spin { to { transform: rotate(360deg); } }
+  @keyframes pr-pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+
+  [data-motion="on"] .kpi-card,
+  [data-motion="on"] .panel,
+  [data-motion="on"] .form-card { animation: pr-rise .55s cubic-bezier(.22,.9,.3,1) both; }
+  [data-motion="on"] .kpi-card:nth-child(1){animation-delay:.02s} [data-motion="on"] .kpi-card:nth-child(2){animation-delay:.08s}
+  [data-motion="on"] .kpi-card:nth-child(3){animation-delay:.14s} [data-motion="on"] .kpi-card:nth-child(4){animation-delay:.20s}
+  [data-motion="on"] .panel,
+  [data-motion="on"] .kpi-card,
+  [data-motion="on"] .btn,
+  [data-motion="on"] .nav-tab,
+  [data-motion="on"] .task-card {
+    transition: transform .22s cubic-bezier(.22,.9,.3,1), box-shadow .22s ease, border-color .22s ease, background .22s ease, filter .2s ease;
+  }
+  [data-motion="on"] .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px var(--accent-glow); filter: brightness(1.06); }
+  [data-motion="on"] .btn:active { transform: translateY(0) scale(.98); }
+  [data-motion="on"] .kpi-card:hover { transform: translateY(-4px); }
+  [data-motion="on"] .task-card:hover { transform: translateX(3px); }
+  [data-motion="on"] .nav-tab { position: relative; }
+  [data-motion="on"] .nav-tab.active::after {
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: -2px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+  [data-motion="on"] .auth-card { animation: pr-pop .5s cubic-bezier(.22,.9,.3,1) both; }
+  [data-motion="on"] .kpi-card .icon { animation: pr-float 5s ease-in-out infinite; }
+  [data-motion="on"] .progress i { transition: width .6s cubic-bezier(.22,.9,.3,1); }
+
+  /* 动效关闭 + 系统减弱偏好：彻底静止 */
+  [data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+    animation: none !important; transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+
+  /* ── 外观设置：齿轮按钮 + 右侧抽屉 ── */
+  #btn-appearance {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    color: var(--muted); border: 1px solid var(--line); background: var(--panel);
+    transition: transform .35s ease, color .2s;
+  }
+  #btn-appearance:hover { color: var(--accent-2); border-color: var(--accent); }
+  [data-motion="on"] #btn-appearance:hover { transform: rotate(40deg); }
+  .appearance-overlay {
+    position: fixed; inset: 0; z-index: 90; background: rgba(2, 5, 12, .55);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .appearance-overlay.open { opacity: 1; pointer-events: auto; }
+  .appearance-drawer {
+    position: fixed; top: 0; right: 0; z-index: 91; width: 340px; max-width: 88vw; height: 100%;
+    padding: 22px 22px 28px; overflow-y: auto; border-radius: var(--radius) 0 0 var(--radius);
+    transform: translateX(105%); transition: transform .32s cubic-bezier(.22,.9,.3,1);
+  }
+  .appearance-drawer.open { transform: none; }
+  .appearance-drawer h4 { margin: 18px 0 10px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .appearance-drawer h4:first-of-type { margin-top: 4px; }
+  .drawer-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .drawer-title h3 { margin: 0; font-size: 17px; }
+  .drawer-close { color: var(--muted); font-size: 20px; line-height: 1; padding: 4px 8px; border-radius: 8px; }
+  .drawer-close:hover { color: var(--text); background: var(--panel-2); }
+  .theme-swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .swatch {
+    position: relative; border-radius: 12px; padding: 10px 8px; border: 1px solid var(--line);
+    background: var(--panel-2); display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--muted);
+  }
+  .swatch .dot { width: 100%; height: 30px; border-radius: 8px; }
+  .swatch[aria-pressed="true"] { color: var(--text); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+  .seg { display: grid; gap: 6px; }
+  .seg-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .seg button {
+    padding: 8px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2);
+    color: var(--muted); font-size: 12px;
+  }
+  .seg button[aria-pressed="true"] { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--grad-a)); }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; font-size: 13px; }
+  .switch { width: 44px; height: 24px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); position: relative; transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: transform .22s cubic-bezier(.22,.9,.3,1), background .2s; }
+  .switch[aria-checked="true"] { background: linear-gradient(135deg, var(--accent), var(--grad-a)); border-color: transparent; }
+  .switch[aria-checked="true"]::after { transform: translateX(20px); background: #fff; }
+  .drawer-reset { margin-top: 20px; width: 100%; }
+
+  /* ── 3D 数据可视化面板 ── */
+  .viz3d-panel { position: relative; }
+  .viz3d-wrap { position: relative; height: 320px; border-radius: var(--radius); overflow: hidden;
+    background: radial-gradient(120% 130% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+                linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 70%, black), var(--bg));
+    border: 1px solid var(--line); cursor: grab; }
+  .viz3d-wrap:active { cursor: grabbing; }
+  #viz-3d { width: 100%; height: 100%; display: block; }
+  .viz3d-hud { position: absolute; left: 14px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+  .viz3d-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted);
+    background: color-mix(in srgb, var(--panel) 72%, transparent); border: 1px solid var(--line);
+    padding: 4px 9px; border-radius: 999px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .viz3d-tag i { width: 8px; height: 8px; border-radius: 2px; }
+  .viz3d-hint { position: absolute; right: 12px; bottom: 10px; font-size: 10.5px; color: var(--muted); pointer-events: none; opacity: .8; }
 </style>
 </head>
 <body>
@@ -548,6 +807,9 @@
     <button class="nav-tab" data-view="system">系统</button>
   </nav>
   <div class="top-right" id="top-right">
+    <button type="button" id="btn-appearance" title="外观个性化" aria-label="外观个性化">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
     <span class="chip" id="chip-version">v0.3.0</span>
     <span class="chip" id="chip-user" hidden></span>
     <button class="btn small ghost" id="btn-logout" hidden>退出</button>
@@ -662,6 +924,24 @@
             <canvas id="bug-pie-chart" width="220" height="220"></canvas>
           </div>
           <div id="bug-legend" class="legend"></div>
+        </div>
+      </div>
+
+      <!-- 3D 动态数据可视化 -->
+      <div class="panel viz3d-panel" style="margin-top:16px;">
+        <div class="panel-head">
+          <h3>试玩测试 · 3D 数据场</h3>
+          <span class="sub" id="viz3d-sub">实时任务指标 · 可拖拽旋转</span>
+        </div>
+        <div class="viz3d-wrap" id="viz3d-wrap">
+          <canvas id="viz-3d"></canvas>
+          <div class="viz3d-hud" id="viz3d-hud">
+            <span class="viz3d-tag"><i style="background:var(--blue-2)"></i>柱高=步数</span>
+            <span class="viz3d-tag"><i style="background:var(--accent-2)"></i>柱宽=时长</span>
+            <span class="viz3d-tag"><i style="background:var(--red)"></i>红=失败/有缺陷</span>
+            <span class="viz3d-tag"><i style="background:var(--green)"></i>绿=通过</span>
+          </div>
+          <div class="viz3d-hint">拖拽旋转 · 悬停查看任务 · 自动巡航中</div>
         </div>
       </div>
 
@@ -863,6 +1143,61 @@
 </main>
 
 <div class="toast" id="toast" hidden></div>
+
+<!-- 外观个性化抽屉 -->
+<div class="appearance-overlay" id="appearance-overlay"></div>
+<aside class="appearance-drawer" id="appearance-drawer" aria-hidden="true" aria-label="外观个性化">
+  <div class="drawer-title">
+    <h3>个性化外观</h3>
+    <button type="button" class="drawer-close" id="appearance-close" aria-label="关闭">&times;</button>
+  </div>
+  <p class="sub" style="margin:2px 0 0;font-size:12px;">配色、皮肤、字体与动效均保存在本机，不随账号上传。</p>
+
+  <h4>主题配色</h4>
+  <div class="theme-swatches" id="theme-swatches">
+    <button type="button" class="swatch" data-group="theme" data-val="klein"><span class="dot" style="background:linear-gradient(135deg,#002fa7,#21d4fd)"></span>克莱因蓝</button>
+    <button type="button" class="swatch" data-group="theme" data-val="sunset"><span class="dot" style="background:linear-gradient(135deg,#ff4515,#b06bff)"></span>落日熔金</button>
+    <button type="button" class="swatch" data-group="theme" data-val="aurora"><span class="dot" style="background:linear-gradient(135deg,#0ea5a4,#a3f7bf)"></span>极光</button>
+    <button type="button" class="swatch" data-group="theme" data-val="violet"><span class="dot" style="background:linear-gradient(135deg,#7c3aed,#f472d0)"></span>星黛紫</button>
+    <button type="button" class="swatch" data-group="theme" data-val="rose"><span class="dot" style="background:linear-gradient(135deg,#f43f6e,#ffb86b)"></span>玫瑰</button>
+    <button type="button" class="swatch" data-group="theme" data-val="graphite"><span class="dot" style="background:linear-gradient(135deg,#3a4452,#5b9dff)"></span>石墨</button>
+  </div>
+
+  <h4>界面皮肤</h4>
+  <div class="seg">
+    <div class="seg-row" id="skin-seg">
+      <button type="button" data-group="skin" data-val="glass">玻璃拟态</button>
+      <button type="button" data-group="skin" data-val="solid">实心</button>
+      <button type="button" data-group="skin" data-val="neon">霓虹</button>
+    </div>
+  </div>
+
+  <h4>内置字体</h4>
+  <div class="seg">
+    <div class="seg-row" id="font-seg">
+      <button type="button" data-group="font" data-val="sans">无衬线</button>
+      <button type="button" data-group="font" data-val="mono">等宽</button>
+      <button type="button" data-group="font" data-val="serif">衬线</button>
+    </div>
+  </div>
+
+  <h4>圆角风格</h4>
+  <div class="seg">
+    <div class="seg-row" id="radius-seg">
+      <button type="button" data-group="radius" data-val="sm">锐利</button>
+      <button type="button" data-group="radius" data-val="md">标准</button>
+      <button type="button" data-group="radius" data-val="lg">圆润</button>
+    </div>
+  </div>
+
+  <h4>动效</h4>
+  <div class="switch-row">
+    <span>界面动效（入场 / 悬停 / 过渡）</span>
+    <button type="button" class="switch" id="motion-switch" role="switch" aria-checked="true" aria-label="界面动效"></button>
+  </div>
+
+  <button class="btn small ghost block drawer-reset" type="button" id="appearance-reset">恢复默认外观</button>
+</aside>
 
 <script>
 (() => {
@@ -1337,6 +1672,9 @@
           '</div>';
       }).join("");
     }
+
+    // 3D 数据场：随每次轮询用真实任务数据驱动
+    try { viz3d.setData(tasks); } catch (_) {}
   }
 
   // ─── 系统页滑块交互 ───
@@ -1502,6 +1840,19 @@
         item.classList.toggle("active", item === button));
       renderTasks();
     });
+  });
+
+  // 统一的“打开任务”入口：供任务列表、最近任务卡片、3D 数据场复用
+  async function openTask(id) {
+    if (!id) return;
+    state.selectedId = String(id);
+    showView("tasks");
+    renderTasks();
+    await refreshDetail(true);
+  }
+  $("recent-tasks").addEventListener("click", (event) => {
+    const card = event.target.closest(".task-card");
+    if (card) openTask(card.getAttribute("data-id"));
   });
 
   // ─── 任务详情 ───
@@ -1734,7 +2085,326 @@
     } catch (_) { /* 离线时保留静态兜底值 */ }
   }
 
+  // ════════════════════════════════════════════════════════════
+  // 外观个性化（主题 / 皮肤 / 字体 / 圆角 / 动效），仅本机持久化
+  // ════════════════════════════════════════════════════════════
+  const appearance = (() => {
+    const KEY = "pr_appearance";
+    const defaults = { theme: "klein", skin: "glass", font: "sans", radius: "md", motion: "on" };
+    let cfg = Object.assign({}, defaults);
+    try { cfg = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (_) {}
+    const listeners = [];
+
+    function apply(persist = true) {
+      const root = document.documentElement;
+      root.setAttribute("data-theme", cfg.theme);
+      root.setAttribute("data-skin", cfg.skin);
+      root.setAttribute("data-font", cfg.font);
+      root.setAttribute("data-radius", cfg.radius);
+      root.setAttribute("data-motion", cfg.motion);
+      document.querySelectorAll("#theme-swatches .swatch").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.val === cfg.theme)));
+      ["skin", "font", "radius"].forEach((g) => {
+        document.querySelectorAll('[data-group="' + g + '"]').forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.val === cfg[g])));
+      });
+      const sw = $("motion-switch");
+      if (sw) sw.setAttribute("aria-checked", String(cfg.motion === "on"));
+      if (persist) { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (_) {} }
+      listeners.forEach((fn) => { try { fn(cfg); } catch (_) {} });
+    }
+    function set(group, val) { cfg[group] = val; apply(); }
+    function reset() { cfg = Object.assign({}, defaults); apply(); }
+    function onChange(fn) { listeners.push(fn); }
+
+    function init() {
+      const drawer = $("appearance-drawer"), overlay = $("appearance-overlay");
+      const open = () => { drawer.classList.add("open"); overlay.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); };
+      const close = () => { drawer.classList.remove("open"); overlay.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); };
+      $("btn-appearance").addEventListener("click", open);
+      $("appearance-close").addEventListener("click", close);
+      overlay.addEventListener("click", close);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+      document.querySelectorAll("#theme-swatches .swatch, #skin-seg button, #font-seg button, #radius-seg button")
+        .forEach((b) => b.addEventListener("click", () => set(b.dataset.group, b.dataset.val)));
+      $("motion-switch").addEventListener("click", () =>
+        set("motion", cfg.motion === "on" ? "off" : "on"));
+      $("appearance-reset").addEventListener("click", () => { reset(); toast("已恢复默认外观"); });
+      apply(false);
+    }
+    return { init, set, reset, onChange, get cfg() { return cfg; } };
+  })();
+
+  // ════════════════════════════════════════════════════════════
+  // 3D 动态数据可视化（零依赖 Canvas 软件渲染，可离线 / 国内容器可用）
+  // 数据源：state.tasks；柱高=步数，占地=时长，颜色=状态/缺陷；可拖拽、悬停、巡航
+  // ════════════════════════════════════════════════════════════
+  const viz3d = (() => {
+    let canvas, ctx, wrap, dpr = 1, W = 0, H = 0;
+    let yaw = -0.62, pitch = 0.52, targetYaw = yaw;
+    let dragging = false, lastX = 0, lastY = 0, hover = -1, mouseSX = 0, mouseSY = 0;
+    let bars = [], grow = {}, raf = 0, last = 0, palette = {};
+    const FOCAL = 620, CAM = 560;
+
+    function cssVar(name) {
+      return (getComputedStyle(document.documentElement).getPropertyValue(name) || "").trim();
+    }
+    function readPalette() {
+      palette = {
+        green: cssVar("--green") || "#2dd4a7",
+        red: cssVar("--red") || "#ef4444",
+        blue: cssVar("--blue-2") || "#60a5fa",
+        accent: cssVar("--accent") || "#2b4bff",
+        accent2: cssVar("--accent-2") || "#71e7ff",
+        muted: cssVar("--muted") || "#8b98c9",
+        line: cssVar("--line") || "#202c5c",
+        text: cssVar("--text") || "#e9efff"
+      };
+    }
+
+    function durationOf(t) {
+      if (t.result && t.result.duration_ms) return Number(t.result.duration_ms) / 1000;
+      if (t.started_at && t.finished_at) {
+        const ms = new Date(t.finished_at) - new Date(t.started_at);
+        return Number.isFinite(ms) && ms > 0 ? ms / 1000 : 0;
+      }
+      return 0;
+    }
+
+    function setData(tasks) {
+      const list = tasks.slice(0, 12);
+      const maxStep = Math.max(1, ...list.map((t) => Number(t.current_step || t.max_steps || 1)));
+      const maxDur = Math.max(1, ...list.map(durationOf));
+      const next = list.map((t, i) => {
+        const steps = Number(t.current_step || (t.result && t.result.total_steps) || t.max_steps || 1);
+        const dur = durationOf(t);
+        let color = palette.muted, label = "排队";
+        if (t.status === "failed") { color = palette.red; label = "失败"; }
+        else if (t.status === "running") { color = palette.blue; label = "运行中"; }
+        else if (t.status === "completed") {
+          color = (t.bugs_found || 0) > 0 ? palette.red : palette.green;
+          label = (t.bugs_found || 0) > 0 ? (t.bugs_found + " 缺陷") : "通过";
+        }
+        return {
+          id: String(t.id), short: String(t.id).slice(0, 8),
+          steps, dur, label, status: t.status, color,
+          h: 18 + (steps / maxStep) * 150,
+          foot: 20 + (dur / maxDur) * 22
+        };
+      });
+      // 保留生长进度
+      next.forEach((b) => { if (!(b.id in grow)) grow[b.id] = 0; });
+      Object.keys(grow).forEach((id) => { if (!next.some((b) => b.id === id)) delete grow[id]; });
+      bars = next;
+      const sub = $("viz3d-sub");
+      if (sub) sub.textContent = list.length ? (list.length + " 个任务 · 可拖拽旋转") : "暂无任务数据";
+    }
+
+    // 网格排布
+    function layout(i, n) {
+      const cols = Math.min(4, Math.max(1, Math.ceil(Math.sqrt(n))));
+      const gx = (i % cols) - (cols - 1) / 2;
+      const gz = Math.floor(i / cols);
+      const rows = Math.ceil(n / cols);
+      return { x: gx * 62, z: (gz - (rows - 1) / 2) * 62 };
+    }
+
+    function project(p) {
+      // Y 旋转
+      let x = p.x * Math.cos(yaw) - p.z * Math.sin(yaw);
+      let z = p.x * Math.sin(yaw) + p.z * Math.cos(yaw);
+      let y = p.y;
+      // X 俯仰
+      const y2 = y * Math.cos(pitch) - z * Math.sin(pitch);
+      const z2 = y * Math.sin(pitch) + z * Math.cos(pitch);
+      const s = FOCAL / (CAM - z2);
+      return { sx: W / 2 + x * s, sy: H * 0.86 - y2 * s, depth: z2, scale: s };
+    }
+
+    function shade(hex, factor) {
+      const m = hex.replace("#", "");
+      const full = m.length === 3 ? m.split("").map((c) => c + c).join("") : m;
+      const r = Math.min(255, Math.round(parseInt(full.slice(0, 2), 16) * factor));
+      const g = Math.min(255, Math.round(parseInt(full.slice(2, 4), 16) * factor));
+      const b = Math.min(255, Math.round(parseInt(full.slice(4, 6), 16) * factor));
+      return "rgb(" + r + "," + g + "," + b + ")";
+    }
+
+    function drawGrid() {
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = palette.line;
+      ctx.globalAlpha = 0.5;
+      const R = 150;
+      for (let i = -R; i <= R; i += 30) {
+        [ [{x:i,y:0,z:-R},{x:i,y:0,z:R}], [{x:-R,y:0,z:i},{x:R,y:0,z:i}] ].forEach((seg) => {
+          const a = project(seg[0]), b = project(seg[1]);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        });
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function barGeometry(bar, i, n) {
+      const pos = layout(i, n);
+      const hw = bar.foot / 2, hd = bar.foot / 2;
+      const gh = bar.h * Math.min(1, grow[bar.id] == null ? 0 : grow[bar.id]);
+      const c = [
+        {x:pos.x-hw,y:0,z:pos.z-hd},{x:pos.x+hw,y:0,z:pos.z-hd},
+        {x:pos.x+hw,y:0,z:pos.z+hd},{x:pos.x-hw,y:0,z:pos.z+hd},
+        {x:pos.x-hw,y:gh,z:pos.z-hd},{x:pos.x+hw,y:gh,z:pos.z-hd},
+        {x:pos.x+hw,y:gh,z:pos.z+hd},{x:pos.x-hw,y:gh,z:pos.z+hd}
+      ].map(project);
+      // 面：顶点索引 + 亮度
+      return {
+        c, pos, gh,
+        faces: [
+          { idx: [0,1,2,3], f: 0.42 }, // 底
+          { idx: [4,5,6,7], f: 1.0 },  // 顶
+          { idx: [0,1,5,4], f: 0.62 }, // 后
+          { idx: [1,2,6,5], f: 0.78 }, // 右
+          { idx: [2,3,7,6], f: 0.55 }, // 前
+          { idx: [3,0,4,7], f: 0.86 }  // 左
+        ]
+      };
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, W, H);
+      drawGrid();
+      const n = bars.length;
+      const jobs = [];
+      bars.forEach((bar, i) => {
+        const geo = barGeometry(bar, i, n);
+        geo.faces.forEach((face) => {
+          const pts = face.idx.map((k) => geo.c[k]);
+          const depth = pts.reduce((a, p) => a + p.depth, 0) / pts.length;
+          jobs.push({ pts, depth, color: shade(bar.color, face.f), bar, face, geo });
+        });
+      });
+      // 画家算法：远的先画
+      jobs.sort((a, b) => a.depth - b.depth);
+      jobs.forEach((j) => {
+        const isTop = j.face.f === 1.0;
+        ctx.beginPath();
+        ctx.moveTo(j.pts[0].sx, j.pts[0].sy);
+        for (let k = 1; k < j.pts.length; k++) ctx.lineTo(j.pts[k].sx, j.pts[k].sy);
+        ctx.closePath();
+        ctx.fillStyle = j.color;
+        ctx.globalAlpha = isTop ? 0.95 : 0.88;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(0,0,0,0.28)";
+        ctx.stroke();
+      });
+      // 悬停高亮 + 标签
+      if (hover >= 0 && bars[hover]) {
+        const bar = bars[hover];
+        const pos = layout(hover, n);
+        const top = project({ x: pos.x, y: bar.h * Math.min(1, grow[bar.id] || 0) + 16, z: pos.z });
+        const txt = bar.short + " · " + bar.steps + "步" + (bar.dur ? " · " + bar.dur.toFixed(1) + "s" : "") + " · " + bar.label;
+        ctx.font = "12px " + (getComputedStyle(document.body).fontFamily);
+        const tw = ctx.measureText(txt).width + 20;
+        let bx = top.sx - tw / 2, by = top.sy - 34;
+        bx = Math.max(8, Math.min(W - tw - 8, bx)); by = Math.max(6, by);
+        ctx.fillStyle = "rgba(8,12,28,0.92)";
+        ctx.strokeStyle = palette.accent2;
+        ctx.lineWidth = 1;
+        roundRect(ctx, bx, by, tw, 24, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = palette.text;
+        ctx.textBaseline = "middle"; ctx.textAlign = "left";
+        ctx.fillText(txt, bx + 10, by + 13);
+      }
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function tick(ts) {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+      const visible = wrap && wrap.offsetParent !== null;
+      if (!visible) return;
+      // 自动巡航（非拖拽）
+      if (!dragging) targetYaw += dt * 0.12;
+      yaw += (targetYaw - yaw) * Math.min(1, dt * 6);
+      // 生长动画
+      let changed = false;
+      bars.forEach((b) => {
+        if (grow[b.id] < 1) { grow[b.id] = Math.min(1, grow[b.id] + dt * 1.6); changed = true; }
+      });
+      render();
+    }
+
+    function pick() {
+      if (!bars.length) { hover = -1; return; }
+      let best = -1, bestD = 26;
+      bars.forEach((bar, i) => {
+        const pos = layout(i, bars.length);
+        const p = project({ x: pos.x, y: (bar.h * Math.min(1, grow[bar.id] || 0)) / 2, z: pos.z });
+        const d = Math.hypot(p.sx - mouseSX, p.sy - mouseSY);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      hover = best;
+      canvas.style.cursor = best >= 0 ? "pointer" : "grab";
+    }
+
+    function resize() {
+      const rect = wrap.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = rect.width; H = rect.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function init() {
+      canvas = $("viz-3d"); wrap = $("viz3d-wrap");
+      if (!canvas || !wrap) return;
+      ctx = canvas.getContext("2d");
+      readPalette();
+      resize();
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap);
+      else window.addEventListener("resize", resize);
+
+      wrap.addEventListener("pointerdown", (e) => {
+        dragging = true; lastX = e.clientX; lastY = e.clientY;
+        wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouseSX = e.clientX - rect.left; mouseSY = e.clientY - rect.top;
+        if (dragging) {
+          targetYaw += (e.clientX - lastX) * 0.01;
+          pitch = Math.max(0.12, Math.min(1.25, pitch + (e.clientY - lastY) * 0.006));
+          lastX = e.clientX; lastY = e.clientY;
+        } else pick();
+      });
+      wrap.addEventListener("pointerup", () => { dragging = false; });
+      wrap.addEventListener("pointerleave", () => { dragging = false; hover = -1; });
+      wrap.addEventListener("click", () => {
+        if (hover >= 0 && bars[hover] && typeof openTask === "function") {
+          openTask(bars[hover].id);
+        }
+      });
+      appearance.onChange(readPalette);
+      document.addEventListener("visibilitychange", () => {});
+      raf = requestAnimationFrame(tick);
+    }
+
+    return { init, setData, refreshPalette: readPalette };
+  })();
+  // 只读调试/演示句柄：供本地无后端时灌入演示数据验证 3D 渲染，不暴露任何状态或凭据
+  try { window.__prViz = { setData: (tasks) => viz3d.setData(tasks || []) }; } catch (_) {}
+
   async function boot() {
+    appearance.init();
+    viz3d.init();
     setAuthMode("login");
     loadPublicVersion();
     // 会话由 HttpOnly Cookie 携带，localStorage 无 token 时也要尝试恢复会话
