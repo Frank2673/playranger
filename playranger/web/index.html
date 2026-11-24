@@ -906,7 +906,9 @@
 
   async function api(path, options = {}) {
     const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
-    // 会话走 HttpOnly Cookie：魔搭创空间的反向代理会拦截 Authorization 头
+    // 会话主通道走自定义头：魔搭在 iframe 中会阻断被平台改写为 Partitioned 的 Cookie，
+    // 而 Authorization 头会被反代拦截。X-Pr-Session 不在平台保留头列表内。
+    if (state.token) headers["X-Pr-Session"] = state.token;
     const resp = await fetch("/api/console" + path, Object.assign({}, options, { headers, credentials: "same-origin" }));
     let data = null;
     try { data = await resp.json(); } catch (_) { data = null; }

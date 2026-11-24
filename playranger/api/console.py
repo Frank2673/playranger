@@ -38,12 +38,21 @@ def _bearer(authorization: str | None) -> str | None:
     return token.strip()
 
 
-def _session_token(authorization: str | None, session_cookie: str | None) -> str | None:
-    """Cookie 优先，Bearer 兜底。
+def _session_token(
+    authorization: str | None,
+    session_cookie: str | None,
+    session_header: str | None = None,
+) -> str | None:
+    """会话凭证优先级：自定义头 > Cookie > Bearer。
 
-    魔搭创空间的反向代理会拦截 Authorization 头，浏览器端只能靠 Cookie；
-    本地/脚本调用仍可用 Bearer 头，两条通道并存以保持向后兼容。
+    魔搭创空间把应用嵌在 modelscope.cn 的 iframe 里，属于第三方上下文：
+    - 反代会拦截 Authorization 头；
+    - Cookie 被平台改写成 SameSite=None; Partitioned，现代浏览器在第三方
+      iframe 中会阻断，表现为"登录成功但立刻过期"。
+    因此浏览器端改用非保留自定义头 X-Pr-Session 作为主通道，Cookie 兜底。
     """
+    if session_header and session_header.strip():
+        return session_header.strip()
     if session_cookie and session_cookie.strip():
         return session_cookie.strip()
     return _bearer(authorization)
@@ -52,8 +61,9 @@ def _session_token(authorization: str | None, session_cookie: str | None) -> str
 def require_user(
     authorization: str | None = Header(default=None),
     pr_session: str | None = Cookie(default=None),
+    x_pr_session: str | None = Header(default=None),
 ) -> dict:
-    user = auth.authenticate(_session_token(authorization, pr_session))
+    user = auth.authenticate(_session_token(authorization, pr_session, x_pr_session))
     if user is None:
         raise HTTPException(status_code=401, detail="未登录或 Token 已过期")
     return user
@@ -170,8 +180,9 @@ def logout(
     response: Response,
     authorization: str | None = Header(default=None),
     pr_session: str | None = Cookie(default=None),
+    x_pr_session: str | None = Header(default=None),
 ) -> dict:
-    auth.logout(_session_token(authorization, pr_session))
+    auth.logout(_session_token(authorization, pr_session, x_pr_session))
     response.delete_cookie(SESSION_COOKIE, path="/")
     return {"ok": True}
 
