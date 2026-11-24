@@ -1086,6 +1086,12 @@
                 <div class="hint">需在 PLAYRANGER_WORKSPACE_ROOTS 白名单内；留空也能跑测试，只是修复方案无法定位到源码行。</div>
               </div>
               <button class="btn primary block" type="submit">加入队列并开始</button>
+              <div class="field" style="margin-top: 16px;">
+                <label for="task-batch">批量任务（每行一个 URL）</label>
+                <textarea id="task-batch" placeholder="https://game-a/index.html&#10;https://game-b/index.html"></textarea>
+                <div class="hint">与上方目标/步数/种子/源码根目录共用；单次最多 50 个，非法行会跳过并在结果中列出。</div>
+              </div>
+              <button class="btn block" type="button" id="task-batch-btn">批量入队</button>
             </form>
           </div>
 
@@ -1460,12 +1466,36 @@
 
   function stopPolling() {
     if (state.poll) { clearInterval(state.poll); state.poll = null; }
+    stopStream();
+    if (state.refreshTimer) { clearTimeout(state.refreshTimer); state.refreshTimer = null; }
   }
 
   function startPolling() {
     stopPolling();
     refreshAll();
-    state.poll = setInterval(refreshAll, 1800);
+    startStream();
+    state.poll = setInterval(refreshAll, 1800);  // 兜底轮询：SSE 断开时仍能续上
+  }
+
+  // ─── SSE 实时事件流（EventSource 不能带自定义头，用 query token）───
+  function startStream() {
+    stopStream();
+    if (!window.EventSource || !state.token) return;
+    try {
+      const es = new EventSource("/api/console/stream?since=" + state.lastEventId +
+        "&token=" + encodeURIComponent(state.token));
+      state.es = es;
+      es.addEventListener("pr_events", (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (mergeEvents(data.events, data.last_id)) scheduleRefresh();
+        } catch (error) { /* 单条脏数据不影响连接 */ }
+      });
+    } catch (error) { state.es = null; }
+  }
+
+  function stopStream() {
+    if (state.es) { state.es.close(); state.es = null; }
   }
 
   // ─── 认证交互 ───
@@ -1899,6 +1929,33 @@
       await refreshTasks();
       await refreshDetail(true);
     } catch (error) { toast(error.message, "error"); }
+  });
+
+  $("task-batch-btn").addEventListener("click", async () => {
+    const urls = $("task-batch").value.split("\n").map((line) => line.trim()).filter(Boolean);
+    if (!urls.length) { toast("请先填写至少一个游戏地址", "error"); return; }
+    const payload = {
+      game_urls: urls,
+      goal: $("task-goal").value.trim() || "找到所有可复现的缺陷",
+      max_steps: Number($("task-steps").value || 20),
+      seed: $("task-seed").value === "" ? null : Number($("task-seed").value),
+      source_root: $("task-source").value.trim(),
+    };
+    const btn = $("task-batch-btn");
+    btn.disabled = true;
+    try {
+      const data = await api("/tasks/batch", { method: "POST", body: JSON.stringify(payload) });
+      const failed = data.failed || [];
+      toast("已入队 " + data.total + " 个任务" + (failed.length ? "，" + failed.length + " 行失败" : ""),
+        "success");
+      if (data.created && data.created.length) {
+        state.selectedId = data.created[data.created.length - 1].id;
+      }
+      $("task-batch").value = "";
+      await refreshTasks();
+      if (state.selectedId) await refreshDetail(true);
+    } catch (error) { toast(error.message, "error"); }
+    finally { btn.disabled = false; }
   });
 
   // ─── 任务看板 ───
@@ -2482,12 +2539,28 @@
 
   async function refreshEvents() {
     const data = await api("/events?since=" + state.lastEventId + "&limit=200");
-    if (data.events && data.events.length) {
-      state.events = state.events.concat(data.events);
-      if (state.events.length > 400) state.events = state.events.slice(-400);
-      state.lastEventId = data.last_id;
-      renderEvents();
-    }
+    mergeEvents(data.events, data.last_id);
+  }
+
+  // 轮询与 SSE 可能同时到达，按 id 游标去重
+  function mergeEvents(rows, lastId) {
+    if (!rows || !rows.length) return false;
+    const cursor = Number(state.lastEventId || 0);
+    const fresh = rows.filter((event) => Number(event.id) > cursor);
+    if (!fresh.length) return false;
+    state.events = state.events.concat(fresh);
+    if (state.events.length > 400) state.events = state.events.slice(-400);
+    state.lastEventId = lastId || fresh[fresh.length - 1].id;
+    renderEvents();
+    return true;
+  }
+
+  function scheduleRefresh() {
+    if (state.refreshTimer) return;
+    state.refreshTimer = setTimeout(() => {
+      state.refreshTimer = null;
+      refreshAll();
+    }, 600);
   }
 
   async function refreshAll() {

@@ -5,14 +5,15 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import uuid
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Query, Response
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Query, Request, Response
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from playranger import __version__
@@ -120,6 +121,17 @@ class ScaleRequest(BaseModel):
     workers: int = Field(..., ge=1, le=32)
 
 
+class BatchCreateRequest(BaseModel):
+    game_urls: list[str] = Field(
+        ..., min_length=1, max_length=50, description="多个游戏 URL/路径，每行一个"
+    )
+    goal: str = Field("找到所有可复现的缺陷", max_length=500)
+    max_steps: int = Field(50, ge=1, le=500)
+    seed: int | None = None
+    source_root: str = Field("", description="源码根目录（可选）")
+    project_id: str = Field("default", max_length=40)
+
+
 class FixValidateRequest(BaseModel):
     root: str = Field(..., description="源码根目录")
     patch: str = Field(..., description="unified diff 文本")
@@ -220,11 +232,20 @@ def list_tasks(
     return {"total": len(rows), "tasks": [_public_task(r, include_result=False) for r in rows]}
 
 
-@router.post("/tasks")
-def create_task(req: CreateTaskRequest, user: dict = Depends(require_user)) -> dict:
+def _enqueue_task(
+    user: dict,
+    *,
+    game_url: str,
+    goal: str,
+    max_steps: int,
+    seed: int | None,
+    source_root: str,
+    project_id: str,
+) -> dict:
+    """归一化 URL → 落库 → 交给调度器；单任务与批量共用。"""
     try:
-        game_url = normalize_game_url(req.game_url)
-        source_root = fixes.resolve_root(req.source_root) if req.source_root.strip() else ""
+        normalized = normalize_game_url(game_url)
+        root = fixes.resolve_root(source_root) if source_root.strip() else ""
     except (ValueError, fixes.SandboxError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -232,19 +253,62 @@ def create_task(req: CreateTaskRequest, user: dict = Depends(require_user)) -> d
     db.create_task({
         "id": task_id,
         "user_id": int(user["id"]),
-        "project_id": req.project_id or "default",
-        "game_url": game_url,
-        "goal": req.goal,
-        "max_steps": req.max_steps,
-        "seed": req.seed,
-        "source_root": str(source_root) if source_root else "",
+        "project_id": project_id or "default",
+        "game_url": normalized,
+        "goal": goal,
+        "max_steps": max_steps,
+        "seed": seed,
+        "source_root": str(root) if root else "",
         "status": "queued",
         "output_dir": str(task_output_dir(task_id)),
         "created_at": db.now_iso(),
     })
     task = get_orchestrator().submit(task_id)
-    db.add_event(task_id, "info", f"用户 {user['username']} 创建任务：{game_url}")
-    return {"task": _public_task(task or db.get_task(task_id) or {})}
+    db.add_event(task_id, "info", f"用户 {user['username']} 创建任务：{normalized}")
+    return task or db.get_task(task_id) or {}
+
+
+@router.post("/tasks")
+def create_task(req: CreateTaskRequest, user: dict = Depends(require_user)) -> dict:
+    task = _enqueue_task(
+        user,
+        game_url=req.game_url,
+        goal=req.goal,
+        max_steps=req.max_steps,
+        seed=req.seed,
+        source_root=req.source_root,
+        project_id=req.project_id,
+    )
+    return {"task": _public_task(task)}
+
+
+@router.post("/tasks/batch")
+def create_tasks_batch(req: BatchCreateRequest, user: dict = Depends(require_user)) -> dict:
+    created: list[dict] = []
+    failed: list[dict] = []
+    for raw in req.game_urls:
+        url = (raw or "").strip()
+        if not url:
+            continue
+        try:
+            created.append(_enqueue_task(
+                user,
+                game_url=url,
+                goal=req.goal,
+                max_steps=req.max_steps,
+                seed=req.seed,
+                source_root=req.source_root,
+                project_id=req.project_id,
+            ))
+        except HTTPException as exc:
+            failed.append({"game_url": url, "error": str(exc.detail)})
+    if not created and failed:
+        raise HTTPException(status_code=400, detail="批量任务全部创建失败：" + failed[0]["error"])
+    return {
+        "created": [_public_task(t, include_result=False) for t in created],
+        "failed": failed,
+        "total": len(created),
+    }
 
 
 @router.get("/tasks/{task_id}")
@@ -392,6 +456,51 @@ def events(
         "events": rows,
         "last_id": rows[-1]["id"] if rows else since,
     }
+
+
+@router.get("/stream")
+async def stream_events(
+    request: Request,
+    since: int = Query(0, ge=0),
+    token: str | None = Query(None, description="EventSource 无法带自定义头时用查询参数传会话令牌"),
+    authorization: str | None = Header(default=None),
+    pr_session: str | None = Cookie(default=None),
+    x_pr_session: str | None = Header(default=None),
+) -> StreamingResponse:
+    """SSE 增量事件流：按 since 游标推送新事件，客户端断线可续传。"""
+    credential = _session_token(authorization, pr_session, x_pr_session) or (token or "").strip()
+    user = auth.authenticate(credential)
+    if user is None:
+        raise HTTPException(status_code=401, detail="未登录或 Token 已过期")
+
+    uid = int(user["id"])
+    is_admin = user.get("role") == "admin"
+    cursor = since
+
+    async def gen():
+        nonlocal cursor
+        yield ": connected\n\n"
+        idle = 0
+        while not await request.is_disconnected():
+            rows = await asyncio.to_thread(
+                db.list_events, since=cursor, limit=200, user_id=uid, is_admin=is_admin
+            )
+            if rows:
+                cursor = int(rows[-1]["id"])
+                payload = json.dumps({"events": rows, "last_id": cursor}, ensure_ascii=False)
+                yield f"event: pr_events\ndata: {payload}\n\n"
+                idle = 0
+            else:
+                idle += 1
+                if idle % 10 == 0:  # 每 10 秒心跳，避免代理 idle 断流
+                    yield ": keep-alive\n\n"
+            await asyncio.sleep(1.0)
+
+    return StreamingResponse(
+        gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 # ─── 修复沙箱 ───────────────────────────────────────────────────

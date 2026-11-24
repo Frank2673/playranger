@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -508,14 +509,14 @@ class PlayEngine:
 
         # 非 SDK 模式：原生 Playwright 操作
         if action_type == "click":
-            if not target:
-                raise ValueError("click 动作需要 target 选择器")
-            self._page.click(target)
+            if not target and not self._resolve_point(target, params):
+                raise ValueError("click 动作需要 target 选择器或 x,y 坐标")
+            self._click_target(target or "", params)
         elif action_type == "fill":
             if not target:
                 raise ValueError("fill 动作需要 target 选择器")
             value = params.get("value", "")
-            self._page.fill(target, str(value))
+            self._fill_target(target, str(value))
         elif action_type == "keypress":
             key = params.get("key", "Enter")
             self._page.keyboard.press(str(key))
@@ -524,6 +525,70 @@ class PlayEngine:
                 self._page.goto(target)
         else:
             raise ValueError(f"未知动作类型: {action_type}")
+
+    # ── 交互目标解析（C8：iframe 穿透 / 坐标点击）────────
+
+    _POINT_RE = re.compile(
+        r"^(?:xy:|@)?\s*([0-9]+(?:\.[0-9]+)?)\s*,\s*([0-9]+(?:\.[0-9]+)?)\s*$"
+    )
+
+    def _resolve_point(
+        self, target: str | None, params: dict[str, Any]
+    ) -> tuple[float, float] | None:
+        """识别坐标点击：params 的 x/y，或 target 写成 "x,y" / "@x,y" / "xy:x,y"。"""
+        x, y = params.get("x"), params.get("y")
+        if isinstance(x, (int, float)) and isinstance(y, (int, float)):
+            return float(x), float(y)
+        if target:
+            match = self._POINT_RE.match(target.strip())
+            if match:
+                return float(match.group(1)), float(match.group(2))
+        return None
+
+    def _action_frames(self) -> list[Any]:
+        """主 frame 优先，再依次尝试子 frame：游戏嵌在 iframe 里时也能命中。"""
+        assert self._page is not None
+        frames = getattr(self._page, "frames", None) or [self._page]
+        return list(frames)
+
+    def _frame_timeout(self, index: int) -> float:
+        # 子 frame 只用短超时，避免层层等待拖长单步耗时
+        return self.action_timeout_ms if index == 0 else min(self.action_timeout_ms, 1500)
+
+    @staticmethod
+    def _short_error(exc: Exception) -> str:
+        first = (str(exc).strip().splitlines() or [type(exc).__name__])[0]
+        return first[:120]
+
+    def _click_target(self, target: str, params: dict[str, Any]) -> None:
+        assert self._page is not None
+        point = self._resolve_point(target, params)
+        if point is not None:
+            self._page.mouse.click(point[0], point[1])
+            return
+        errors: list[str] = []
+        for index, frame in enumerate(self._action_frames()):
+            try:
+                frame.click(target, timeout=self._frame_timeout(index))
+                return
+            except Exception as exc:  # 主 frame 未命中时继续尝试子 frame
+                errors.append(f"frame[{index}] {self._short_error(exc)}")
+        raise RuntimeError(
+            f"click 未命中 {target!r}（尝试 {len(errors)} 个 frame）：" + " | ".join(errors)
+        )
+
+    def _fill_target(self, target: str, value: str) -> None:
+        assert self._page is not None
+        errors: list[str] = []
+        for index, frame in enumerate(self._action_frames()):
+            try:
+                frame.fill(target, value, timeout=self._frame_timeout(index))
+                return
+            except Exception as exc:
+                errors.append(f"frame[{index}] {self._short_error(exc)}")
+        raise RuntimeError(
+            f"fill 未命中 {target!r}（尝试 {len(errors)} 个 frame）：" + " | ".join(errors)
+        )
 
     # ── 截图 ────────────────────────────────────────────
 
