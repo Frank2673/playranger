@@ -548,7 +548,7 @@
     <button class="nav-tab" data-view="system">系统</button>
   </nav>
   <div class="top-right" id="top-right">
-    <span class="chip" id="chip-version">v0.2</span>
+    <span class="chip" id="chip-version">v0.3.0</span>
     <span class="chip" id="chip-user" hidden></span>
     <button class="btn small ghost" id="btn-logout" hidden>退出</button>
   </div>
@@ -1700,7 +1700,7 @@
     try {
       const [systemData] = await Promise.all([api("/system"), refreshTasks(), refreshEvents()]);
       state.system = systemData;
-      $("chip-version").textContent = "v" + (systemData.version || "0.2");
+      $("chip-version").textContent = "v" + (systemData.version || "0.3.0");
       if (state.currentView === "dashboard") renderDashboard();
       if (state.currentView === "system") renderDashboard();
       if (state.selectedId) await refreshDetail(false);
@@ -1724,8 +1724,19 @@
   });
 
   // ─── 初始化 ───
+  // 版本号以服务端 /health 为准，登录前也拉取，避免静态文案与后端版本漂移
+  async function loadPublicVersion() {
+    try {
+      const resp = await fetch("/health", { credentials: "same-origin" });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.version) $("chip-version").textContent = "v" + data.version;
+    } catch (_) { /* 离线时保留静态兜底值 */ }
+  }
+
   async function boot() {
     setAuthMode("login");
+    loadPublicVersion();
     // 会话由 HttpOnly Cookie 携带，localStorage 无 token 时也要尝试恢复会话
     try {
       const data = await api("/auth/me");
