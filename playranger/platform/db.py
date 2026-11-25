@@ -10,14 +10,35 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 import threading
+import time
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
 DEFAULT_DB_PATH = "output/platform.db"
+
+def _env_positive(name: str, default: float, cast):
+    """读取正数环境变量，缺失或非法时回退默认值（导入时求值，需在 import 前设置）。"""
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        value = cast(raw)
+    except ValueError:
+        return default
+    return value if value > 0 else default
+
+
+# 正则搜索保护：单次查询的时间预算（秒）、被匹配文本截断长度（字符）。
+# 可用 PLAYRANGER_REGEX_BUDGET / PLAYRANGER_REGEX_LIMIT 覆盖。
+REGEX_BUDGET_SECONDS = _env_positive("PLAYRANGER_REGEX_BUDGET", 2.0, float)
+REGEX_TEXT_LIMIT = _env_positive("PLAYRANGER_REGEX_LIMIT", 512, int)
+# 典型的回溯爆炸形态：括号组内已有量词，组外再叠加量词，如 (a+)+、(.*)*。
+_RISKY_NESTED_QUANTIFIER = re.compile(r"\([^()]*[*+?][^()]*\)\s*[*+?{]")
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -47,6 +68,7 @@ CREATE TABLE IF NOT EXISTS tasks (
     max_steps INTEGER NOT NULL DEFAULT 50,
     seed INTEGER,
     source_root TEXT,
+    batch_id TEXT,
     status TEXT NOT NULL DEFAULT 'queued',
     workers INTEGER NOT NULL DEFAULT 1,
     output_dir TEXT,
@@ -62,6 +84,7 @@ CREATE TABLE IF NOT EXISTS tasks (
     FOREIGN KEY(user_id) REFERENCES users(id)
 );
 CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status, created_at);
+CREATE INDEX IF NOT EXISTS idx_tasks_batch ON tasks(batch_id, created_at);
 
 CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -71,6 +94,22 @@ CREATE TABLE IF NOT EXISTS events (
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_events_task ON events(task_id, id);
+
+CREATE TABLE IF NOT EXISTS batches (
+    batch_id TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    project_id TEXT,
+    goal TEXT,
+    max_steps INTEGER,
+    seed INTEGER,
+    source_root TEXT,
+    total INTEGER NOT NULL DEFAULT 0,
+    duplicates_json TEXT,
+    failed_json TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY(user_id) REFERENCES users(id)
+);
 """
 
 _INIT_LOCK = threading.Lock()
@@ -83,6 +122,7 @@ TASK_FIELDS = {
     "max_steps",
     "seed",
     "source_root",
+    "batch_id",
     "status",
     "workers",
     "output_dir",
@@ -147,6 +187,9 @@ def connect() -> Iterator[sqlite3.Connection]:
                     }
                     if "source_root" not in columns:
                         conn.execute("ALTER TABLE tasks ADD COLUMN source_root TEXT")
+                    # 轻量迁移：老库补 batch_id 列（批量入队分组用）
+                    if "batch_id" not in columns:
+                        conn.execute("ALTER TABLE tasks ADD COLUMN batch_id TEXT")
                     _INITIALIZED.add(key)
         yield conn
     except Exception:
@@ -268,6 +311,7 @@ def create_task(task: dict) -> dict:
         "max_steps": int(task.get("max_steps") or 50),
         "seed": task.get("seed"),
         "source_root": task.get("source_root"),
+        "batch_id": task.get("batch_id") or None,
         "status": task.get("status") or "queued",
         "workers": int(task.get("workers") or 1),
         "output_dir": task.get("output_dir"),
@@ -284,11 +328,13 @@ def create_task(task: dict) -> dict:
     with connect() as conn:
         conn.execute(
             "INSERT INTO tasks(id, user_id, project_id, game_url, goal, max_steps, seed,"
-            " source_root, status, workers, output_dir, created_at, started_at, finished_at,"
-            " current_step, total_steps, bugs_found, progress_json, result_json, error)"
+            " source_root, batch_id, status, workers, output_dir, created_at, started_at,"
+            " finished_at, current_step, total_steps, bugs_found, progress_json,"
+            " result_json, error)"
             " VALUES(:id, :user_id, :project_id, :game_url, :goal, :max_steps, :seed,"
-            " :source_root, :status, :workers, :output_dir, :created_at, :started_at, :finished_at,"
-            " :current_step, :total_steps, :bugs_found, :progress_json, :result_json, :error)",
+            " :source_root, :batch_id, :status, :workers, :output_dir, :created_at, :started_at,"
+            " :finished_at, :current_step, :total_steps, :bugs_found, :progress_json,"
+            " :result_json, :error)",
             payload,
         )
     return get_task(task["id"]) or payload
@@ -298,6 +344,231 @@ def get_task(task_id: str) -> dict | None:
     with connect() as conn:
         row = conn.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
     return _row(row)
+
+
+def save_batch(
+    batch_id: str,
+    user_id: int,
+    *,
+    project_id: str,
+    goal: str,
+    max_steps: int,
+    seed: int | None,
+    source_root: str,
+    total: int,
+    duplicates: list[dict],
+    failed: list[dict],
+) -> None:
+    """落库批次元数据：重复/失败明细刷新页面后仍可查。"""
+    now = now_iso()
+    with connect() as conn:
+        conn.execute(
+            "INSERT INTO batches(batch_id, user_id, project_id, goal, max_steps, seed,"
+            " source_root, total, duplicates_json, failed_json, created_at, updated_at)"
+            " VALUES(:batch_id, :user_id, :project_id, :goal, :max_steps, :seed,"
+            " :source_root, :total, :duplicates_json, :failed_json, :created_at, :updated_at)"
+            " ON CONFLICT(batch_id) DO UPDATE SET total=excluded.total,"
+            " duplicates_json=excluded.duplicates_json, failed_json=excluded.failed_json,"
+            " updated_at=excluded.updated_at",
+            {
+                "batch_id": batch_id,
+                "user_id": user_id,
+                "project_id": project_id,
+                "goal": goal,
+                "max_steps": max_steps,
+                "seed": seed,
+                "source_root": source_root,
+                "total": total,
+                "duplicates_json": json.dumps(duplicates, ensure_ascii=False),
+                "failed_json": json.dumps(failed, ensure_ascii=False),
+                "created_at": now,
+                "updated_at": now,
+            },
+        )
+    prune_batches()
+
+
+def prune_batches(keep: int | None = None, max_age_days: int | None = None) -> int:
+    """清理批次元数据：只保留最近 keep 个且不超过 max_age_days；不动任务表。
+
+    参数为 None 时读 PLAYRANGER_BATCH_KEEP / PLAYRANGER_BATCH_MAX_AGE_DAYS（默认 50 / 30 天）。
+    """
+    if keep is None:
+        try:
+            keep = int(os.environ.get("PLAYRANGER_BATCH_KEEP", "50"))
+        except ValueError:
+            keep = 50
+    if max_age_days is None:
+        try:
+            max_age_days = int(os.environ.get("PLAYRANGER_BATCH_MAX_AGE_DAYS", "30"))
+        except ValueError:
+            max_age_days = 30
+    keep = max(1, int(keep))
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=max(1, int(max_age_days)))
+              ).isoformat(timespec="seconds")
+    with connect() as conn:
+        cur = conn.execute(
+            "DELETE FROM batches WHERE created_at < ? OR batch_id NOT IN ("
+            " SELECT batch_id FROM batches ORDER BY created_at DESC, rowid DESC LIMIT ?)",
+            (cutoff, keep),
+        )
+        return cur.rowcount
+
+
+def get_batch_record(batch_id: str) -> dict | None:
+    with connect() as conn:
+        row = conn.execute("SELECT * FROM batches WHERE batch_id=?", (batch_id,)).fetchone()
+    if row is None:
+        return None
+    data = dict(row)
+    for key in ("duplicates_json", "failed_json"):
+        try:
+            data[key] = json.loads(data.get(key) or "[]")
+        except json.JSONDecodeError:
+            data[key] = []
+    return data
+
+
+def normalize_batch_time(raw: str | None, end_of_day: bool = False) -> str | None:
+    """把日期 / ISO 时间统一为 UTC 秒级 ISO，便于与 created_at 字符串比较。
+
+    - 纯日期（YYYY-MM-DD）按 UTC 当天 00:00:00 起算；end_of_day=True 取 23:59:59；
+    - 带时区的时间换算到 UTC，不带时区按 UTC；
+    - 空值返回 None，非法格式抛 ValueError（由接口层转为 400）。
+    """
+    text = (raw or "").strip()
+    if not text:
+        return None
+    try:
+        if len(text) == 10:
+            value = datetime.fromisoformat(text).replace(tzinfo=timezone.utc)
+            if end_of_day:
+                value = value + timedelta(days=1) - timedelta(seconds=1)
+        else:
+            value = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"时间格式无效：{raw}") from exc
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
+def list_batches(
+    user_id: int | None = None,
+    limit: int = 20,
+    offset: int = 0,
+    query: str | None = None,
+    regex: bool = False,
+    since: str | None = None,
+    until: str | None = None,
+) -> tuple[list[dict], int]:
+    """分页列出批次，返回 (items, 匹配总数)。
+
+    query 默认按批次号/目标做包含匹配；regex=True 时按正则匹配（忽略大小写）。
+    since / until 为时间范围（since 含、until 含），格式见 normalize_batch_time。
+    状态计数按库内聚合，不受明细行数上限影响。
+    """
+    limit = max(1, min(int(limit), 200))
+    offset = max(0, int(offset))
+    since_at = normalize_batch_time(since, end_of_day=False)
+    until_at = normalize_batch_time(until, end_of_day=True)
+    where = []
+    params: list = []
+    if user_id is not None:
+        where.append("user_id=?")
+        params.append(user_id)
+    compiled = None
+    if query:
+        if regex:
+            if _RISKY_NESTED_QUANTIFIER.search(query):
+                raise ValueError("正则包含嵌套量词（如 (a+)+），可能触发回溯爆炸，请简化表达式")
+            try:
+                compiled = re.compile(query, re.IGNORECASE)
+            except re.error as exc:
+                raise ValueError(f"正则表达式无效：{exc}") from exc
+            where.append("(batch_id REGEXP ? OR goal REGEXP ?)")
+            params.extend([query, query])
+        else:
+            escaped = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            where.append("(batch_id LIKE ? ESCAPE '\\' OR goal LIKE ? ESCAPE '\\')")
+            params.extend([f"%{escaped}%", f"%{escaped}%"])
+    if since_at:
+        where.append("created_at >= ?")
+        params.append(since_at)
+    if until_at:
+        where.append("created_at <= ?")
+        params.append(until_at)
+    where_sql = (" WHERE " + " AND ".join(where)) if where else ""
+    timed_out = False
+    with connect() as conn:
+        if compiled is not None:
+            deadline = time.monotonic() + REGEX_BUDGET_SECONDS
+            state = {"timeout": False}
+
+            def over_budget() -> bool:
+                return time.monotonic() > deadline
+
+            def regexp_match(_pattern: str, value: str | None) -> int:
+                # 已超预算则直接短路；单次匹配后再核对预算，超时标记让整次查询失败。
+                if state["timeout"] or over_budget():
+                    state["timeout"] = True
+                    return 0
+                hit = compiled.search((value or "")[:REGEX_TEXT_LIMIT])
+                if over_budget():
+                    state["timeout"] = True
+                return 1 if hit else 0
+
+            conn.create_function("regexp", 2, regexp_match, deterministic=True)
+            # 每 2 万条 VM 指令检查一次预算，让无法在单次匹配内中断的长扫描被整体中止。
+            conn.set_progress_handler(lambda: 1 if over_budget() else 0, 20000)
+        try:
+            total = int(conn.execute(
+                f"SELECT COUNT(*) FROM batches{where_sql}", params,
+            ).fetchone()[0])
+            rows = conn.execute(
+                "SELECT batch_id, user_id, project_id, goal, total, created_at, updated_at"
+                f" FROM batches{where_sql} ORDER BY created_at DESC, rowid DESC LIMIT ? OFFSET ?",
+                (*params, limit, offset),
+            ).fetchall()
+        except sqlite3.OperationalError as exc:
+            if compiled is not None and "interrupted" in str(exc).lower():
+                timed_out = True
+            else:
+                raise
+        finally:
+            if compiled is not None:
+                conn.set_progress_handler(None, 0)
+        if compiled is not None and state["timeout"]:
+            timed_out = True
+        if timed_out:
+            raise ValueError(
+                f"正则执行超出 {REGEX_BUDGET_SECONDS:g} 秒预算，请简化表达式或改用包含模式"
+            )
+        items = [dict(r) for r in rows]
+        if not items:
+            return [], total
+        ids = [item["batch_id"] for item in items]
+        marks = ",".join("?" for _ in ids)
+        if user_id is None:
+            count_rows = conn.execute(
+                f"SELECT batch_id, status, COUNT(*) AS n FROM tasks"
+                f" WHERE batch_id IN ({marks}) GROUP BY batch_id, status",
+                ids,
+            ).fetchall()
+        else:
+            count_rows = conn.execute(
+                f"SELECT batch_id, status, COUNT(*) AS n FROM tasks"
+                f" WHERE batch_id IN ({marks}) AND user_id=? GROUP BY batch_id, status",
+                (*ids, user_id),
+            ).fetchall()
+    by_batch: dict[str, dict[str, int]] = {}
+    for row in count_rows:
+        by_batch.setdefault(row["batch_id"], {})[(row["status"] or "unknown")] = int(row["n"])
+    out = []
+    for item in items:
+        counts = by_batch.get(item["batch_id"], {})
+        out.append({**item, "counts": counts, "total": sum(counts.values()) or int(item["total"] or 0)})
+    return out, total
 
 
 def list_tasks(user_id: int | None = None, limit: int = 100) -> list[dict]:
@@ -314,6 +585,43 @@ def list_tasks(user_id: int | None = None, limit: int = 100) -> list[dict]:
                 (user_id, limit),
             ).fetchall()
     return [dict(r) for r in rows]
+
+
+def list_batch_tasks(batch_id: str, user_id: int | None = None, limit: int = 200) -> list[dict]:
+    """按 batch_id 取一批任务；user_id 为 None 表示管理员看全部。"""
+    limit = max(1, min(int(limit), 500))
+    with connect() as conn:
+        if user_id is None:
+            rows = conn.execute(
+                "SELECT * FROM tasks WHERE batch_id=?"
+                " ORDER BY created_at ASC, rowid ASC LIMIT ?",
+                (batch_id, limit),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM tasks WHERE batch_id=? AND user_id=?"
+                " ORDER BY created_at ASC, rowid ASC LIMIT ?",
+                (batch_id, user_id, limit),
+            ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def batch_status_counts(batch_id: str, user_id: int | None = None) -> tuple[int, dict[str, int]]:
+    """按批次在库里聚合状态计数，不受明细查询行数上限影响。"""
+    with connect() as conn:
+        if user_id is None:
+            rows = conn.execute(
+                "SELECT status, COUNT(*) AS n FROM tasks WHERE batch_id=? GROUP BY status",
+                (batch_id,),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT status, COUNT(*) AS n FROM tasks WHERE batch_id=? AND user_id=?"
+                " GROUP BY status",
+                (batch_id, user_id),
+            ).fetchall()
+    counts = {(row["status"] or "unknown"): int(row["n"]) for row in rows}
+    return sum(counts.values()), counts
 
 
 def update_task(task_id: str, **fields: Any) -> None:
@@ -472,6 +780,7 @@ def task_to_public(row: dict, include_result: bool = False) -> dict:
         "max_steps": row["max_steps"],
         "seed": row.get("seed"),
         "source_root": row.get("source_root"),
+        "batch_id": row.get("batch_id"),
         "status": row["status"],
         "created_at": row.get("created_at"),
         "started_at": row.get("started_at"),

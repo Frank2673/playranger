@@ -317,6 +317,45 @@
     background: linear-gradient(90deg, var(--blue-2), var(--accent));
     width: 0; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
+  .batch-panel {
+    margin-top: 12px; padding: 12px;
+    border: 1px dashed var(--line); border-radius: 10px;
+    background: rgba(10, 15, 21, 0.45);
+  }
+  .batch-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .batch-head b { color: var(--text); font-family: ui-monospace, monospace; }
+  .batch-history-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: 11.5px; color: var(--muted);
+  }
+  .batch-history-bar select,
+  .batch-history-bar input {
+    min-width: 0;
+    background: #0c1118; border: 1px solid var(--line); border-radius: 8px;
+    color: var(--text); font-size: 11.5px; padding: 6px 8px; outline: none;
+  }
+  .batch-history-bar select { flex: 1 0 100%; }
+  .bh-row { display: flex; align-items: center; gap: 6px; flex: 1 0 100%; }
+  .bh-row input { flex: 1 1 0; }
+  .bh-row input[type="date"] { padding: 5px 6px; color-scheme: dark; }
+  .bh-sep { color: #46536b; }
+  .bh-mode { flex: 0 0 auto; }
+  .bh-mode[data-mode="regex"] {
+    border-color: var(--accent); color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+  }
+  .batch-history-bar select:focus, .batch-history-bar input:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .batch-history-page { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .bh-pager { justify-content: space-between; }
+  .batch-meta { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+  .batch-info { font-size: 11.5px; color: var(--muted); margin-top: 6px; word-break: break-all; }
+  .batch-detail { font-size: 11.5px; color: var(--accent-2); margin-top: 6px; line-height: 1.5; }
 
   .pill {
     display: inline-flex; align-items: center; gap: 5px;
@@ -582,6 +621,41 @@
   /* ─── 侧边导航式布局 ─── */
   .two-col { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
 
+  /* ─── 流水线布局（任务页）：01→02→03→04，先左到右、再上到下 ─── */
+  .pipeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .stage {
+    display: flex; flex-direction: column; min-width: 0;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; max-height: 640px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .stage:hover { border-color: rgba(255, 107, 45, 0.32); }
+  .stage-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, rgba(255, 107, 45, 0.09), transparent 62%);
+  }
+  .stage-no {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; line-height: 1;
+    color: var(--accent); letter-spacing: 0.6px;
+    border: 1px solid rgba(255, 107, 45, 0.4); background: rgba(255, 107, 45, 0.1);
+    border-radius: 999px; padding: 4px 8px;
+  }
+  .stage-title { flex: 1 1 auto; min-width: 0; }
+  .stage-title h3 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.4px; }
+  .stage-sub { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+  .stage-head .filters { margin-left: auto; }
+  .stage-body {
+    flex: 1 1 auto; min-height: 0; padding: 14px;
+    overflow-y: auto; scrollbar-width: thin;
+  }
+  .stage .task-list, .stage .events { max-height: none; overflow: visible; }
+  .stage .detail-grid { grid-template-columns: 1fr; }
+  @media (min-width: 1700px) {
+    .pipeline { grid-template-columns: 1.02fr 1.05fr 1.5fr 1.2fr; }
+  }
+
   /* ─── 缺陷分类legend ─── */
   .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
   .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
@@ -598,6 +672,8 @@
     .nav-tabs { order: 3; width: 100%; justify-content: center; }
     main { padding: 16px; }
     .two-col { grid-template-columns: 1fr; }
+    .pipeline { grid-template-columns: 1fr; }
+    .stage { max-height: none; }
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .dash-row { grid-template-columns: 1fr; }
     .auth-shell { margin: 5vh auto 0; padding: 0 16px; }
@@ -913,6 +989,94 @@
   .admin-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
   .admin-key { font-family: var(--mono); color: var(--blue-2); }
   .admin-hint { color: var(--muted); font-size: 11.5px; }
+
+  /* 兼容探针墙 */
+  .cap-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .cap-table th, .cap-table td {
+    padding: 9px 10px; border-bottom: 1px solid var(--line);
+    text-align: left; vertical-align: top; line-height: 1.5;
+  }
+  .cap-table th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; }
+  .cap-kind { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+  .cap-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .cap-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .cap-local-on  { background: rgba(45, 212, 167, .12); color: var(--green); }
+  .cap-local-on  .cap-dot { background: var(--green); }
+  .cap-local-off { background: rgba(122, 138, 163, .12); color: var(--muted); }
+  .cap-local-off .cap-dot { background: var(--muted); }
+  .cap-tier-verified { color: var(--green); }
+  .cap-tier-unverified { color: var(--muted); }
+  .cap-tier-blocked { color: var(--yellow); }
+  .cap-tier-stub {
+    color: var(--muted); text-decoration: underline dashed var(--muted); text-underline-offset: 3px;
+  }
+  .cap-tier { font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+  .cap-ev { color: var(--text); }
+  .cap-reason, .cap-next { color: var(--muted); font-size: 11.5px; }
+  .cap-next { color: var(--yellow-2); }
+  .cap-meta { color: var(--muted); font-size: 10.5px; font-family: var(--mono); margin-top: 3px; word-break: break-all; }
+
+  /* 缺陷因果溯源：2.5D 轨迹带（信息密度优先，文字不旋转）+ 等价表格 */
+  .trace-scroll { overflow-x: auto; padding: 6px 2px 14px; }
+  .trace-lane {
+    position: relative; display: flex; align-items: stretch; gap: 0;
+    min-width: max-content; padding: 30px 14px 8px;
+    perspective: 1100px;
+  }
+  /* 轨道基线（伪厚度） */
+  .trace-lane::before {
+    content: ""; position: absolute; left: 18px; right: 18px; bottom: 26px; height: 10px;
+    background: linear-gradient(180deg, rgba(122,138,163,.28), rgba(122,138,163,.06));
+    border-radius: 6px; transform: rotateX(58deg); transform-origin: center;
+  }
+  .trace-node {
+    position: relative; z-index: 2; width: 76px; flex: 0 0 76px; margin-right: 6px;
+    display: flex; flex-direction: column; align-items: center; cursor: pointer;
+    background: transparent; border: 0; padding: 0;
+  }
+  .trace-flag {
+    font-size: 10px; line-height: 1.25; font-weight: 700; color: #fff; text-align: center;
+    padding: 2px 5px; border-radius: 5px; margin-bottom: 5px; min-height: 15px;
+    max-width: 74px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .trace-flag.sev-critical { background: var(--red); }
+  .trace-flag.sev-high { background: #f59e0b; }
+  .trace-flag.sev-medium { background: var(--yellow); color: #1a2030; }
+  .trace-flag.sev-low, .trace-flag.sev-info { background: var(--blue-2); }
+  .trace-pin {
+    width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent;
+    border-top: 6px solid var(--red); margin-bottom: -1px;
+  }
+  .trace-tile {
+    width: 58px; min-height: 46px; border-radius: 9px; padding: 6px 5px; text-align: center;
+    font-size: 10.5px; line-height: 1.25; color: var(--text);
+    border: 1px solid var(--line);
+    transform: rotateX(16deg); transform-origin: bottom center;
+    box-shadow: 0 6px 0 -2px rgba(0,0,0,.35), 0 10px 16px -10px rgba(0,0,0,.5);
+    transition: transform .12s ease, box-shadow .12s ease, outline-color .12s ease;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  }
+  .trace-node:hover .trace-tile, .trace-node:focus-visible .trace-tile {
+    transform: rotateX(8deg) translateY(-3px); outline: 2px solid var(--blue-2); outline-offset: 2px;
+  }
+  .trace-tile.ok { background: linear-gradient(180deg, rgba(45,212,167,.20), rgba(45,212,167,.08)); border-color: rgba(45,212,167,.4); }
+  .trace-tile.fail { background: linear-gradient(180deg, rgba(255,99,99,.24), rgba(255,99,99,.08)); border-color: rgba(255,99,99,.5); }
+  .trace-tile.active { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .trace-stepno { font-family: var(--mono); font-weight: 700; font-size: 11px; }
+  .trace-act { color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 48px; }
+  .trace-none { color: var(--muted); font-size: 12px; padding: 8px 2px; }
+  .trace-src { font-size: 10.5px; color: var(--muted); margin: 2px 2px 8px; }
+  .trace-src b { color: var(--text); font-family: var(--mono); }
+  .prov-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+  .prov-table th, .prov-table td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.45; }
+  .prov-table th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
+  .prov-table td.mono { font-family: var(--mono); }
+  .prov-na { color: var(--muted); }
+  .prov-integrity-ok { color: var(--green); font-weight: 700; }
+  .prov-integrity-na { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1123,13 +1287,17 @@
         </div>
       </div>
 
-      <div class="two-col">
-        <div>
-          <div class="form-card" style="margin-bottom: 16px;">
-            <div class="panel-head">
-              <h3>新建试玩任务</h3>
-              <span class="sub">单游戏 / 多任务并行</span>
+      <div class="pipeline">
+        <!-- 01 新建任务 -->
+        <section class="stage">
+          <div class="stage-head">
+            <span class="stage-no">01</span>
+            <div class="stage-title">
+              <h3>新建任务</h3>
+              <span class="stage-sub">单游戏 / 多任务并行</span>
             </div>
+          </div>
+          <div class="stage-body">
             <form id="task-form">
               <div class="field">
                 <label for="task-url">游戏 URL 或本地文件</label>
@@ -1161,48 +1329,95 @@
                 <div class="hint">与上方目标/步数/种子/源码根目录共用；单次最多 50 个，非法行会跳过并在结果中列出。</div>
               </div>
               <button class="btn block" type="button" id="task-batch-btn">批量入队</button>
+              <div class="batch-panel" id="batch-panel" hidden>
+                <div class="batch-head">
+                  <span>批次 <b id="batch-id">-</b></span>
+                  <button class="btn small" type="button" id="batch-rerun">重跑未完成</button>
+                  <button class="btn small" type="button" id="batch-close">关闭</button>
+                </div>
+                <div class="batch-info" id="batch-info"></div>
+                <div class="batch-meta" id="batch-meta">--</div>
+                <div class="progress"><i id="batch-bar"></i></div>
+                <div class="batch-detail" id="batch-detail"></div>
+              </div>
+              <div class="batch-history-bar">
+                <label for="batch-history">历史批次</label>
+                <select id="batch-history" title="切换查看历史批次"></select>
+                <div class="bh-row">
+                  <input id="batch-history-search" type="search" placeholder="搜索批次号或目标" />
+                  <button class="btn small bh-mode" type="button" id="batch-history-mode" title="切换搜索模式：包含 / 正则">包含</button>
+                </div>
+                <div class="bh-row">
+                  <input id="batch-history-since" type="date" title="起始日期（含）" />
+                  <span class="bh-sep">~</span>
+                  <input id="batch-history-until" type="date" title="结束日期（含）" />
+                  <button class="btn small" type="button" id="batch-history-reset" title="清除搜索与日期">清空</button>
+                </div>
+                <div class="bh-row bh-pager">
+                  <button class="btn small" type="button" id="batch-history-prev">上一页</button>
+                  <span id="batch-history-page" class="batch-history-page">--</span>
+                  <button class="btn small" type="button" id="batch-history-next">下一页</button>
+                </div>
+              </div>
             </form>
           </div>
+        </section>
 
-          <div class="panel">
-            <div class="board-head">
+        <!-- 02 任务列表 -->
+        <section class="stage">
+          <div class="stage-head">
+            <span class="stage-no">02</span>
+            <div class="stage-title">
               <h3>任务列表</h3>
-              <div class="filters" id="filters">
-                <button type="button" data-filter="all" class="active">全部</button>
-                <button type="button" data-filter="active">进行中</button>
-                <button type="button" data-filter="done">已结束</button>
-              </div>
+              <span class="stage-sub">实时状态</span>
             </div>
-            <div class="task-list" id="task-list">
-              <div class="empty"><span class="emoji">📋</span>还没有任务。上方新建一个试玩任务，Agent 会启动真实浏览器开始试玩。</div>
+            <div class="filters" id="filters">
+              <button type="button" data-filter="all" class="active">全部</button>
+              <button type="button" data-filter="active">进行中</button>
+              <button type="button" data-filter="done">已结束</button>
             </div>
           </div>
-        </div>
-
-        <div>
-          <div class="panel" id="detail-panel">
-            <div class="panel-head">
-              <h3>任务详情</h3>
-              <span class="sub" id="detail-sub">选择任务查看步骤与缺陷</span>
+          <div class="stage-body">
+            <div class="task-list" id="task-list">
+              <div class="empty"><span class="emoji">📋</span>还没有任务。左侧新建一个试玩任务，Agent 会启动真实浏览器开始试玩。</div>
             </div>
+          </div>
+        </section>
+
+        <!-- 03 任务详情 -->
+        <section class="stage">
+          <div class="stage-head">
+            <span class="stage-no">03</span>
+            <div class="stage-title">
+              <h3>任务详情</h3>
+              <span class="stage-sub" id="detail-sub">选择任务查看步骤与缺陷</span>
+            </div>
+          </div>
+          <div class="stage-body" id="detail-panel">
             <div id="detail-body">
               <div class="empty">
                 <span class="emoji">👈</span>
-                点击左侧任务卡片，查看逐步试玩轨迹、缺陷证据与修复建议。
+                点击任务卡片，查看逐步试玩轨迹、缺陷证据与修复建议。
               </div>
             </div>
           </div>
+        </section>
 
-          <div class="panel" style="margin-top: 16px;">
-            <div class="panel-head">
+        <!-- 04 实时事件流 -->
+        <section class="stage">
+          <div class="stage-head">
+            <span class="stage-no">04</span>
+            <div class="stage-title">
               <h3>实时事件流</h3>
-              <span class="sub" id="event-sub">--</span>
+              <span class="stage-sub" id="event-sub">--</span>
             </div>
+          </div>
+          <div class="stage-body">
             <div class="events" id="events">
               <div class="empty">登录后显示调度、异常与缺陷事件。</div>
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </div>
 
@@ -1274,6 +1489,20 @@
             <div class="note">数据来自本机 SQLite 数据库。所有任务和事件都保存在本地，不会上传到任何服务器。</div>
           </div>
         </div>
+      </div>
+
+      <div class="panel" style="margin-top: 16px;">
+        <div class="panel-head">
+          <h3>兼容探针墙</h3>
+          <span class="sub" id="cap-sub">检测中…</span>
+        </div>
+        <p class="note" style="margin:0 0 12px;">
+          两列独立判定，<b>不混用</b>：<b>本机能力</b>是这台机器此刻能否驱动（随环境变化）；
+          <b>真机闭环</b>是该端有没有真实宿主/真机跑通过（人工证据登记）。
+          代码就绪 ≠ 已实测——未闭环端一律显示「未验证」灰色，禁止据此宣称支持。
+        </p>
+        <div id="cap-body"><div class="empty">正在只读探测各端能力…</div></div>
+        <div id="cap-legend" class="note" style="margin-top:10px;"></div>
       </div>
     </div>
 
@@ -1397,6 +1626,18 @@
     bugs: [],
     events: [],
     lastEventId: 0,
+    streamLive: false, // SSE 是否在线；离线时显示「轮询」
+    batch: null, // 最近一次批量入队的批次信息
+    batchDismissed: false, // 用户手动关闭后，本次会话不再自动恢复
+    batchProbe: "", // 已尝试恢复过的批次号，避免反复请求 404
+    batchAt: 0, // 最近一次从服务端同步批次的时刻（毫秒），用于节流
+    batchHistoryAt: 0, // 最近一次拉取历史批次列表的时刻（毫秒），用于节流
+    batchHistoryOffset: 0, // 历史批次分页偏移
+    batchHistoryQuery: "", // 历史批次搜索词（批次号/目标）
+    batchHistoryRegex: false, // 搜索模式：false=包含，true=正则
+    batchHistorySince: "", // 历史批次起始日期（本地日，含）
+    batchHistoryUntil: "", // 历史批次结束日期（本地日，含）
+    batchHistoryTotal: 0, // 历史批次匹配总数
     busy: false,
     poll: null,
     fixRoot: localStorage.getItem("pr_fix_root") || "",
@@ -1533,6 +1774,75 @@
     });
     if (name === "dashboard") renderDashboard();
     if (name === "admin") renderAdmin();
+    if (name === "system") renderCapabilities();
+  }
+
+  // ─── 兼容探针墙（按需只读探测，不进轮询；两维度独立展示）───
+  const CAP_TIER_LABEL = {
+    verified: "已闭环验证",
+    unverified: "未验证",
+    blocked: "环境受限",
+    stub: "协议占位",
+  };
+  const CAP_KIND_LABEL = {
+    web: "Web(DOM/Canvas/WebGL)",
+    android: "Android",
+    windows: "Windows 桌面",
+    linux: "Linux(X11)",
+    ios: "iOS",
+    "unity-altester": "Unity(AltTester)",
+  };
+  let capLoadedAt = 0;
+
+  async function renderCapabilities(force) {
+    // probe 较重：5 分钟内不重复探测，除非强制
+    if (!force && capLoadedAt && Date.now() - capLoadedAt < 5 * 60 * 1000) return;
+    const body = $("cap-body");
+    body.innerHTML = '<div class="empty">正在只读探测各端能力…</div>';
+    let data;
+    try {
+      data = await api("/system/capabilities");
+    } catch (error) {
+      body.innerHTML = '<div class="empty">能力探测失败：' + esc(error.message) + "（不影响其他功能）</div>";
+      return;
+    }
+    capLoadedAt = Date.now();
+    const os = data.os || {};
+    $("cap-sub").textContent =
+      (os.system || "?") + " " + (os.release || "") + " · 探测于 " + (data.generated_at || "");
+
+    const rows = (data.rows || []).map((r) => {
+      const v = r.verification || {};
+      const tierClass = "cap-tier cap-tier-" + (v.tier || "unverified");
+      const tierLabel = CAP_TIER_LABEL[v.tier] || v.tier || "未验证";
+      const local = r.local_available
+        ? '<span class="cap-pill cap-local-on"><span class="cap-dot"></span>本机可驱动</span>'
+        : '<span class="cap-pill cap-local-off"><span class="cap-dot"></span>本机不可用</span>';
+      // 本机不可用的原因可能只是「未绑定目标窗口」，必须原文给出，不能简单等同不支持
+      const reason = r.local_available
+        ? (r.local_warning ? '<div class="cap-reason">' + esc(r.local_warning) + "</div>" : "")
+        : '<div class="cap-reason">原因：' + esc(r.local_reason || "未知") + "</div>";
+      const next = v.next_step ? '<div class="cap-next">补齐路径：' + esc(v.next_step) + "</div>" : "";
+      const meta = v.source
+        ? '<div class="cap-meta">证据：' + esc(v.evidence || "-") +
+          " · " + esc(v.source) + " · " + esc(v.date || "未注明日期") + "</div>"
+        : "";
+      const scope = v.scope ? '<div class="cap-reason">范围：' + esc(v.scope) + "</div>" : "";
+      return "<tr><td class=\"cap-kind\">" + esc(CAP_KIND_LABEL[r.kind] || r.kind) + "</td>" +
+        "<td>" + local + reason + "</td>" +
+        "<td><span class=\"" + tierClass + "\">" + tierLabel + "</span>" + scope + next + meta + "</td></tr>";
+    }).join("");
+
+    body.innerHTML = '<table class="cap-table"><thead><tr>' +
+      "<th>目标端</th><th>本机能力（动态探测）</th><th>真机/真实宿主闭环（人工证据）</th>" +
+      "</tr></thead><tbody>" + rows + "</tbody></table>";
+
+    const lg = data.legend || {};
+    $("cap-legend").innerHTML = "图例：" +
+      '<b class="cap-tier cap-tier-verified">■ 已闭环</b> ' + esc(lg.verified || "") + "　" +
+      '<b class="cap-tier cap-tier-unverified">■ 未验证</b> ' + esc(lg.unverified || "") + "　" +
+      '<b class="cap-tier cap-tier-blocked">■ 环境受限</b> ' + esc(lg.blocked || "") + "　" +
+      '<b class="cap-tier cap-tier-stub">▫ 占位</b> ' + esc(lg.stub || "");
   }
 
   document.querySelectorAll(".nav-tab").forEach((tab) => {
@@ -1605,6 +1915,11 @@
           if (mergeEvents(data.events, data.last_id)) scheduleRefresh();
         } catch (error) { /* 单条脏数据不影响连接 */ }
       });
+      es.addEventListener("pr_snapshot", (event) => {
+        try { applySnapshot(JSON.parse(event.data)); } catch (error) { /* 快照损坏则忽略 */ }
+      });
+      es.onopen = () => { state.streamLive = true; updateStreamLabel(); };
+      es.onerror = () => { state.streamLive = false; updateStreamLabel(); };
     } catch (error) { state.es = null; }
   }
 
@@ -2071,14 +2386,51 @@
     try {
       const data = await api("/tasks/batch", { method: "POST", body: JSON.stringify(payload) });
       const failed = data.failed || [];
-      toast("已入队 " + data.total + " 个任务" + (failed.length ? "，" + failed.length + " 行失败" : ""),
+      const duplicates = data.duplicates || [];
+      const notes = [];
+      if (failed.length) notes.push(failed.length + " 行失败");
+      if (duplicates.length) notes.push(duplicates.length + " 行重复已跳过");
+      toast("已入队 " + data.total + " 个任务" + (notes.length ? "，" + notes.join("、") : ""),
         "success");
+      state.batch = {
+        batch_id: data.batch_id || "",
+        total: data.total || 0,
+        counts: data.batch_id ? { queued: data.total || 0 } : {},
+        failed,
+        duplicates,
+      };
+      renderBatch();
       if (data.created && data.created.length) {
         state.selectedId = data.created[data.created.length - 1].id;
       }
       $("task-batch").value = "";
       await refreshTasks();
+      if (state.batch && state.batch.batch_id) await loadBatch(state.batch.batch_id);
+      await loadBatchHistory(true);
       if (state.selectedId) await refreshDetail(true);
+    } catch (error) { toast(error.message, "error"); }
+    finally { btn.disabled = false; }
+  });
+
+  $("batch-close").addEventListener("click", () => {
+    state.batch = null;
+    state.batchDismissed = true;
+    renderBatch();
+  });
+
+  // 按批次重跑未完成任务（failed/cancelled/interrupted），生成新批次
+  $("batch-rerun").addEventListener("click", async () => {
+    if (!state.batch || !state.batch.batch_id) return;
+    const btn = $("batch-rerun");
+    btn.disabled = true;
+    try {
+      const data = await api("/batches/" + encodeURIComponent(state.batch.batch_id) + "/rerun",
+        { method: "POST" });
+      toast("已重跑 " + data.total + " 个未完成任务（跳过 " + (data.skipped || 0) + " 个已完成）",
+        "success");
+      await refreshTasks();
+      await loadBatch(data.batch_id);
+      await loadBatchHistory(true);
     } catch (error) { toast(error.message, "error"); }
     finally { btn.disabled = false; }
   });
@@ -2386,6 +2738,111 @@
     paintReplay();
   }
 
+  // ─── 缺陷因果溯源：只读取 steps 与 defect.json 已落盘字段，绝不臆造截图或指标 ───
+  function bugOriginStep(bug) {
+    const fromSource = bug.source && bug.source.origin_step != null ? Number(bug.source.origin_step) : null;
+    if (fromSource != null && !Number.isNaN(fromSource)) return fromSource;
+    const fromProv = bug.provenance_summary && bug.provenance_summary.origin_step != null
+      ? Number(bug.provenance_summary.origin_step) : null;
+    return fromProv != null && !Number.isNaN(fromProv) ? fromProv : null;
+  }
+
+  function traceSevClass(sev) {
+    const s = String(sev || "info").toLowerCase();
+    if (s === "critical" || s === "blocker" || s === "严重") return "sev-critical";
+    if (s === "high" || s === "major" || s === "高") return "sev-high";
+    if (s === "medium" || s === "normal" || s === "中") return "sev-medium";
+    if (s === "low" || s === "minor" || s === "低") return "sev-low";
+    return "sev-info";
+  }
+
+  function tracePanelHtml() {
+    const steps = state.steps || [];
+    const bugs = state.bugs || [];
+    if (!steps.length && !bugs.length) {
+      return '<div class="trace-none">暂无轨迹与缺陷数据。任务运行后这里会把每个缺陷映射到触发它的具体步骤。</div>';
+    }
+
+    // origin_step → 在该步检出的缺陷
+    const byStep = new Map();
+    bugs.forEach((bug) => {
+      const origin = bugOriginStep(bug);
+      if (origin == null) return;
+      if (!byStep.has(origin)) byStep.set(origin, []);
+      byStep.get(origin).push(bug);
+    });
+
+    let lane = "";
+    if (steps.length) {
+      lane = '<div class="trace-scroll"><div class="trace-lane" id="trace-lane">';
+      steps.forEach((step, idx) => {
+        const stepNo = Number(step.step) || (idx + 1);
+        const action = step.action || {};
+        const actName = action.type || action.action_type || "action";
+        const verification = step.verification || {};
+        const ok = verification.success !== false && step.execution_ok !== false;
+        const flags = byStep.get(stepNo) || [];
+        const flagHtml = flags.length
+          ? flags.map((b) => '<span class="trace-flag ' + traceSevClass(b.severity) +
+              '" title="' + esc(b.bug_id + " · " + (b.title || "")) + '">' + esc(b.bug_id || "BUG") + "</span>").join("")
+          : '<span class="trace-flag" style="background:transparent"></span>';
+        const pinHtml = flags.length ? '<div class="trace-pin"></div>' : "";
+        lane += '<button type="button" class="trace-node" data-trace-step="' + idx + '" data-stepno="' + stepNo +
+          '" title="第 ' + stepNo + ' 步 · ' + esc(actName) + '">' +
+          flagHtml + pinHtml +
+          '<span class="trace-tile ' + (ok ? "ok" : "fail") + (idx === state.replay.idx ? " active" : "") + '">' +
+          '<span class="trace-stepno">#' + esc(stepNo) + "</span>" +
+          '<span class="trace-act">' + esc(actName) + "</span></span></button>";
+      });
+      lane += "</div></div>";
+    } else {
+      lane = '<div class="trace-none">本任务没有可回放的步骤记录（steps.jsonl 缺失或为空）。</div>';
+    }
+
+    // 等价表格：每个缺陷一行，逐项展示 provenance_summary 真值，未登记显式标灰
+    const na = '<span class="prov-na">未登记</span>';
+    const num = (v) => (v === null || v === undefined || v === "" ? na : esc(String(v)));
+    const rows = bugs.length
+      ? bugs.map((bug) => {
+          const origin = bugOriginStep(bug);
+          const prov = bug.provenance_summary || {};
+          const integ = (bug.provenance && bug.provenance.evidence_integrity) || {};
+          const integCell = integ.entries != null
+            ? '<span class="prov-integrity-' + (integ.tampered === false ? "ok" : "na") + '">' +
+              (integ.tampered === false ? "完整未篡改" : "需人工核查") + "</span><div class='trace-src'>" +
+              esc((integ.hash_alg || "sha256") + " · " + integ.entries + " 条证据") + "</div>"
+            : na;
+          const channels = (prov.channels || []).length ? prov.channels.map(esc).join("、") : null;
+          const repro = bug.reproduction_rate != null
+            ? (Number(bug.reproduction_rate) * 100).toFixed(0) + "%（" + (bug.reproduction_attempts ?? "?") + " 次复现）"
+            : null;
+          return "<tr>" +
+            '<td class="mono">' + esc(bug.bug_id || "BUG") + "</td>" +
+            '<td class="mono">' + (origin != null
+              ? '<a href="javascript:void(0)" data-trace-goto="' + esc(origin) + '">第 ' + origin + " 步</a>" : na) + "</td>" +
+            "<td>" + esc(prov.origin_action || (bug.source && bug.source.channel) || "") + "</td>" +
+            '<td class="mono">' + esc(prov.origin_target || "") + "</td>" +
+            "<td>" + (channels ? channels : na) + "</td>" +
+            "<td>" + num(prov.state_diff_count) + "</td>" +
+            "<td>" + num(prov.screenshot_count) + "</td>" +
+            "<td>" + (repro ? repro : na) + "</td>" +
+            "<td>" + integCell + "</td>" +
+            "</tr>";
+        }).join("")
+      : '<tr><td colspan="9" class="prov-na" style="padding:12px">该任务暂无缺陷。</td></tr>';
+
+    const noOrigin = bugs.filter((b) => bugOriginStep(b) == null).length;
+    const table =
+      '<div class="trace-scroll"><table class="prov-table"><thead><tr>' +
+      "<th>缺陷</th><th>检出步</th><th>动作/通道</th><th>目标</th><th>证据通道</th><th>状态差异</th><th>截图数</th><th>复现率</th><th>证据完整性</th>" +
+      "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
+      (noOrigin
+        ? '<div class="trace-src">注：' + noOrigin + " 个缺陷未登记 origin_step，无法在轨迹上定位（旧版数据或缺字段）。</div>"
+        : "");
+
+    return lane + table;
+  }
+
   function renderDetail() {
     const body = $("detail-body");
     // 轮询会周期性重渲染详情；记下正在输入的测试命令，渲染后还原焦点与光标
@@ -2397,7 +2854,7 @@
     const task = state.detail || selectedTask();
     if (!task) {
       stopReplay();
-      body.innerHTML = '<div class="empty"><span class="emoji">👈</span>点击左侧任务卡片，查看逐步试玩轨迹、缺陷证据与修复建议。</div>';
+      body.innerHTML = '<div class="empty"><span class="emoji">👈</span>点击任务卡片，查看逐步试玩轨迹、缺陷证据与修复建议。</div>';
       $("detail-sub").textContent = "选择任务查看步骤与缺陷";
       return;
     }
@@ -2459,6 +2916,8 @@
       '<div class="detail-head"><h2>' + esc(task.game_url) + "</h2>" +
       '<div class="meta">目标：' + esc(task.goal) + "</div>" +
       '<div class="kv">' + info.join("") + "</div></div>" +
+      '<div class="panel-head" style="margin-top:18px"><h3>缺陷因果溯源</h3><span class="sub">检出步 ↔ ReAct 轨迹</span></div>' +
+      '<div id="trace-panel">' + tracePanelHtml() + "</div>" +
       '<div class="panel-head" style="margin-top:18px"><h3>试玩轨迹</h3><span class="sub">' + state.steps.length + " 步</span></div>" +
       '<div class="timeline">' + stepsHtml + "</div>" +
       replayPanelHtml() +
@@ -2478,6 +2937,32 @@
     }
     paintReplay();
   }
+
+  // 缺陷因果溯源：点轨迹节点或表格「第 N 步」→ 定位到现有 Replay 的对应步骤
+  $("detail-body").addEventListener("click", (event) => {
+    const node = event.target.closest("button[data-trace-step]");
+    const gotoEl = event.target.closest("[data-trace-goto]");
+    if (!node && !gotoEl) return;
+    if (!state.steps.length) return;
+    let idx = -1;
+    if (node) {
+      idx = Number(node.getAttribute("data-trace-step"));
+    } else {
+      const targetStep = Number(gotoEl.getAttribute("data-trace-goto"));
+      idx = state.steps.findIndex((s) => Number(s.step) === targetStep);
+      if (idx === -1 && targetStep >= 1) idx = Math.min(targetStep - 1, state.steps.length - 1);
+    }
+    if (idx >= 0 && idx < state.steps.length) {
+      seekReplay(idx); // 内部已 paintReplay()，不再整页 renderDetail（避免重复拉取/抖动）
+      // 仅同步轨迹瓦片高亮，与现有 replay 圆点的局部更新方式一致
+      document.querySelectorAll("#detail-body .trace-tile").forEach((tile) => {
+        const btn = tile.closest("button[data-trace-step]");
+        tile.classList.toggle("active", !!btn && Number(btn.getAttribute("data-trace-step")) === idx);
+      });
+      const replay = document.querySelector("#replay-shot");
+      if (replay && replay.scrollIntoView) replay.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
 
   $("detail-body").addEventListener("click", async (event) => {
     const button = event.target.closest("button[data-fix]");
@@ -2623,6 +3108,235 @@
     return "info";
   }
 
+  function updateStreamLabel() {
+    $("event-sub").textContent = "最新 #" + state.lastEventId + (state.streamLive ? " · 实时" : " · 轮询");
+  }
+
+  // ─── 批量任务面板 ───
+  function renderBatch() {
+    const panel = $("batch-panel");
+    if (!state.batch || !state.batch.batch_id) { panel.hidden = true; return; }
+    panel.hidden = false;
+    const batch = state.batch;
+    const counts = batch.counts || {};
+    const total = Number(batch.total || 0);
+    const done = ["completed", "failed", "cancelled", "interrupted"]
+      .reduce((sum, key) => sum + Number(counts[key] || 0), 0);
+    const percent = total ? Math.round(done / total * 100) : 0;
+    $("batch-id").textContent = batch.batch_id;
+    const historySelect = $("batch-history");
+    if (historySelect.querySelector('option[value="' + batch.batch_id + '"]')) {
+      historySelect.value = batch.batch_id;
+    }
+    $("batch-bar").style.width = percent + "%";
+    const infoParts = [];
+    if (batch.goal) infoParts.push("目标：" + batch.goal);
+    if (batch.created_at) {
+      const created = new Date(batch.created_at);
+      if (!Number.isNaN(created.getTime())) {
+        infoParts.push("创建 " + created.toLocaleString("zh-CN", { hour12: false }));
+      }
+    }
+    $("batch-info").textContent = infoParts.join(" · ");
+    $("batch-meta").textContent = "完成 " + done + "/" + total +
+      " · 运行 " + (counts.running || 0) + " · 排队 " + (counts.queued || 0);
+    const details = [];
+    if (batch.failed && batch.failed.length) {
+      details.push("失败行：" + batch.failed.map((item) => item.game_url + "（" + item.error + "）").join("；"));
+    }
+    if (batch.duplicates && batch.duplicates.length) {
+      details.push("重复跳过：" + batch.duplicates.map((item) => item.game_url).join("；"));
+    }
+    $("batch-detail").textContent = details.join("  ");
+  }
+
+  // 刷新/重进页面后从服务端恢复批次明细（重复、失败行都在库里）
+  async function loadBatch(batchId) {
+    if (!batchId) return;
+    try {
+      const data = await api("/batches/" + encodeURIComponent(batchId));
+      state.batch = {
+        batch_id: data.batch_id,
+        total: data.total || 0,
+        counts: data.counts || {},
+        failed: data.failed || [],
+        duplicates: data.duplicates || [],
+        created_at: data.created_at,
+        goal: data.goal,
+        max_steps: data.max_steps,
+      };
+      renderBatch();
+      state.batchAt = Date.now();
+    } catch (error) {
+      if (state.batch && state.batch.batch_id === batchId) { state.batch = null; renderBatch(); }
+    }
+  }
+
+  // 历史批次：常驻面板外，分页 + 关键词/正则 + 时间范围，关闭面板后仍可切换
+  const BATCH_PAGE_SIZE = 20;
+
+  // 本地日历日 → UTC ISO（date 输入不含时区，统一按浏览器本地日换算）
+  function historyDayIso(value, endOfDay) {
+    if (!value) return "";
+    const stamp = new Date(value + (endOfDay ? "T23:59:59" : "T00:00:00"));
+    return isNaN(stamp.getTime()) ? "" : stamp.toISOString();
+  }
+
+  async function loadBatchHistory(force = false) {
+    if (!force && Date.now() - state.batchHistoryAt < 10000) return;
+    const select = $("batch-history");
+    const params = new URLSearchParams({
+      limit: String(BATCH_PAGE_SIZE), offset: String(state.batchHistoryOffset),
+    });
+    if (state.batchHistoryQuery) params.set("q", state.batchHistoryQuery);
+    if (state.batchHistoryRegex) params.set("regex", "true");
+    const since = historyDayIso(state.batchHistorySince, false);
+    const until = historyDayIso(state.batchHistoryUntil, true);
+    if (since) params.set("since", since);
+    if (until) params.set("until", until);
+    try {
+      const data = await api("/batches?" + params.toString());
+      state.batchHistoryAt = Date.now();
+      state.batchHistoryTotal = Number(data.total || 0);
+      const items = data.batches || [];
+      const current = (state.batch && state.batch.batch_id) || "";
+      // 当前批次不在本页时补一个占位项，避免选区丢失
+      const pinned = current && !items.some((item) => item.batch_id === current)
+        ? '<option value="' + esc(current) + '">' + esc(current + " · 当前批次") + "</option>"
+        : "";
+      const filtered = Boolean(
+        state.batchHistoryQuery || state.batchHistorySince || state.batchHistoryUntil,
+      );
+      select.innerHTML = pinned + (items.length ? items.map((item) => {
+        const counts = item.counts || {};
+        const done = ["completed", "failed", "cancelled", "interrupted"]
+          .reduce((sum, key) => sum + Number(counts[key] || 0), 0);
+        return '<option value="' + esc(item.batch_id) + '">' +
+          esc(item.batch_id + " · " + done + "/" + Number(item.total || 0) +
+            (item.goal ? " · " + item.goal : "")) + "</option>";
+      }).join("") : '<option value="">' + (filtered ? "无匹配批次" : "暂无历史批次") + "</option>");
+      if (current && select.querySelector('option[value="' + current + '"]')) {
+        select.value = current;
+      }
+      const pages = Math.max(1, Math.ceil(state.batchHistoryTotal / BATCH_PAGE_SIZE));
+      $("batch-history-page").textContent =
+        (Math.floor(state.batchHistoryOffset / BATCH_PAGE_SIZE) + 1) + "/" + pages +
+        "（共 " + state.batchHistoryTotal + "）";
+      $("batch-history-prev").disabled = state.batchHistoryOffset <= 0;
+      $("batch-history-next").disabled = state.batchHistoryOffset + BATCH_PAGE_SIZE >= state.batchHistoryTotal;
+    } catch (error) {
+      select.innerHTML = '<option value="">筛选条件无效或加载失败</option>';
+      if (error && error.message) toast(error.message, "error");
+    }
+  }
+
+  async function switchBatch(batchId) {
+    if (!batchId) return;
+    state.batchDismissed = false;
+    await loadBatch(batchId);
+    if (!state.batch || state.batch.batch_id !== batchId) toast("批次 " + batchId + " 不可用", "error");
+  }
+
+  $("batch-history").addEventListener("change", (event) => switchBatch(event.target.value));
+
+  function reloadHistoryFiltered() {
+    state.batchHistoryOffset = 0;
+    loadBatchHistory(true);
+  }
+
+  let batchSearchTimer = 0;
+  $("batch-history-search").addEventListener("input", (event) => {
+    clearTimeout(batchSearchTimer);
+    batchSearchTimer = setTimeout(() => {
+      state.batchHistoryQuery = event.target.value.trim();
+      reloadHistoryFiltered();
+    }, 300);
+  });
+  // 搜索框/日期都在表单内，回车会触发新建任务提交，这里拦截
+  $("batch-history-search").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    clearTimeout(batchSearchTimer);
+    state.batchHistoryQuery = event.target.value.trim();
+    reloadHistoryFiltered();
+  });
+  $("batch-history-mode").addEventListener("click", () => {
+    state.batchHistoryRegex = !state.batchHistoryRegex;
+    const btn = $("batch-history-mode");
+    btn.dataset.mode = state.batchHistoryRegex ? "regex" : "contains";
+    btn.textContent = state.batchHistoryRegex ? "正则" : "包含";
+    btn.title = state.batchHistoryRegex
+      ? "当前：正则匹配（忽略大小写），点击切回包含"
+      : "当前：包含匹配，点击切到正则";
+    reloadHistoryFiltered();
+  });
+  $("batch-history-since").addEventListener("change", (event) => {
+    state.batchHistorySince = event.target.value;
+    reloadHistoryFiltered();
+  });
+  $("batch-history-until").addEventListener("change", (event) => {
+    state.batchHistoryUntil = event.target.value;
+    reloadHistoryFiltered();
+  });
+  $("batch-history-reset").addEventListener("click", () => {
+    clearTimeout(batchSearchTimer);
+    state.batchHistoryQuery = "";
+    state.batchHistorySince = "";
+    state.batchHistoryUntil = "";
+    state.batchHistoryRegex = false;
+    $("batch-history-search").value = "";
+    $("batch-history-since").value = "";
+    $("batch-history-until").value = "";
+    const btn = $("batch-history-mode");
+    btn.dataset.mode = "contains";
+    btn.textContent = "包含";
+    btn.title = "切换搜索模式：包含 / 正则";
+    reloadHistoryFiltered();
+  });
+  $("batch-history-prev").addEventListener("click", () => {
+    state.batchHistoryOffset = Math.max(0, state.batchHistoryOffset - BATCH_PAGE_SIZE);
+    loadBatchHistory(true);
+  });
+  $("batch-history-next").addEventListener("click", () => {
+    state.batchHistoryOffset += BATCH_PAGE_SIZE;
+    loadBatchHistory(true);
+  });
+
+  function recomputeBatch() {
+    if (!state.batch || !state.batch.batch_id) return;
+    const rows = state.tasks.filter((task) => task.batch_id === state.batch.batch_id);
+    if (!rows.length) return;
+    // 任务列表有条数上限：只有本地看全整批时才重算，否则保留服务端聚合值
+    if (rows.length >= Number(state.batch.total || 0)) {
+      const counts = {};
+      rows.forEach((task) => { counts[task.status] = (counts[task.status] || 0) + 1; });
+      state.batch.total = rows.length;
+      state.batch.counts = counts;
+    }
+    renderBatch();
+  }
+
+  // SSE 任务快照：只更新已知任务的状态字段，不覆盖批次明细
+  function applySnapshot(snap) {
+    const rows = (snap && snap.tasks) || [];
+    if (!rows.length) return;
+    const byId = {};
+    rows.forEach((row) => { byId[row.id] = row; });
+    let changed = false;
+    state.tasks.forEach((task) => {
+      const row = byId[task.id];
+      if (!row) return;
+      if (task.status !== row.status ||
+          Number(task.current_step) !== Number(row.current_step) ||
+          Number(task.bugs_found) !== Number(row.bugs_found)) changed = true;
+      task.status = row.status;
+      task.current_step = row.current_step;
+      task.bugs_found = row.bugs_found;
+      if (row.batch_id) task.batch_id = row.batch_id;
+    });
+    if (changed) { renderTasks(); recomputeBatch(); }
+  }
+
   function renderEvents() {
     const box = $("events");
     if (!state.events.length) {
@@ -2641,7 +3355,7 @@
     }).join("");
     flashEventIds = new Set();
     box.scrollTop = box.scrollHeight;
-    $("event-sub").textContent = "最新 #" + state.lastEventId;
+    updateStreamLabel();
   }
 
   // ─── 轮询 ───
@@ -2649,10 +3363,25 @@
     const data = await api("/tasks?limit=200");
     state.tasks = data.tasks || [];
     renderTasks();
+    recomputeBatch();
+    if (!state.batch && !state.batchDismissed) {
+      const recent = state.tasks.find((task) => task.batch_id);
+      if (recent && recent.batch_id !== state.batchProbe) {
+        state.batchProbe = recent.batch_id;
+        await loadBatch(recent.batch_id);
+        await loadBatchHistory(true);
+      }
+    }
     if (state.selectedId && !state.detail) {
       const found = state.tasks.find((task) => task.id === state.selectedId);
       if (found) state.detail = found;
     }
+    // 活跃批次定期向服务端同步，避免任务超过列表上限后进度停在初始值
+    if (state.batch && state.batch.batch_id && Date.now() - state.batchAt >= 5000) {
+      await loadBatch(state.batch.batch_id);
+    }
+    // 历史批次栏常驻：首次进入且没有可恢复批次时也填充一次
+    if (!state.batchHistoryAt) await loadBatchHistory();
   }
 
   async function refreshDetail(force = false) {
@@ -2723,17 +3452,27 @@
     return parts.length ? parts.join(" / ") : "-";
   }
 
+  // 分区容错：任一管理子接口失败只降级对应区块，不拖垮整页（401 已在 api() 内处理）。
+  const settled = (p) => p.then((value) => ({ ok: true, value })).catch((error) => ({ ok: false, error }));
+
   async function renderAdmin() {
-    try {
-      const [overview, clusters, users] = await Promise.all([
-        api("/admin/overview"), api("/admin/clusters"), api("/admin/users"),
-      ]);
-      $("admin-users").textContent = overview.users;
-      $("admin-tasks").textContent = overview.tasks;
+    const [overviewR, clustersR, usersR] = await Promise.all([
+      settled(api("/admin/overview")), settled(api("/admin/clusters")), settled(api("/admin/users")),
+    ]);
+
+    if (overviewR.ok) {
+      $("admin-users").textContent = overviewR.value.users;
+      $("admin-tasks").textContent = overviewR.value.tasks;
+    } else {
+      $("admin-users").textContent = "--";
+      $("admin-tasks").textContent = "--";
+    }
+
+    if (clustersR.ok) {
+      const clusters = clustersR.value;
       $("admin-bugs").textContent = clusters.total_bugs;
       $("admin-clusters").textContent = clusters.total_clusters;
       $("admin-sub").textContent = "扫描 " + clusters.total_tasks_scanned + " 个任务 · " + clusters.generated_at;
-      $("admin-user-sub").textContent = users.total + " 个账号";
 
       const rows = clusters.clusters || [];
       $("admin-cluster-body").innerHTML = rows.length
@@ -2746,7 +3485,17 @@
             '<td class="admin-hint">' + esc((c.fix_hints || []).join("；") || (c.affected_modules || []).join(" / ") || "-") + "</td></tr>"
           ).join("") + "</tbody></table>"
         : '<div class="empty">还没有可聚类的缺陷。跑一个任务后这里会出现聚类结果。</div>';
+    } else {
+      $("admin-bugs").textContent = "--";
+      $("admin-clusters").textContent = "--";
+      $("admin-sub").textContent = "聚类模块暂不可用";
+      $("admin-cluster-body").innerHTML =
+        '<div class="empty">缺陷聚类暂不可用（' + esc(clustersR.error.message) + "）。其余模块不受影响。</div>";
+    }
 
+    if (usersR.ok) {
+      const users = usersR.value;
+      $("admin-user-sub").textContent = users.total + " 个账号";
       $("admin-user-body").innerHTML = users.users.length
         ? '<table class="admin-table"><thead><tr><th>用户名</th><th>角色</th><th>创建时间</th></tr></thead><tbody>' +
           users.users.map((u) =>
@@ -2754,14 +3503,16 @@
             '<td class="admin-hint">' + esc(u.created_at || "-") + "</td></tr>"
           ).join("") + "</tbody></table>"
         : '<div class="empty">暂无用户。</div>';
-    } catch (error) {
-      toast(error.message, "error");
+    } else {
+      $("admin-user-sub").textContent = "成员暂不可用";
+      $("admin-user-body").innerHTML =
+        '<div class="empty">成员列表暂不可用（' + esc(usersR.error.message) + "）。</div>";
     }
   }
 
   async function exportClusters(format) {
     try {
-      const resp = await fetch(BASE + "/admin/clusters/export?format=" + format, {
+      const resp = await fetch("/api/console/admin/clusters/export?format=" + format, {
         headers: state.token ? { "X-Pr-Session": state.token } : {},
         credentials: "same-origin",
       });

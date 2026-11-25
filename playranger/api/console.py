@@ -219,6 +219,113 @@ def system_info(user: dict = Depends(require_user)) -> dict:
     return snap
 
 
+# 真机/真实宿主闭环验证登记（人工证据，非本机 probe）。
+# 关键区分：probe 的 available 只代表「这台运行机此刻能否驱动该端」，
+# 不代表「该端已完成真实闭环验证」。两者必须分列，禁止把「代码就绪」说成「已实测」。
+# 每条证据可回溯到 docs/COMPATIBILITY_多端支持矩阵.md；新增真机证据时连同 source 一起更新。
+_VERIFICATION_LEDGER: dict[str, dict] = {
+    "web": {
+        "verified": True,
+        "tier": "verified",
+        "evidence": "DOM 生产可用；Canvas/WebGL 以 2048 MIT 夹具做真实对照（SHA-256 校验）",
+        "scope": "DOM 全链路；Canvas/WebGL 断言须走视觉",
+        "source": "docs/COMPATIBILITY_多端支持矩阵.md",
+        "date": "2026-11-23",
+    },
+    "windows": {
+        "verified": True,
+        "tier": "verified",
+        "evidence": "Win11 1600×952 PNG 截图 3/3；静止窗口正确标记 suspected_freeze",
+        "scope": "Win32 SetCursorPos/mouse_event/keybd_event；UIA 可选",
+        "source": "docs/COMPATIBILITY_多端支持矩阵.md",
+        "date": "2026-11-23",
+    },
+    "android": {
+        "verified": False,
+        "tier": "unverified",
+        "evidence": "代码+单测；本机无 adb/真机，未做闭环",
+        "scope": "adb shell input + uiautomator XML；原生渲染节点树可能为空",
+        "source": "docs/COMPATIBILITY_多端支持矩阵.md",
+        "date": "2026-11-23",
+        "next_step": "Android emulator(软件渲染)+adb 跑通，或接真机录证",
+    },
+    "linux": {
+        "verified": False,
+        "tier": "unverified",
+        "evidence": "代码+单测；无 Linux 宿主，未做闭环",
+        "scope": "仅 X11/XWayland + xdotool；Wayland 原生无法注入",
+        "source": "docs/COMPATIBILITY_多端支持矩阵.md",
+        "date": "2026-11-23",
+        "next_step": "Docker + Xvfb + xdotool + llvmpipe 软渲染验证 X11 链路",
+    },
+    "ios": {
+        "verified": False,
+        "tier": "blocked",
+        "evidence": "代码+单测；无 macOS 宿主，WDA 闭环无法在本环境验证",
+        "scope": "需 macOS + WebDriverAgent(8100)；免费证书 7 天重签",
+        "source": "docs/COMPATIBILITY_多端支持矩阵.md",
+        "date": "2026-11-23",
+        "next_step": "外部 Mac CI 跑 WDA；本环境只能保留契约测试，禁止标记已验证",
+    },
+    "unity-altester": {
+        "verified": False,
+        "tier": "stub",
+        "evidence": "纯协议占位，capabilities 恒为 available=False，真值/动作均未实现",
+        "scope": "无；闭环未验证",
+        "source": "docs/COMPATIBILITY_多端支持矩阵.md",
+        "date": "2026-11-23",
+        "next_step": "接入 AltTester WebSocket 协议并用示例 Unity 工程验证",
+    },
+}
+
+
+@router.get("/system/capabilities")
+def system_capabilities(user: dict = Depends(require_user)) -> dict:
+    """兼容探针墙数据：本机动态能力（只读 probe）× 真机闭环验证登记（静态证据）。
+
+    - local：来自 probe_all()/run_doctor()，描述「这台机器现在能不能驱动」，随环境变化。
+    - verification：人工真机证据登记，描述「该端有没有真实闭环过」，不随本机环境变化。
+    - 矩阵每格同时给两个维度，前端据 tier 上色：verified 绿 / unverified 灰 / blocked 琥珀 / stub 描边。
+    """
+    from playranger.platform.doctor import run_doctor
+
+    report = run_doctor(network=False)
+    rows: list[dict] = []
+    for kind, info in report.get("adapters", {}).items():
+        ledger = _VERIFICATION_LEDGER.get(
+            kind,
+            {
+                "verified": False,
+                "tier": "unverified",
+                "evidence": "缺验证登记",
+                "source": None,
+                "date": None,
+            },
+        )
+        rows.append(
+            {
+                "kind": kind,
+                "local_available": bool(info.get("available")),
+                "local_reason": info.get("reason"),
+                "local_warning": info.get("warning"),
+                "verification": ledger,
+            }
+        )
+    return {
+        "os": report.get("os"),
+        "summary": report.get("summary"),
+        "remediation": report.get("remediation"),
+        "rows": rows,
+        "legend": {
+            "verified": "有真实宿主/真机闭环证据",
+            "unverified": "代码+单测就绪，缺真机闭环（显示为未验证）",
+            "blocked": "本环境无法验证（需特定硬件/系统）",
+            "stub": "协议占位，功能未实现",
+        },
+        "generated_at": db.now_iso(),
+    }
+
+
 # ─── 任务 ───────────────────────────────────────────────────────
 
 
@@ -241,6 +348,7 @@ def _enqueue_task(
     seed: int | None,
     source_root: str,
     project_id: str,
+    batch_id: str = "",
 ) -> dict:
     """归一化 URL → 落库 → 交给调度器；单任务与批量共用。"""
     try:
@@ -259,6 +367,7 @@ def _enqueue_task(
         "max_steps": max_steps,
         "seed": seed,
         "source_root": str(root) if root else "",
+        "batch_id": batch_id or None,
         "status": "queued",
         "output_dir": str(task_output_dir(task_id)),
         "created_at": db.now_iso(),
@@ -284,12 +393,20 @@ def create_task(req: CreateTaskRequest, user: dict = Depends(require_user)) -> d
 
 @router.post("/tasks/batch")
 def create_tasks_batch(req: BatchCreateRequest, user: dict = Depends(require_user)) -> dict:
+    batch_id = "b" + uuid.uuid4().hex[:8]
     created: list[dict] = []
     failed: list[dict] = []
-    for raw in req.game_urls:
+    duplicates: list[dict] = []
+    seen: dict[str, int] = {}
+    for index, raw in enumerate(req.game_urls):
         url = (raw or "").strip()
         if not url:
             continue
+        first = seen.get(url)
+        if first is not None:  # 同批重复行只入队一次，避免重复烧浏览器时长
+            duplicates.append({"game_url": url, "index": index, "first_index": first})
+            continue
+        seen[url] = index
         try:
             created.append(_enqueue_task(
                 user,
@@ -299,15 +416,162 @@ def create_tasks_batch(req: BatchCreateRequest, user: dict = Depends(require_use
                 seed=req.seed,
                 source_root=req.source_root,
                 project_id=req.project_id,
+                batch_id=batch_id,
             ))
         except HTTPException as exc:
             failed.append({"game_url": url, "error": str(exc.detail)})
     if not created and failed:
         raise HTTPException(status_code=400, detail="批量任务全部创建失败：" + failed[0]["error"])
+    if created:
+        db.save_batch(
+            batch_id,
+            int(user["id"]),
+            project_id=req.project_id,
+            goal=req.goal,
+            max_steps=req.max_steps,
+            seed=req.seed,
+            source_root=req.source_root or "",
+            total=len(created),
+            duplicates=duplicates,
+            failed=failed,
+        )
+        db.add_event(
+            None,
+            "info",
+            f"批次 {batch_id} 入队 {len(created)} 个任务"
+            f"（重复 {len(duplicates)}，失败 {len(failed)}）",
+        )
     return {
+        "batch_id": batch_id if created else "",
         "created": [_public_task(t, include_result=False) for t in created],
         "failed": failed,
+        "duplicates": duplicates,
         "total": len(created),
+    }
+
+
+@router.get("/batches")
+def list_batches(
+    limit: int = Query(20, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    q: str | None = Query(None, max_length=120),
+    regex: bool = Query(False),
+    since: str | None = Query(None, max_length=40),
+    until: str | None = Query(None, max_length=40),
+    user: dict = Depends(require_user),
+) -> dict:
+    """批次历史列表：分页 + 搜索（包含/正则）+ 时间范围，供前端切换查看历史批次。"""
+    uid = None if user.get("role") == "admin" else int(user["id"])
+    text = (q or "").strip() or None
+    try:
+        rows, total = db.list_batches(
+            uid, limit=limit, offset=offset, query=text,
+            regex=regex, since=since, until=until,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"total": total, "offset": offset, "limit": limit, "batches": rows}
+
+
+@router.get("/batches/{batch_id}")
+def get_batch(batch_id: str, user: dict = Depends(require_user)) -> dict:
+    uid = None if user.get("role") == "admin" else int(user["id"])
+    record = db.get_batch_record(batch_id)
+    if record is not None and uid is not None and int(record["user_id"]) != uid:
+        raise HTTPException(status_code=404, detail=f"批次 {batch_id} 不存在或无权访问")
+    rows = db.list_batch_tasks(batch_id, user_id=uid, limit=500)
+    if record is None and not rows:
+        raise HTTPException(status_code=404, detail=f"批次 {batch_id} 不存在或无权访问")
+    total, counts = db.batch_status_counts(batch_id, user_id=uid)
+    if not total and record is not None:
+        total = int(record["total"] or 0)
+    return {
+        "batch_id": batch_id,
+        "total": total,
+        "counts": counts,
+        "created_at": record["created_at"] if record else None,
+        "goal": record["goal"] if record else None,
+        "max_steps": record["max_steps"] if record else None,
+        "duplicates": record["duplicates_json"] if record else [],
+        "failed": record["failed_json"] if record else [],
+        "tasks": [_public_task(r, include_result=False) for r in rows],
+    }
+
+
+RERUN_STATUSES = ("failed", "cancelled", "interrupted")
+
+
+@router.post("/batches/{batch_id}/rerun")
+def rerun_batch(batch_id: str, user: dict = Depends(require_user)) -> dict:
+    """按批次重跑未完成任务（failed/cancelled/interrupted），生成新批次便于对照。"""
+    uid = None if user.get("role") == "admin" else int(user["id"])
+    record = db.get_batch_record(batch_id)
+    if record is not None and uid is not None and int(record["user_id"]) != uid:
+        raise HTTPException(status_code=404, detail=f"批次 {batch_id} 不存在或无权访问")
+    rows = db.list_batch_tasks(batch_id, user_id=uid, limit=500)
+    if not rows:
+        raise HTTPException(status_code=404, detail=f"批次 {batch_id} 不存在或无权访问")
+    targets = [row for row in rows if (row.get("status") or "") in RERUN_STATUSES]
+    if not targets:
+        raise HTTPException(
+            status_code=409,
+            detail="批次内没有可重跑的未完成任务（仅 failed/cancelled/interrupted 会重跑）",
+        )
+
+    owner_id = int(record["user_id"]) if record else int(targets[0]["user_id"])
+    owner = db.get_user(owner_id) or {"id": owner_id, "username": f"user#{owner_id}"}
+    new_batch = "b" + uuid.uuid4().hex[:8]
+    fallback = targets[0]
+    goal = (record or {}).get("goal") or fallback.get("goal") or ""
+    max_steps = (record or {}).get("max_steps") or fallback.get("max_steps") or 50
+    seed = (record or {}).get("seed")
+    source_root = (record or {}).get("source_root") or fallback.get("source_root") or ""
+    project_id = (record or {}).get("project_id") or fallback.get("project_id") or "default"
+
+    created: list[dict] = []
+    failed: list[dict] = []
+    for row in targets:
+        try:
+            created.append(_enqueue_task(
+                owner,
+                game_url=row["game_url"],
+                goal=row.get("goal") or goal,
+                max_steps=row.get("max_steps") or max_steps,
+                seed=row.get("seed", seed),
+                source_root=row.get("source_root") or source_root,
+                project_id=row.get("project_id") or project_id,
+                batch_id=new_batch,
+            ))
+        except HTTPException as exc:
+            failed.append({"game_url": row.get("game_url"), "error": str(exc.detail)})
+    if not created:
+        raise HTTPException(status_code=400, detail="重跑全部失败：" + (failed[0]["error"] if failed else "未知原因"))
+
+    db.save_batch(
+        new_batch,
+        owner_id,
+        project_id=project_id,
+        goal=goal,
+        max_steps=max_steps,
+        seed=seed,
+        source_root=source_root,
+        total=len(created),
+        duplicates=[],
+        failed=failed,
+    )
+    db.add_event(
+        None,
+        "info",
+        f"批次 {batch_id} 重跑未完成任务 → 新批次 {new_batch}"
+        f"（入队 {len(created)}，失败 {len(failed)}）",
+    )
+    return {
+        "batch_id": new_batch,
+        "source_batch_id": batch_id,
+        "total": len(created),
+        "skipped": len(rows) - len(targets),
+        "created": [_public_task(t, include_result=False) for t in created],
+        "failed": failed,
     }
 
 
@@ -366,6 +630,12 @@ def _task_bug_summaries(task: dict) -> list[dict]:
                     "conclusion": defect.get("conclusion", ""),
                     "description": defect.get("description", ""),
                     "tags": defect.get("tags", []),
+                    # 溯源字段：缺陷由哪一步/哪个通道检出，全部来自 defect.json 真实落盘，缺失即为 None。
+                    "source": defect.get("source") or {},
+                    "provenance_summary": defect.get("provenance_summary") or {},
+                    "reproduction_rate": defect.get("reproduction_rate"),
+                    "reproduction_attempts": defect.get("reproduction_attempts"),
+                    "action_count": defect.get("action_count"),
                 })
             except (OSError, json.JSONDecodeError):
                 pass
@@ -458,6 +728,23 @@ def events(
     }
 
 
+def _task_snapshot(user_id: int, is_admin: bool, limit: int = 200) -> dict:
+    """任务看板轻量快照：SSE 推送用，避免前端只能靠轮询刷列表。"""
+    rows = db.list_tasks(None if is_admin else user_id, limit=limit)
+    tasks = [
+        {
+            "id": row["id"],
+            "status": row.get("status"),
+            "current_step": row.get("current_step") or 0,
+            "max_steps": row.get("max_steps") or 0,
+            "bugs_found": row.get("bugs_found") or 0,
+            "batch_id": row.get("batch_id"),
+        }
+        for row in rows
+    ]
+    return {"tasks": tasks}
+
+
 @router.get("/stream")
 async def stream_events(
     request: Request,
@@ -467,7 +754,11 @@ async def stream_events(
     pr_session: str | None = Cookie(default=None),
     x_pr_session: str | None = Header(default=None),
 ) -> StreamingResponse:
-    """SSE 增量事件流：按 since 游标推送新事件，客户端断线可续传。"""
+    """SSE 增量事件流：按 since 游标推送新事件，客户端断线可续传。
+
+    除逐条事件（pr_events）外，每 2 秒尝试推送任务快照（pr_snapshot），
+    仅在内容变化时下发，前端据此免轮询刷新任务列表。
+    """
     credential = _session_token(authorization, pr_session, x_pr_session) or (token or "").strip()
     user = auth.authenticate(credential)
     if user is None:
@@ -481,6 +772,8 @@ async def stream_events(
         nonlocal cursor
         yield ": connected\n\n"
         idle = 0
+        tick = 0
+        last_snapshot = ""
         while not await request.is_disconnected():
             rows = await asyncio.to_thread(
                 db.list_events, since=cursor, limit=200, user_id=uid, is_admin=is_admin
@@ -488,12 +781,19 @@ async def stream_events(
             if rows:
                 cursor = int(rows[-1]["id"])
                 payload = json.dumps({"events": rows, "last_id": cursor}, ensure_ascii=False)
-                yield f"event: pr_events\ndata: {payload}\n\n"
+                yield f"id: {cursor}\nevent: pr_events\ndata: {payload}\n\n"
                 idle = 0
             else:
                 idle += 1
                 if idle % 10 == 0:  # 每 10 秒心跳，避免代理 idle 断流
                     yield ": keep-alive\n\n"
+            tick += 1
+            if tick % 2 == 0:  # 每 2 秒比较一次快照，内容不变不推送
+                snap = await asyncio.to_thread(_task_snapshot, uid, is_admin)
+                text = json.dumps(snap, ensure_ascii=False, sort_keys=True)
+                if text != last_snapshot:
+                    last_snapshot = text
+                    yield f"event: pr_snapshot\ndata: {text}\n\n"
             await asyncio.sleep(1.0)
 
     return StreamingResponse(
@@ -544,3 +844,165 @@ def admin_overview(user: dict = Depends(require_admin)) -> dict:
         "counts": counts,
         "scheduler": get_orchestrator().state(),
     }
+
+
+# ─── 缺陷聚类 ───────────────────────────────────────────────────
+
+
+def _cluster_key(bug: dict) -> str:
+    """确定性聚类键：异常类型优先，缺失时退回严重度/标题。"""
+    atype = str(bug.get("anomaly_type") or "").strip()
+    if atype:
+        return atype
+    sev = str(bug.get("severity") or "").strip()
+    title = str(bug.get("title") or "").strip()
+    return f"unknown@{sev}" if sev else (title[:40] or "unknown")
+
+
+def _bump(bucket: dict, name: str) -> None:
+    if not name:
+        return
+    bucket[name] = bucket.get(name, 0) + 1
+
+
+def _build_defect_clusters() -> dict:
+    """按确定性签名聚合所有任务的缺陷包，不引入外部依赖。"""
+    tasks = db.list_tasks(limit=500)
+    clusters: dict[str, dict] = {}
+    total_bugs = 0
+    for task in tasks:
+        for bug in _task_bug_summaries(task):
+            total_bugs += 1
+            key = _cluster_key(bug)
+            item = clusters.get(key)
+            if item is None:
+                item = clusters[key] = {
+                    "cluster_key": key,
+                    "anomaly_type": bug.get("anomaly_type") or key,
+                    "count": 0,
+                    "severities": {},
+                    "conclusions": {},
+                    "tags": {},
+                    "task_ids": [],
+                    "bug_refs": [],
+                    "sample_title": "",
+                    "sample_description": "",
+                    "affected_modules": [],
+                    "fix_hints": [],
+                }
+            item["count"] += 1
+            _bump(item["severities"], str(bug.get("severity") or ""))
+            _bump(item["conclusions"], str(bug.get("conclusion") or ""))
+            for tag in bug.get("tags") or []:
+                _bump(item["tags"], str(tag))
+            tid = task["id"]
+            if tid not in item["task_ids"]:
+                item["task_ids"].append(tid)
+            item["bug_refs"].append({"task_id": tid, "bug_id": bug.get("bug_id", "")})
+            if not item["sample_title"] and bug.get("title"):
+                item["sample_title"] = str(bug["title"])
+                item["sample_description"] = str(bug.get("description") or "")
+            plan = bug.get("fix_plan") or {}
+            for module in plan.get("affected_modules") or []:
+                if module not in item["affected_modules"]:
+                    item["affected_modules"].append(str(module))
+            for step in plan.get("fix_steps") or []:
+                title = str((step or {}).get("title") or "")
+                if title and title not in item["fix_hints"]:
+                    item["fix_hints"].append(title)
+    rows = sorted(clusters.values(), key=lambda c: (-c["count"], c["cluster_key"]))
+    for row in rows:
+        row["task_count"] = len(row["task_ids"])
+    return {
+        "generated_at": db.now_iso(),
+        "total_tasks_scanned": len(tasks),
+        "total_bugs": total_bugs,
+        "total_clusters": len(rows),
+        "clusters": rows,
+    }
+
+
+def _clusters_csv(data: dict) -> str:
+    import csv
+    import io
+
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "cluster_key", "count", "task_count", "severities", "conclusions",
+        "tags", "tasks", "bug_ids", "sample_title", "affected_modules", "fix_hints",
+    ])
+    for c in data["clusters"]:
+        writer.writerow([
+            c["cluster_key"],
+            c["count"],
+            c["task_count"],
+            "; ".join(f"{k}={v}" for k, v in sorted(c["severities"].items()) if k),
+            "; ".join(f"{k}={v}" for k, v in sorted(c["conclusions"].items()) if k),
+            "; ".join(f"{k}={v}" for k, v in sorted(c["tags"].items())),
+            "; ".join(c["task_ids"]),
+            "; ".join(b["bug_id"] for b in c["bug_refs"]),
+            c["sample_title"],
+            "; ".join(c["affected_modules"]),
+            "; ".join(c["fix_hints"]),
+        ])
+    return buf.getvalue()
+
+
+def _clusters_markdown(data: dict) -> str:
+    lines = [
+        "# 缺陷聚类报告",
+        "",
+        f"- 生成时间：{data['generated_at']}",
+        f"- 扫描任务：{data['total_tasks_scanned']}",
+        f"- 缺陷总数：{data['total_bugs']}",
+        f"- 聚类数：{data['total_clusters']}",
+        "",
+        "| 聚类键 | 数量 | 任务数 | 严重度 | 样例标题 |",
+        "|---|---|---|---|---|",
+    ]
+    for c in data["clusters"]:
+        sev = ", ".join(f"{k}={v}" for k, v in sorted(c["severities"].items()) if k)
+        title = (c["sample_title"] or "-").replace("|", "\\|")
+        lines.append(f"| `{c['cluster_key']}` | {c['count']} | {c['task_count']} | {sev or '-'} | {title} |")
+    lines.append("")
+    for c in data["clusters"]:
+        detail = [f"## {c['cluster_key']}（{c['count']} 个）", ""]
+        if c["sample_description"]:
+            detail.append(f"- 样例描述：{c['sample_description']}")
+        if c["affected_modules"]:
+            detail.append(f"- 影响模块：{' / '.join(c['affected_modules'])}")
+        if c["fix_hints"]:
+            detail.append(f"- 修复线索：{'；'.join(c['fix_hints'])}")
+        detail.append(f"- 涉及任务：{', '.join(c['task_ids']) or '-'}")
+        detail.append(f"- 缺陷 ID：{', '.join(b['bug_id'] for b in c['bug_refs']) or '-'}")
+        lines.extend(detail)
+        lines.append("")
+    return "\n".join(lines)
+
+
+@router.get("/admin/clusters")
+def admin_clusters(user: dict = Depends(require_admin)) -> dict:
+    return _build_defect_clusters()
+
+
+@router.get("/admin/clusters/export")
+def admin_clusters_export(
+    format: str = Query("json", pattern="^(json|csv|md)$"),
+    user: dict = Depends(require_admin),
+) -> Response:
+    data = _build_defect_clusters()
+    if format == "csv":
+        body = _clusters_csv(data)
+        media, filename = "text/csv; charset=utf-8", "defect-clusters.csv"
+    elif format == "md":
+        body = _clusters_markdown(data)
+        media, filename = "text/markdown; charset=utf-8", "defect-clusters.md"
+    else:
+        body = json.dumps(data, ensure_ascii=False, indent=2)
+        media, filename = "application/json; charset=utf-8", "defect-clusters.json"
+    return Response(
+        content=body,
+        media_type=media,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
