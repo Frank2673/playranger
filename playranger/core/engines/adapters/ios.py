@@ -126,7 +126,6 @@ class IOSAdapter(NativeAdapterBase):
             return info
         if sys.platform != "darwin":
             info["note"] = "远程 WDA 模式：客户端非 macOS，连接远端 Mac 上的 WebDriverAgent"
-
         try:
             self._require_endpoint_authorization()
         except AuthorizationError as e:
