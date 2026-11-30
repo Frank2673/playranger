@@ -357,6 +357,48 @@
   .batch-info { font-size: 11.5px; color: var(--muted); margin-top: 6px; word-break: break-all; }
   .batch-detail { font-size: 11.5px; color: var(--accent-2); margin-top: 6px; line-height: 1.5; }
 
+  /* ─── 任务授权范围 ─── */
+  .auth-scope {
+    margin: 4px 0 16px; padding: 12px;
+    border: 1px solid rgba(255, 107, 45, 0.32); border-radius: 10px;
+    background: rgba(255, 107, 45, 0.045);
+  }
+  .auth-scope-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .auth-scope-head h4 { margin: 0; color: var(--text); font-size: 13px; font-weight: 650; }
+  .auth-scope-head p { margin: 3px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+  .auth-required {
+    flex: 0 0 auto; padding: 2px 7px; border: 1px solid rgba(255, 107, 45, 0.35);
+    border-radius: 999px; color: var(--accent-2); font-size: 10px;
+  }
+  .auth-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .auth-scope .field { margin-bottom: 12px; }
+  .auth-scope textarea { min-height: 64px; font-family: var(--mono); font-size: 12px; }
+  .auth-target-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .auth-target-tools .btn { padding: 4px 8px; font-size: 10.5px; border-radius: 6px; }
+  .auth-actions { min-width: 0; margin: 0 0 12px; padding: 0; border: 0; }
+  .auth-actions legend { margin-bottom: 7px; padding: 0; color: var(--muted); font-size: 12px; font-weight: 500; }
+  .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
+  .check-item {
+    display: flex; align-items: center; gap: 7px; min-width: 0;
+    padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px;
+    background: #0c1118; color: var(--muted); font-size: 11.5px; cursor: pointer;
+  }
+  .check-item:hover { border-color: #3a4a63; color: var(--text); }
+  .check-item input { flex: 0 0 auto; margin: 0; accent-color: var(--accent); }
+  .check-item code { color: var(--text); font-family: var(--mono); font-size: 10.5px; }
+  .auth-flags { display: grid; gap: 6px; margin-bottom: 12px; }
+  .auth-flags .check-item { align-items: flex-start; line-height: 1.45; }
+  .auth-flags .check-item input { margin-top: 3px; }
+  .auth-flags small { display: block; color: var(--muted); font-size: 10.5px; }
+  .auth-error {
+    margin-top: 10px; padding: 8px 10px; border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 8px; background: rgba(239, 68, 68, 0.08);
+    color: #ffb4ae; font-size: 11.5px; line-height: 1.6; white-space: pre-wrap;
+  }
+  @media (max-width: 500px) {
+    .auth-grid, .check-grid { grid-template-columns: 1fr; }
+  }
+
   .pill {
     display: inline-flex; align-items: center; gap: 5px;
     border-radius: 999px; padding: 3px 9px;
@@ -509,12 +551,6 @@
   .fix-passed { background: rgba(45, 212, 167, 0.14); color: var(--green); }
   .fix-failed { background: rgba(239, 68, 68, 0.16); color: var(--red-2); }
   .fix-ts { font-size: 11px; color: #586579; font-family: var(--mono); }
-  .fix-cmd {
-    width: 100%; margin-top: 8px; padding: 8px 10px;
-    background: #080c12; color: var(--text); border: 1px solid var(--line);
-    border-radius: 8px; font-family: var(--mono); font-size: 11.5px;
-  }
-  .fix-cmd:focus { outline: none; border-color: var(--accent); }
   .fix-steps { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
   .fix-line { font-size: 11.5px; line-height: 1.6; white-space: pre-wrap; color: var(--muted); }
   .fix-line time { font-family: var(--mono); font-size: 10.5px; color: #586579; margin-right: 8px; }
@@ -1117,7 +1153,7 @@
     <div class="auth-card">
       <h2>让 AI Agent 替你把游戏玩一遍</h2>
       <p class="lead">
-        真实浏览器执行 · 多任务并行调度 · 多通道证据链 · 修复沙箱验证。
+        真实浏览器执行 · 多任务并行调度 · 多通道证据链 · 修复隔离副本。
         <br>第一个注册的账号自动成为管理员。
       </p>
       <div class="tabs">
@@ -1300,8 +1336,9 @@
           <div class="stage-body">
             <form id="task-form">
               <div class="field">
-                <label for="task-url">游戏 URL 或本地文件</label>
-                <input id="task-url" placeholder="https://... 或 E:\game\index.html" required />
+                <label for="task-url">游戏 URL 或 file URI</label>
+                <input id="task-url" placeholder="https://... 或 file:///E:/game/index.html" required />
+                <div class="hint">本地游戏请直接填写 file:///... URI；前端不会把目录或 workspace root 当作游戏目标。</div>
               </div>
               <div class="field">
                 <label for="task-goal">试玩目标</label>
@@ -1320,13 +1357,76 @@
               <div class="field">
                 <label for="task-source">源码根目录（可选，用于定位与修复）</label>
                 <input id="task-source" placeholder="E:\game\src 或项目根目录" />
-                <div class="hint">需在 PLAYRANGER_WORKSPACE_ROOTS 白名单内；留空也能跑测试，只是修复方案无法定位到源码行。</div>
+                <div class="hint">需在 PLAYRANGER_WORKSPACE_ROOTS 白名单内；它只用于源码定位/修复，不是游戏授权，绝不能填入授权目标。留空也能跑测试。</div>
               </div>
+              <section class="auth-scope" aria-labelledby="task-auth-title">
+                <div class="auth-scope-head">
+                  <div>
+                    <h4 id="task-auth-title">授权范围</h4>
+                    <p>单任务与批量任务共用。仅授权下方精确目标、显式选择的动作与能力。</p>
+                  </div>
+                  <span class="auth-required">必填</span>
+                </div>
+                <div class="auth-grid">
+                  <div class="field">
+                    <label for="task-auth-basis">授权依据 basis</label>
+                    <select id="task-auth-basis" required>
+                      <option value="">请选择授权依据</option>
+                      <option value="owner">owner · 自有/已获授权</option>
+                      <option value="vendor">vendor · 厂商提供</option>
+                      <option value="fixture">fixture · 测试夹具</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="task-auth-evidence">授权证据 evidence</label>
+                    <input id="task-auth-evidence" placeholder="许可证、授权说明或夹具路径" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="task-auth-targets">精确目标 targets（每行一个）</label>
+                  <textarea id="task-auth-targets" spellcheck="false" required
+                    placeholder="https://game.example/index.html&#10;file:///E:/fixtures/game/index.html"></textarea>
+                  <div class="auth-target-tools">
+                    <button class="btn small" type="button" id="task-auth-target-single">填入当前游戏 URL</button>
+                    <button class="btn small" type="button" id="task-auth-target-batch">填入批量游戏 URL</button>
+                  </div>
+                  <div class="hint">必须是完整 http(s) URL 或 file URI，逐字符匹配；不支持目录、通配符或 workspace root。本地路径请先转换为 file URI。</div>
+                </div>
+                <fieldset class="auth-actions">
+                  <legend>允许动作 allow_actions（至少选择一项）</legend>
+                  <div class="check-grid">
+                    <label class="check-item"><input id="task-auth-action-click" type="checkbox" name="task-auth-action" value="click" />点击 <code>click</code></label>
+                    <label class="check-item"><input id="task-auth-action-wait" type="checkbox" name="task-auth-action" value="wait" />等待 <code>wait</code></label>
+                    <label class="check-item"><input id="task-auth-action-keypress" type="checkbox" name="task-auth-action" value="keypress" />按键 <code>keypress</code></label>
+                    <label class="check-item"><input id="task-auth-action-fill" type="checkbox" name="task-auth-action" value="fill" />输入 <code>fill</code></label>
+                    <label class="check-item"><input id="task-auth-action-goto" type="checkbox" name="task-auth-action" value="goto" />导航 <code>goto</code></label>
+                    <label class="check-item"><input id="task-auth-action-sdk_reset" type="checkbox" name="task-auth-action" value="sdk_reset" />SDK 重置 <code>sdk_reset</code></label>
+                    <label class="check-item"><input id="task-auth-action-sdk_set_seed" type="checkbox" name="task-auth-action" value="sdk_set_seed" />SDK 种子 <code>sdk_set_seed</code></label>
+                  </div>
+                </fieldset>
+                <div class="auth-flags">
+                  <label class="check-item">
+                    <input id="task-auth-reset" type="checkbox" />
+                    <span>允许重置游戏状态 <code>allow_reset</code><small>执行 sdk_reset 时还必须勾选 SDK 重置动作。</small></span>
+                  </label>
+                  <label class="check-item">
+                    <input id="task-auth-instrumentation" type="checkbox" />
+                    <span>允许页面插桩 <code>allow_page_instrumentation</code><small>种子注入、页面稳定等待、性能采样及 SDK 种子设置需要此权限。</small></span>
+                  </label>
+                </div>
+                <div class="field">
+                  <label for="task-auth-origins">允许跳转来源 allowed_origins（可选，每行一个）</label>
+                  <textarea id="task-auth-origins" spellcheck="false"
+                    placeholder="https://cdn.example.com&#10;https://auth.example.com:8443"></textarea>
+                  <div class="hint">仅填 scheme + host + port；用于显式放行重定向/子框架导航。file 目标不支持来源通配。</div>
+                </div>
+                <div class="auth-error" id="task-auth-error" role="alert" hidden></div>
+              </section>
               <button class="btn primary block" type="submit">加入队列并开始</button>
               <div class="field" style="margin-top: 16px;">
-                <label for="task-batch">批量任务（每行一个 URL）</label>
-                <textarea id="task-batch" placeholder="https://game-a/index.html&#10;https://game-b/index.html"></textarea>
-                <div class="hint">与上方目标/步数/种子/源码根目录共用；单次最多 50 个，非法行会跳过并在结果中列出。</div>
+                <label for="task-batch">批量任务（每行一个 URL 或 file URI）</label>
+                <textarea id="task-batch" placeholder="https://game-a/index.html&#10;file:///E:/fixtures/game-b/index.html"></textarea>
+                <div class="hint">与上方目标/步数/种子/源码根目录/授权范围共用；单次最多 50 个，非法行会跳过并在结果中列出。</div>
               </div>
               <button class="btn block" type="button" id="task-batch-btn">批量入队</button>
               <div class="batch-panel" id="batch-panel" hidden>
@@ -1337,6 +1437,7 @@
                 </div>
                 <div class="batch-info" id="batch-info"></div>
                 <div class="batch-meta" id="batch-meta">--</div>
+                <div class="hint">重跑沿用后端保存的授权快照，不会读取或扩大当前表单的授权范围。</div>
                 <div class="progress"><i id="batch-bar"></i></div>
                 <div class="batch-detail" id="batch-detail"></div>
               </div>
@@ -1685,7 +1786,7 @@
   // ─── 修复工单状态（持久化，避免轮询重渲染丢失） ───
   const FIX_STAGE_LABEL = {
     none: "无方案", ready: "待校验", validated: "校验通过",
-    applied: "沙箱已应用", passed: "回归通过", failed: "失败",
+    applied: "副本已应用", passed: "回归通过", failed: "失败",
   };
 
   function clock() {
@@ -1731,7 +1832,6 @@
     const key = fixOrderKey(task.id, bug, index);
     const order = state.fixOrders[key] || null;
     const stage = patch ? ((order && order.stage) || "ready") : "none";
-    const cmd = (order && order.cmd) || "";
     const busy = state.fixBusy === key;
 
     const head = '<div class="fix-ticket-head">' +
@@ -1747,12 +1847,10 @@
 
     const body = patch
       ? '<div class="patch-box">' + esc(patch) + "</div>" +
-        '<input class="fix-cmd" data-order-key="' + esc(key) + '" value="' + esc(cmd) +
-          '" placeholder="回归测试命令（如 pytest -q），留空则只应用不测" spellcheck="false" />' +
         '<div class="btn-row">' +
           '<button class="btn small" data-fix="validate" data-index="' + index + '"' + (busy ? " disabled" : "") + ">校验 patch</button>" +
-          '<button class="btn small" data-fix="verify" data-index="' + index + '"' + (busy ? " disabled" : "") + ">沙箱应用</button>" +
-          '<button class="btn small" data-fix="loop" data-index="' + index + '"' + (busy ? " disabled" : "") + ">一键闭环</button>" +
+          '<button class="btn small" data-fix="verify" data-index="' + index + '"' + (busy ? " disabled" : "") + ">副本应用</button>" +
+          '<button class="btn small" data-fix="loop" data-index="' + index + '"' + (busy ? " disabled" : "") + ">校验并应用</button>" +
           '<button class="btn small ghost" data-fix="reset" data-index="' + index + '"' + (busy ? " disabled" : "") + ">重置工单</button>" +
         "</div>"
       : '<div class="bug-desc">该缺陷暂未生成 patch（可能缺少源码根目录，或规则未覆盖）。</div>';
@@ -2352,14 +2450,159 @@
   });
 
   // ─── 新建任务 ───
+  const TASK_AUTH_ACTIONS = ["click", "wait", "keypress", "fill", "goto", "sdk_reset", "sdk_set_seed"];
+
+  function exactLines(value) {
+    return String(value || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  }
+
+  function uniqueLines(lines) {
+    return Array.from(new Set(lines));
+  }
+
+  function taskTargetError(raw, label) {
+    if (!raw) return label + "不能为空";
+    if (!/^(https?|file):\/\//.test(raw)) {
+      return label + "必须使用 http(s) URL 或 file URI；本地路径请转换为 file:///...，不能使用目录或 workspace root";
+    }
+    if (raw.includes("*")) return label + "不支持通配符";
+    try {
+      const parsed = new URL(raw);
+      if ((parsed.protocol === "http:" || parsed.protocol === "https:") && !parsed.hostname) {
+        return label + "缺少主机名";
+      }
+      if (parsed.username || parsed.password) return label + "不得包含用户信息";
+      if (parsed.protocol === "file:" && !parsed.pathname) return label + "缺少文件路径";
+    } catch (_) {
+      return label + "不是有效的 URL 或 file URI";
+    }
+    return "";
+  }
+
+  function allowedOriginError(raw) {
+    if (!/^https?:\/\//.test(raw)) return "allowed_origins 只能包含 http(s) scheme + host + port";
+    if (raw.includes("*")) return "allowed_origins 不支持通配符";
+    try {
+      const parsed = new URL(raw);
+      if (!parsed.hostname || parsed.username || parsed.password) return "allowed_origins 的主机或用户信息无效";
+      if ((parsed.pathname && parsed.pathname !== "/") || parsed.search || parsed.hash) {
+        return "allowed_origins 只能包含 scheme、host 与 port，不能包含路径、查询或片段";
+      }
+    } catch (_) {
+      return "allowed_origins 含无效来源";
+    }
+    return "";
+  }
+
+  function buildTaskAuthorization(gameUrls, options = {}) {
+    const errors = [];
+    const targetsToRun = uniqueLines(gameUrls.map((url) => String(url || "").trim()).filter(Boolean));
+    const basis = $("task-auth-basis").value;
+    const evidence = $("task-auth-evidence").value.trim();
+    const targets = exactLines($("task-auth-targets").value);
+    const allowActions = TASK_AUTH_ACTIONS.filter((action) =>
+      $("task-auth-action-" + action).checked
+    );
+    const allowReset = $("task-auth-reset").checked;
+    const allowPageInstrumentation = $("task-auth-instrumentation").checked;
+    const allowedOrigins = exactLines($("task-auth-origins").value);
+
+    if (!["owner", "vendor", "fixture"].includes(basis)) errors.push("请选择授权依据 basis（owner / vendor / fixture）");
+    if (!evidence) errors.push("授权证据 evidence 不能为空");
+    if (!targets.length) errors.push("精确目标 targets 不能为空");
+    if (new Set(targets).size !== targets.length) errors.push("精确目标 targets 不得重复");
+    if (!targetsToRun.length) errors.push("请至少填写一个游戏 URL 或 file URI");
+    if (targetsToRun.length > 50) errors.push("单次批量任务最多 50 个目标");
+
+    targetsToRun.forEach((url, index) => {
+      const reason = taskTargetError(url, "游戏目标第 " + (index + 1) + " 行");
+      if (reason) errors.push(reason);
+    });
+    targets.forEach((target, index) => {
+      const reason = taskTargetError(target, "授权目标第 " + (index + 1) + " 行");
+      if (reason) errors.push(reason);
+    });
+
+    if (options.single && targetsToRun.length !== 1) errors.push("单任务必须且只能有一个游戏目标");
+    if (targets.length && targetsToRun.length) {
+      const expected = new Set(targetsToRun);
+      const declared = new Set(targets);
+      const missing = targetsToRun.filter((url) => !declared.has(url));
+      const extra = targets.filter((url) => !expected.has(url));
+      if (missing.length) errors.push("授权目标缺少本次游戏目标：" + missing.join("；"));
+      if (extra.length) errors.push("授权目标包含本次未提交的额外目标：" + extra.join("；"));
+    }
+
+    if (!allowActions.length) errors.push("请至少勾选一个允许动作 allow_actions");
+    if (allowActions.includes("sdk_reset") && !allowReset) errors.push("已勾选 sdk_reset，必须同时允许重置游戏状态");
+    if (allowActions.includes("sdk_set_seed") && !allowPageInstrumentation) {
+      errors.push("已勾选 sdk_set_seed，必须同时允许页面插桩");
+    }
+    const seed = $("task-seed").value === "" ? null : Number($("task-seed").value);
+    if (seed !== null && !allowPageInstrumentation) errors.push("填写随机种子时必须允许页面插桩");
+
+    const origins = uniqueLines(allowedOrigins);
+    origins.forEach((origin) => {
+      const reason = allowedOriginError(origin);
+      if (reason) errors.push(reason + "：" + origin);
+    });
+
+    return {
+      errors,
+      authorization: {
+        basis,
+        evidence,
+        targets,
+        allow_actions: allowActions,
+        allow_reset: allowReset,
+        allow_page_instrumentation: allowPageInstrumentation,
+        allowed_origins: origins,
+      },
+    };
+  }
+
+  function showTaskAuthorizationErrors(errors) {
+    const box = $("task-auth-error");
+    box.textContent = errors.map((reason, index) => (index + 1) + ". " + reason).join("\n");
+    box.hidden = false;
+    box.scrollIntoView({ block: "nearest" });
+    toast(errors[0], "error");
+  }
+
+  function clearTaskAuthorizationErrors() {
+    $("task-auth-error").hidden = true;
+    $("task-auth-error").textContent = "";
+  }
+
+  function fillTaskAuthorizationTargets(source) {
+    const urls = source === "batch"
+      ? exactLines($("task-batch").value)
+      : exactLines($("task-url").value);
+    if (!urls.length) {
+      toast(source === "batch" ? "请先填写批量游戏地址" : "请先填写游戏 URL 或 file URI", "error");
+      return;
+    }
+    $("task-auth-targets").value = uniqueLines(urls).join("\n");
+    clearTaskAuthorizationErrors();
+    toast("已填入 " + uniqueLines(urls).length + " 个精确目标", "success");
+  }
+
+  $("task-auth-target-single").addEventListener("click", () => fillTaskAuthorizationTargets("single"));
+  $("task-auth-target-batch").addEventListener("click", () => fillTaskAuthorizationTargets("batch"));
+
   $("task-form").addEventListener("submit", async (event) => {
     event.preventDefault();
+    clearTaskAuthorizationErrors();
+    const gameUrl = $("task-url").value.trim();
+    const scope = buildTaskAuthorization([gameUrl], { single: true });
+    if (scope.errors.length) { showTaskAuthorizationErrors(scope.errors); return; }
     const payload = {
-      game_url: $("task-url").value.trim(),
+      game_url: gameUrl,
       goal: $("task-goal").value.trim() || "找到所有可复现的缺陷",
       max_steps: Number($("task-steps").value || 20),
       seed: $("task-seed").value === "" ? null : Number($("task-seed").value),
       source_root: $("task-source").value.trim(),
+      authorization: scope.authorization,
     };
     try {
       const data = await api("/tasks", { method: "POST", body: JSON.stringify(payload) });
@@ -2372,14 +2615,18 @@
   });
 
   $("task-batch-btn").addEventListener("click", async () => {
-    const urls = $("task-batch").value.split("\n").map((line) => line.trim()).filter(Boolean);
+    clearTaskAuthorizationErrors();
+    const urls = exactLines($("task-batch").value);
     if (!urls.length) { toast("请先填写至少一个游戏地址", "error"); return; }
+    const scope = buildTaskAuthorization(urls);
+    if (scope.errors.length) { showTaskAuthorizationErrors(scope.errors); return; }
     const payload = {
       game_urls: urls,
       goal: $("task-goal").value.trim() || "找到所有可复现的缺陷",
       max_steps: Number($("task-steps").value || 20),
       seed: $("task-seed").value === "" ? null : Number($("task-seed").value),
       source_root: $("task-source").value.trim(),
+      authorization: scope.authorization,
     };
     const btn = $("task-batch-btn");
     btn.disabled = true;
@@ -2845,12 +3092,6 @@
 
   function renderDetail() {
     const body = $("detail-body");
-    // 轮询会周期性重渲染详情；记下正在输入的测试命令，渲染后还原焦点与光标
-    const active = document.activeElement;
-    const focusKey = active && active.classList && active.classList.contains("fix-cmd")
-      ? active.getAttribute("data-order-key") : null;
-    const focusStart = focusKey ? active.selectionStart : 0;
-    const focusEnd = focusKey ? active.selectionEnd : 0;
     const task = state.detail || selectedTask();
     if (!task) {
       stopReplay();
@@ -2923,18 +3164,8 @@
       replayPanelHtml() +
       '<div class="panel-head" style="margin-top:18px"><h3>缺陷审查</h3><span class="sub">' + state.bugs.length + " 个</span></div>" +
       '<div id="bug-list">' + bugsHtml + "</div>" +
-      '<p class="note">修复只在沙箱副本中应用，不会改动你的原始源码；运行测试命令时也限制在沙箱目录内。</p>';
+      '<p class="note">修复只在白名单目录的隔离副本中应用，不会改动原始源码；当前副本不是 OS 沙箱，不执行回归测试命令。</p>';
 
-    if (focusKey) {
-      const input = Array.prototype.find.call(
-        body.querySelectorAll(".fix-cmd"),
-        (el) => el.getAttribute("data-order-key") === focusKey
-      );
-      if (input) {
-        input.focus();
-        try { input.setSelectionRange(focusStart, focusEnd); } catch (_) { /* 非文本输入忽略 */ }
-      }
-    }
     paintReplay();
   }
 
@@ -2986,11 +3217,6 @@
     }
     if (!patch) { toast("该缺陷没有可用的 patch", "error"); return; }
 
-    const card = button.closest(".fix-ticket");
-    const cmdEl = card ? card.querySelector(".fix-cmd") : null;
-    const testCommand = cmdEl ? cmdEl.value.trim() : "";
-    patchFixOrder(key, { cmd: testCommand });
-
     let root = (task.source_root) || state.fixRoot;
     if (!root) {
       const input = prompt("请输入源码根目录（需在白名单内）：", state.fixRoot || "");
@@ -3000,17 +3226,17 @@
       root = state.fixRoot;
     }
 
-    const modeLabel = mode === "loop" ? "一键闭环" : mode === "validate" ? "校验 patch" : "沙箱应用";
+    const modeLabel = mode === "loop" ? "校验并应用" : mode === "validate" ? "校验 patch" : "副本应用";
     state.fixBusy = key;
     patchFixOrder(key, { stage: "ready", sandbox: "", returncode: null },
-      logLine("info", "开始" + modeLabel + (testCommand ? " · 回归命令 " + testCommand : " · 未配置回归命令")));
+      logLine("info", "开始" + modeLabel + " · 不执行回归测试命令"));
     renderDetail();
 
     try {
       if (mode === "validate" || mode === "loop") {
         const check = await api("/fixes/validate", {
           method: "POST",
-          body: JSON.stringify({ root: root, patch: patch, test_command: "" }),
+          body: JSON.stringify({ root: root, patch: patch }),
         });
         if (!check.ok) {
           patchFixOrder(key, { stage: "failed" },
@@ -3021,39 +3247,25 @@
         patchFixOrder(key, { stage: "validated", files: check.files || [] },
           logLine("ok", "校验通过 · 涉及文件 " + ((check.files || []).join(", ") || "（未返回文件列表）")));
         renderDetail();
-        // 仅校验：到此为止，不落沙箱；沙箱应用与一键闭环继续往下走
+        // 仅校验：到此为止，不落副本；副本应用与校验并应用继续往下走
         if (mode === "validate") { toast("patch 校验通过"); return; }
       }
 
       const run = await api("/fixes/verify", {
         method: "POST",
-        body: JSON.stringify({ root: root, patch: patch, test_command: testCommand }),
+        body: JSON.stringify({ root: root, patch: patch }),
       });
       if (!run.applied) {
         patchFixOrder(key, { stage: "failed", sandbox: run.sandbox_dir || "" },
           logLine("bad", "应用失败 · " + ((run.apply && run.apply.stderr) || run.message || "未知错误")));
-        toast("沙箱应用失败", "error");
+        toast("副本应用失败", "error");
         return;
       }
       patchFixOrder(key, { sandbox: run.sandbox_dir || "" },
-        logLine("info", "沙箱已应用 · 副本 " + (run.sandbox_dir || "-")));
-      const test = run.test;
-      const tested = !!(test && test.returncode !== undefined && test.returncode !== null);
-      if (tested && test.returncode !== 0) {
-        const tail = String(test.stdout || test.stderr || "").trim().slice(-400);
-        patchFixOrder(key, { stage: "failed", returncode: test.returncode },
-          logLine("bad", "回归失败 · 退出码 " + test.returncode + (tail ? "\n" + tail : "")));
-        toast("沙箱回归未通过", "error");
-      } else if (tested) {
-        const tail = String(test.stdout || "").trim().slice(-400);
-        patchFixOrder(key, { stage: "passed", returncode: test.returncode },
-          logLine("ok", "回归通过 · 退出码 0" + (tail ? "\n" + tail : "")));
-        toast("闭环完成：回归通过", "success");
-      } else {
-        patchFixOrder(key, { stage: "applied", returncode: null },
-          logLine("info", "未配置回归命令，仅完成沙箱应用；填入测试命令后再跑一次即可结单"));
-        toast("已在沙箱应用，未配置回归命令", "success");
-      }
+        logLine("info", "副本已应用 · " + (run.sandbox_dir || "-")));
+      patchFixOrder(key, { stage: "applied", returncode: null },
+        logLine("ok", "patch 已应用；未执行回归测试，不能据此宣称缺陷已修复"));
+      toast("已在隔离副本应用，未执行回归测试", "success");
     } catch (error) {
       patchFixOrder(key, { stage: "failed" }, logLine("bad", "执行异常 · " + error.message));
       toast(error.message, "error");
@@ -3082,19 +3294,6 @@
     if (!speed) return;
     state.replay.speed = Number(speed.value) || 1;
     if (state.replay.playing) state.replay.lastTick = Date.now();
-  });
-
-  // 测试命令输入：内存中跟随输入，失焦时落盘（轮询重渲染不丢内容）
-  $("detail-body").addEventListener("input", (event) => {
-    const input = event.target.closest(".fix-cmd");
-    if (!input) return;
-    const key = input.getAttribute("data-order-key");
-    if (!key) return;
-    const prev = state.fixOrders[key] || { log: [] };
-    state.fixOrders[key] = Object.assign({}, prev, { cmd: input.value });
-  });
-  $("detail-body").addEventListener("change", (event) => {
-    if (event.target.closest(".fix-cmd")) saveFixOrders();
   });
 
   // ─── 事件流 ───

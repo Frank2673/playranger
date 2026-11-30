@@ -1,0 +1,12 @@
+{
+  "basis": "fixture",
+  "evidence": "仓库自带 examples/demo_game 为本地测试夹具，无第三方权益；仅用于 PlayRanger 自测与演示。",
+  "targets": [
+    "file:///E:/AI%E9%80%A0%E6%B8%B8%E6%88%8F%E5%A4%A7%E8%B5%9B/playranger/examples/demo_game/index.html",
+    "file:///E:/AI造游戏大赛/playranger/examples/demo_game/index.html"
+  ],
+  "allow_actions": ["click", "wait", "set_param", "sdk_reset", "sdk_set_seed"],
+  "allow_reset": true,
+  "allow_page_instrumentation": true,
+  "allowed_origins": []
+}

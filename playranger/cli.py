@@ -8,6 +8,7 @@
 - playranger server            启动 API 服务
 - playranger doctor            环境体检（多端可用性）
 - playranger native            原生平台冒烟观察（Android/Windows/Linux/iOS）
+- playranger agent             统一 Agent（A 创作 / B 玩法 / C 自动试玩测试）
 - playranger --version         查看版本
 """
 
@@ -18,11 +19,18 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
 
 from dotenv import load_dotenv
 
 from playranger import __version__
+from playranger.core.security.authorization import (
+    Authorization,
+    AuthorizationError,
+    authorize_navigation,
+)
 
 
 def _load_env() -> None:
@@ -49,17 +57,101 @@ def _print_banner() -> None:
     print()
 
 
+def _load_authorization(args: argparse.Namespace) -> Authorization:
+    """只从显式命令行文件读取授权，不读取任何授权环境变量。"""
+    filename = getattr(args, "authorization_file", None)
+    if not filename:
+        raise AuthorizationError("缺少授权：必须显式提供 --authorization-file")
+    try:
+        with open(filename, "r", encoding="utf-8") as handle:
+            value = json.load(handle)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AuthorizationError(f"授权文件无法读取或不是合法 JSON: {filename}") from exc
+    return Authorization.from_value(value)
+
+
+def _authorize_browser_target(
+    auth: Authorization,
+    target: str,
+    *,
+    actions: tuple[str, ...] = (),
+    reset: bool = False,
+    instrumentation: bool = False,
+) -> None:
+    auth.authorize_target(target, reset=reset)
+    if target.startswith("file:"):
+        path = Path(unquote(urlsplit(target).path))
+        if os.name == "nt" and path.drive == "":
+            path = Path(path.as_posix().lstrip("/"))
+        path = path.resolve()
+        repo = Path(__file__).resolve().parents[1]
+        if (
+            any(path.is_relative_to((repo / name).resolve()) for name in ("examples", "tests/fixtures"))
+            and auth.basis != "fixture"
+        ):
+            raise AuthorizationError("仓库 demo/fixture 目标必须使用 basis=fixture")
+    for action in actions:
+        auth.authorize_target(target, action=action)
+    if instrumentation:
+        auth.authorize_instrumentation()
+
+
+def _authorize_trace(
+    auth: Authorization,
+    target: str,
+    trace_file: str,
+    initial_state: dict[str, Any] | None = None,
+) -> None:
+    """重放固定会重置、设置种子，并执行轨迹中的每个动作。"""
+    _authorize_browser_target(
+        auth, target, actions=("sdk_reset", "sdk_set_seed"),
+        reset=True, instrumentation=True,
+    )
+    if initial_state and any(key in initial_state for key in ("hp", "score", "level")):
+        auth.authorize_target(target, action="set_param")
+    with open(trace_file, "r", encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, 1):
+            if not line.strip():
+                continue
+            try:
+                step = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise AuthorizationError(f"重放轨迹第 {line_number} 行不是合法 JSON") from exc
+            if not isinstance(step, dict):
+                raise AuthorizationError(f"重放轨迹第 {line_number} 行必须是对象")
+            action = str(step.get("action_type") or "").strip()
+            if not action:
+                raise AuthorizationError(f"重放轨迹第 {line_number} 行缺少 action_type")
+            auth.authorize_target(target, action=action)
+            if action == "goto":
+                destination = step.get("action_target") or step.get("target")
+                authorize_navigation(auth, str(destination or ""), main_frame=True)
+
+
+def _add_authorization_argument(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--authorization-file", required=True, metavar="PATH",
+        help="授权 JSON 文件（显式声明 basis/evidence/targets 与所需能力）",
+    )
+
+
 # ─── test 子命令 ────────────────────────────────────────────────
 
 def cmd_test(args: argparse.Namespace) -> int:
     """启动一次自动测试。"""
+    auth = _load_authorization(args)
+    game_url = args.url
+    _authorize_browser_target(
+        auth, game_url, actions=("click", "wait"),
+        instrumentation=bool(getattr(args, "perf", False)),
+    )
+
     from playranger.core.engines.play_engine import PlayEngine
     from playranger.core.brain.brain_factory import create_brain
     from playranger.core.engines.action_validator import ActionValidator
     from playranger.core.agent.react_loop import ReActLoop
     from playranger.core.agent.recorder import BugRecorder
 
-    game_url = args.url
     goal = args.goal
     max_steps = args.max_steps
     headless = not args.show_browser
@@ -85,6 +177,8 @@ def cmd_test(args: argparse.Namespace) -> int:
         ci_mode=ci_mode,
         retry=int(getattr(args, "retry", 1)),
         perf=bool(getattr(args, "perf", False)),
+        settle=auth.allow_page_instrumentation,
+        authorization=auth,
     )
     planner = create_brain()
     validator = ActionValidator()
@@ -171,6 +265,7 @@ def cmd_test(args: argparse.Namespace) -> int:
 
 def cmd_replay(args: argparse.Namespace) -> int:
     """复现指定 bug。"""
+    auth = _load_authorization(args)
     from playranger.core.agent.replayer import Replayer, update_defect_reproduction
 
     bug_dir = args.bug_dir
@@ -217,12 +312,19 @@ def cmd_replay(args: argparse.Namespace) -> int:
     if args.url:
         game_url = args.url
 
+    _authorize_trace(auth, game_url, trace_file, defect.get("initial_state") or None)
+
     headless = not args.show_browser
 
     # 构造 engine factory
     def make_engine():
         from playranger.core.engines.play_engine import PlayEngine
-        return PlayEngine(url=game_url, headless=headless)
+        return PlayEngine(
+            url=game_url,
+            headless=headless,
+            settle=False,
+            authorization=auth,
+        )
 
     replayer = Replayer(engine_factory=make_engine)
 
@@ -437,6 +539,165 @@ def cmd_feedback(args: argparse.Namespace) -> int:
     return 0
 
 
+# ─── agent 子命令（A 创作 / B 玩法 / C 测试）────────────────────
+
+def _repo_root() -> str:
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _demo_game_url() -> str:
+    from pathlib import Path
+
+    return (Path(_repo_root()) / "examples" / "demo_game" / "index.html").as_uri()
+
+
+def cmd_agent(args: argparse.Namespace) -> int:
+    """统一 Agent 入口：同一套结构化状态/动作接口驱动 A/B/C 三种能力。"""
+    auth = _load_authorization(args)
+    url = args.url
+    if args.mode in ("play", "test") and not url:
+        url = _demo_game_url()
+
+    project = args.project
+    if args.mode == "create":
+        if not os.path.isdir(project):
+            candidate = os.path.join(_repo_root(), project)
+            if os.path.isdir(candidate):
+                project = candidate
+        if not os.path.isdir(project):
+            raise AuthorizationError(f"工程目录不存在: {args.project}")
+        url = (Path(project) / "index.html").resolve().as_uri()
+
+    if args.window and args.mode != "play":
+        raise AuthorizationError("--window 目前只支持 --mode play（C 的预置场景依赖浏览器 SDK）")
+
+    if args.window:
+        target = (
+            f"windows:pid:{args.pid}" if args.pid is not None
+            else f"windows:title:{args.window}"
+        )
+        _authorize_browser_target(
+            auth, target, actions=("click", "wait"), reset=True,
+        )
+    else:
+        actions = ("click", "wait", "sdk_reset", "sdk_set_seed")
+        if args.mode in ("test", "create"):
+            actions = ("click", "wait", "set_param", "sdk_reset", "sdk_set_seed")
+        _authorize_browser_target(
+            auth, url, actions=actions, reset=True, instrumentation=True,
+        )
+
+    from playranger.core.agent.app import PlayRangerAgent
+
+    def session_factory(session_url: str):
+        if args.window:
+            from playranger.core.agent.native_session import NativeSession
+            return NativeSession(
+                title=args.window,
+                pid=args.pid,
+                capture_mode=args.capture_mode,
+                ocr=args.ocr,
+                allow_reset=auth.allow_reset,
+                authorization=auth,
+            )
+        from playranger.core.agent.sessions import BrowserSession
+
+        if args.mode == "create":
+            # 创作校验跑在系统临时目录的工程副本上：
+            # 只允许 pr_creator_* 副本，并从已授权源派生同一份授权。
+            import tempfile
+            from dataclasses import replace
+            from urllib.request import url2pathname
+
+            path = Path(url2pathname(unquote(urlsplit(session_url).path))).resolve()
+            temp_root = Path(tempfile.gettempdir()).resolve()
+            if not (path.is_relative_to(temp_root) and "pr_creator_" in str(path)):
+                raise AuthorizationError(f"创作校验只允许临时副本: {session_url}")
+            derived = replace(auth, targets=auth.targets + (session_url,))
+            return BrowserSession(session_url, authorization=derived)
+
+        # BrowserSession 会把同一授权传给其创建的 PlayEngine。
+        return BrowserSession(session_url, authorization=auth)
+
+    agent = PlayRangerAgent(
+        output_dir=args.output, policy=args.policy, session_factory=session_factory,
+    )
+    if args.policy == "llm" and agent.resolve_llm() is None:
+        print("❌ --policy llm 需要真实 LLM 密钥：.env 的 LLM_API_KEY 为空或不可用。")
+        print("   未静默降级；如需离线可复现，请改用 --policy auto（LLM 优先、规则兜底）。")
+        return 1
+
+    if args.mode == "play":
+        result = agent.run_play(url, max_steps=args.max_steps, seed=args.seed)
+        path = agent.save(result, "play")
+        payload = result.to_dict()
+        if args.json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+            return 0
+        print(f"🧩 B 玩法 Agent · {result.persona.get('name')}（{result.persona.get('role')}）")
+        print(f"   目标达成 : {'是' if result.success else '否'}  ({result.goal})")
+        print(f"   执行步数 : {len(result.steps)}")
+        print(f"   规则拦截 : {result.illegal_blocked} 次（被拒后重新决策 {result.redecisions} 次）")
+        print(f"   最终状态 : scene={result.final_state.get('scene')} "
+              f"hp={result.final_state.get('hp')} score={result.final_state.get('score')}")
+        print(f"   决策来源 : {result.policy_sources}")
+        print(f"   轨迹产物 : {path}")
+        return 0
+
+    if args.mode == "test":
+        result = agent.run_test(url)
+        path = agent.save(result, "test")
+        payload = result.to_dict()
+        if args.json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+            return 0
+        defect = result.defect or {}
+        assertion = defect.get("assertion") or {}
+        print(f"🧪 C 测试 Agent · 场景 {result.scenario}")
+        print(f"   初始状态 : {result.initial_state}")
+        print(f"   随机种子 : {result.seed}")
+        print(f"   动作序列 : {len(result.action_sequence)} 步")
+        print(f"   发现缺陷 : {'是' if result.defect else '否'}")
+        if result.defect:
+            print(f"   缺陷断言 : {assertion.get('field')} 期望 {assertion.get('expected')} "
+                  f"实际 {assertion.get('actual')}")
+            print(f"   复现结果 : {result.reproduction.get('reproduced')}/"
+                  f"{result.reproduction.get('runs')} "
+                  f"({result.reproduction.get('rate', 0) * 100:.0f}%)")
+        else:
+            print(f"   说明     : {'；'.join(result.notes)}")
+        print(f"   缺陷包   : {path}")
+        return 0
+
+    # create（工程路径已在授权预检时解析）
+    result = agent.run_create(
+        project,
+        task=args.task,
+        max_rounds=args.max_rounds,
+        seed=args.seed,
+        keep_workspace=False,
+    )
+    path = agent.save(result, "create")
+    payload = result.to_dict()
+    if args.json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+    print(f"🛠  A 创作 Agent · 任务：{result.task}")
+    print(f"   基线校验 : {'通过' if result.baseline.get('ok') else '失败'} "
+          f"({result.baseline.get('failure_summary') or '无异常'})")
+    print(f"   修改轮次 : {result.rounds}")
+    print(f"   最终校验 : {'通过' if result.final_verify.get('ok') else '失败'}")
+    print(f"   变更文件 : {result.changed_files}")
+    if result.diff:
+        print("   补丁预览 :")
+        for line in result.diff.splitlines()[:16]:
+            print(f"     {line}")
+    for note in result.notes:
+        print(f"   备注     : {note}")
+    print(f"   结果产物 : {path}")
+    return 0
+
+
 # ─── server 子命令 ──────────────────────────────────────────────
 
 def cmd_server(args: argparse.Namespace) -> int:
@@ -464,9 +725,41 @@ def cmd_batch(args: argparse.Namespace) -> int:
     """并行执行批量试玩清单（P3-3）。"""
     from playranger.core.agent.batch import load_manifest, run_batch
 
+    auth = _load_authorization(args)
     items = load_manifest(args.manifest)
+    for item in items:
+        _authorize_browser_target(
+            auth, item.url,
+            actions=("click", "wait", "sdk_set_seed") if item.seed is not None else ("click", "wait"),
+            instrumentation=item.seed is not None,
+        )
+
+    def run_item(item, output: str) -> dict:
+        from playranger.sdk.embedded import PlayRanger
+        result = PlayRanger(output_dir=os.path.join(output, "bugs")).run_test(
+            game_url=item.url,
+            authorization=auth,
+            goal=item.goal,
+            max_steps=item.max_steps,
+            seed=item.seed,
+        )
+        if result.error:
+            raise RuntimeError(result.error)
+        return {
+            "status": "completed" if result.success else "failed",
+            "success": result.success,
+            "total_steps": result.total_steps,
+            "bugs_found": result.bugs_found,
+            "history": getattr(result, "history", []),
+            "conclusion": result.conclusion,
+            "error": result.error,
+        }
+
     print(f"📋 批量任务: {len(items)} 个，并发 {args.workers}")
-    result = run_batch(items, workers=args.workers, base_output=args.output)
+    result = run_batch(
+        items, workers=args.workers, base_output=args.output,
+        runner=run_item, authorization=auth,
+    )
 
     if getattr(args, "json", False):
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -510,9 +803,58 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
 def cmd_native(args: argparse.Namespace) -> int:
     """原生平台冒烟观察（Android / Windows / Linux / iOS）。"""
-    from playranger.platform.native_runner import cmd_native as _run
+    from playranger.platform.native_runner import run_native_smoke
 
-    return _run(args)
+    auth = _load_authorization(args)
+    platform = args.platform
+    kwargs: dict[str, Any] = {}
+    if platform == "android":
+        kwargs.update(serial=args.serial, package=args.package, activity=args.activity)
+    elif platform == "windows":
+        kwargs.update(
+            title=args.window_title, exe_path=args.exe,
+            ocr=bool(getattr(args, "ocr", False)),
+        )
+    elif platform == "linux":
+        kwargs.update(title=args.window_title, exe_path=args.exe, display=args.display)
+    elif platform == "ios":
+        kwargs.update(endpoint=args.wda_endpoint, bundle_id=args.bundle_id)
+
+    tap_xy = None
+    if args.tap:
+        try:
+            x_str, y_str = args.tap.split(",")
+            tap_xy = (int(x_str), int(y_str))
+        except ValueError:
+            print("❌ --tap 格式应为 x,y（例: --tap 640,360）")
+            return 2
+
+    result = run_native_smoke(
+        platform,
+        authorization=auth,
+        steps=args.steps,
+        interval_ms=args.interval_ms,
+        output=args.output,
+        auto_tap=bool(args.auto_tap or args.tap),
+        tap_xy=tap_xy,
+        **kwargs,
+    )
+
+    if getattr(args, "json", False):
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result.get("ok") else 2
+    if not result.get("ok"):
+        print(f"❌ {platform} 不可用: {result.get('error')}")
+        print("提示：先运行 `playranger doctor` 查看修复建议")
+        return 2
+
+    print(f"✅ {platform} 冒烟完成")
+    print(f"   目录: {result['run_dir']}")
+    print(f"   结论: {result['verdict']}")
+    print(f"   截图: {result['frames_with_image']}/{result['steps']}")
+    print(f"   疑似冻结步: {result['frozen_suspect_steps'] or '无'}")
+    print(f"   报告: {os.path.join(result['run_dir'], 'summary.md')}")
+    return 0
 
 
 # ─── 主入口 ─────────────────────────────────────────────────────
@@ -525,9 +867,9 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 示例:
-  playranger test file:///path/to/game.html
-  playranger test http://localhost:8080 --goal "找到所有bug" --max-steps 100
-  playranger replay output/bugs/BUG-001 --runs 5
+  playranger test file:///path/to/game.html --authorization-file auth.json
+  playranger test http://localhost:8080 --authorization-file auth.json --goal "找到所有bug" --max-steps 100
+  playranger replay output/bugs/BUG-001 --authorization-file auth.json --runs 5
   playranger locate output/bugs/BUG-001 --source src/
   playranger bugs output/bugs
   playranger server --port 8000
@@ -566,6 +908,7 @@ def build_parser() -> argparse.ArgumentParser:
                              help="浏览器启动失败重试次数（默认 1）")
     test_parser.add_argument("--perf", action="store_true",
                              help="开启运行时性能采样（FPS/长任务/内存），超标自动记缺陷")
+    _add_authorization_argument(test_parser)
     test_parser.set_defaults(func=cmd_test)
 
     # ── replay ──
@@ -575,6 +918,7 @@ def build_parser() -> argparse.ArgumentParser:
     replay_parser.add_argument("--url", help="游戏 URL（覆盖缺陷包中的设置）")
     replay_parser.add_argument("--show-browser", action="store_true", help="显示浏览器窗口")
     replay_parser.add_argument("--verbose", "-v", action="store_true", help="显示详细结果")
+    _add_authorization_argument(replay_parser)
     replay_parser.set_defaults(func=cmd_replay)
 
     # ── locate ──
@@ -628,6 +972,7 @@ def build_parser() -> argparse.ArgumentParser:
     batch_parser.add_argument("--output", "-o", default="output/batch",
                               help="输出根目录 (默认 output/batch)")
     batch_parser.add_argument("--json", action="store_true", help="以 JSON 输出汇总")
+    _add_authorization_argument(batch_parser)
     batch_parser.set_defaults(func=cmd_batch)
 
     # ── doctor ──
@@ -660,7 +1005,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="启用点击（默认只观察不操作；只点客户区中心）",
     )
     native_parser.add_argument("--tap", default=None, help="指定点击坐标 x,y（隐含 --auto-tap 行为）")
+    native_parser.add_argument(
+        "--ocr", action="store_true",
+        help="[windows] 启用 OCR（按场景 ROI + 变化帧，单次约 0.4-0.9s）",
+    )
     native_parser.add_argument("--json", action="store_true", help="以 JSON 输出")
+    _add_authorization_argument(native_parser)
 
     # Android
     native_parser.add_argument("--serial", default=None, help="[android] 设备序列号")
@@ -677,6 +1027,40 @@ def build_parser() -> argparse.ArgumentParser:
     native_parser.add_argument("--bundle-id", default=None, help="[ios] 应用 Bundle ID")
 
     native_parser.set_defaults(func=cmd_native)
+
+    # ── agent（A 创作 / B 玩法 / C 测试）──
+    agent_parser = subparsers.add_parser(
+        "agent",
+        help="统一 Agent：A 创作 / B 玩法 / C 自动试玩测试",
+    )
+    agent_parser.add_argument(
+        "--mode", required=True, choices=["play", "test", "create"],
+        help="play=NPC 与玩法；test=自动试玩测试；create=创作（改码+校验）",
+    )
+    agent_parser.add_argument("--url", default=None,
+                              help="游戏页面 URL（play/test，默认 examples/demo_game）")
+    agent_parser.add_argument("--window", default=None,
+                              help="原生窗口标题（play，Windows；设置后走 NativeSession）")
+    agent_parser.add_argument("--pid", type=int, default=None,
+                              help="原生窗口进程 pid（多开同名窗口时用于消歧）")
+    agent_parser.add_argument("--capture-mode", choices=["imagegrab", "printwindow"],
+                              default=None, help="原生截图方式（默认 imagegrab）")
+    agent_parser.add_argument("--ocr", action="store_true",
+                              help="原生会话启用 OCR（把屏幕文字并入结构化状态）")
+    agent_parser.add_argument("--project", default="examples/demo_game",
+                              help="工程目录（create，默认 examples/demo_game）")
+    agent_parser.add_argument("--task", default="修复缺陷：重新开始关卡时角色 HP 没有被重置",
+                              help="创作任务描述（create）")
+    agent_parser.add_argument("--max-steps", type=int, default=20, help="最大步数（play，默认 20）")
+    agent_parser.add_argument("--max-rounds", type=int, default=3,
+                              help="最大修改轮次（create，默认 3）")
+    agent_parser.add_argument("--seed", type=int, default=7, help="随机种子（默认 7）")
+    agent_parser.add_argument("--policy", choices=["auto", "llm", "rule"], default="auto",
+                              help="决策策略：auto=LLM 优先并自动降级，rule=纯规则")
+    agent_parser.add_argument("--output", "-o", default="output/agent", help="结果目录")
+    agent_parser.add_argument("--json", action="store_true", help="以 JSON 输出")
+    _add_authorization_argument(agent_parser)
+    agent_parser.set_defaults(func=cmd_agent)
 
     return parser
 

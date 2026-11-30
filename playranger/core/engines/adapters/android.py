@@ -29,6 +29,7 @@ from playranger.core.engines.adapters.native_base import (
     summarize_ui_nodes,
     which,
 )
+from playranger.core.security.authorization import AuthorizationError
 
 _BOUNDS_RE = re.compile(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]")
 
@@ -65,7 +66,9 @@ class AndroidAdapter(NativeAdapterBase):
         *,
         adb_path: str | None = None,
         ui_dump_timeout: float = 12.0,
+        authorization: Any = None,
     ) -> None:
+        super().__init__(authorization=authorization)
         self.serial = serial or os.environ.get("PLAYRANGER_ANDROID_SERIAL") or None
         self.package = package or os.environ.get("PLAYRANGER_ANDROID_PACKAGE") or None
         self.activity = activity or os.environ.get("PLAYRANGER_ANDROID_ACTIVITY") or None
@@ -80,8 +83,16 @@ class AndroidAdapter(NativeAdapterBase):
         cmd = [self.adb]
         if self.serial:
             cmd += ["-s", self.serial]
+        elif not args or args[0] != "devices":
+            raise AuthorizationError("Android 目标 I/O 必须显式指定 serial")
         cmd += list(args)
         return run_command(cmd, timeout=timeout, binary=binary)
+
+    @property
+    def authorization_target(self) -> str:
+        if not self.serial or not self.package:
+            raise AuthorizationError("Android 目标必须同时指定 serial 和 package")
+        return f"android:{self.serial}:{self.package}"
 
     # ── 可用性探测 ────────────────────────────────────────────
 
@@ -130,13 +141,8 @@ class AndroidAdapter(NativeAdapterBase):
         if self.serial and self.serial not in {d["serial"] for d in online}:
             info["reason"] = f"指定设备 {self.serial} 不在线"
             return info
-        if not self.serial:
-            self.serial = online[0]["serial"]
 
-        # 屏幕尺寸 / 版本
-        size_res = self._adb("shell", "wm", "size", timeout=8)
-        version_res = self._adb("shell", "getprop", "ro.build.version.release", timeout=8)
-        m = re.search(r"(\d+)x(\d+)", size_res.stdout or "")
+        # 这里只读取 adb 设备清单；绝不自动选首台设备，也不执行 shell/建目标会话。
         info.update(
             {
                 "available": True,
@@ -144,10 +150,10 @@ class AndroidAdapter(NativeAdapterBase):
                 "model": next(
                     (d["model"] for d in online if d["serial"] == self.serial), ""
                 ),
-                "screen": {"width": int(m.group(1)), "height": int(m.group(2))} if m else None,
-                "android_version": (version_res.stdout or "").strip() or None,
                 "package": self.package,
                 "ui_tree": "uiautomator",
+                "target_ready": False,
+                "note": "环境可用；目标观察需显式 serial/package 授权",
             }
         )
         return info
@@ -203,7 +209,15 @@ class AndroidAdapter(NativeAdapterBase):
             )
         return nodes, ""
 
+    def _screen_size(self) -> dict[str, int] | None:
+        res = self._adb("shell", "wm", "size", timeout=8)
+        match = re.search(r"(\d+)x(\d+)", res.stdout or "")
+        if res.ok and match:
+            return {"width": int(match.group(1)), "height": int(match.group(2))}
+        return None
+
     def get_state(self) -> dict:
+        self._require_authorization()
         self._ensure_available()
 
         png = self._screenshot_bytes()
@@ -232,6 +246,7 @@ class AndroidAdapter(NativeAdapterBase):
                 "frame_changed": changed,
                 "package": self.package,
                 "node_count": len(nodes),
+                "screen": self._screen_size(),
             },
         )
         raw = state.raw()
@@ -256,10 +271,11 @@ class AndroidAdapter(NativeAdapterBase):
         target: str | None = None,
         params: dict[str, Any] | None = None,
     ) -> dict:
+        action = (action_type or "").lower()
+        self._require_authorization(action=action, reset=action == "restart")
         self._ensure_available()
         params = params or {}
         started = time.time()
-        action = (action_type or "").lower()
         res = None
 
         try:
@@ -353,26 +369,32 @@ class AndroidAdapter(NativeAdapterBase):
     # ── 重置 ──────────────────────────────────────────────────
 
     def reset(self) -> None:
+        self._require_authorization(reset=True)
         if not self.package:
             raise AdapterUnavailable(
                 "重启应用需要指定包名：PlayRanger(... package='com.example.game') "
                 "或设置 PLAYRANGER_ANDROID_PACKAGE"
             )
-        self._adb("shell", "am", "force-stop", self.package, timeout=15)
+        stopped = self._adb("shell", "am", "force-stop", self.package, timeout=15)
+        if not stopped.ok:
+            raise AdapterUnavailable(f"停止应用失败: {stopped.brief()}")
         time.sleep(0.6)
         if self.activity:
             component = f"{self.package}/{self.activity}"
-            self._adb("shell", "am", "start", "-n", component, timeout=20)
+            started = self._adb("shell", "am", "start", "-n", component, timeout=20)
         else:
-            self._adb(
+            started = self._adb(
                 "shell", "monkey", "-p", self.package,
                 "-c", "android.intent.category.LAUNCHER", "1",
                 timeout=20,
             )
+        if not started.ok:
+            raise AdapterUnavailable(f"启动应用失败: {started.brief()}")
 
     # ── 截图落盘 ──────────────────────────────────────────────
 
     def screenshot(self, path: str) -> str:
+        self._require_authorization()
         png = self._last_png or self._screenshot_bytes()
         if not png:
             raise AdapterUnavailable("adb screencap 未返回 PNG")

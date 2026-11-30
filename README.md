@@ -2,9 +2,11 @@
 
 > 给游戏测试员装三层脑子，越错越聪明。
 
-**PlayRanger** 是一个 AI 原生游戏自动化测试 Agent，采用「**双引擎 + 三层自修正**」架构，核心推理部署在单台 NVIDIA DGX Spark 上。
+**PlayRanger** 是一个 AI 原生游戏自动化测试 Agent，采用「**双引擎 + 三层自修正**」架构，支持可插拔的云端或本地 LLM/VLM；DGX Spark 是可选部署目标，并非已验证的固定运行环境。
 
-它不是按脚本跑的录屏回放，而是像真人玩家一样：**读状态 → 想一步 → 走一步 → 验证对不对 → 不对就改 → 改不通就反思 → 再试一轮。**
+它不是固定脚本回放，而是按目标循环执行：**读状态 → 想一步 → 走一步 → 验证对不对 → 不对就改 → 改不通就反思 → 再试一轮。**
+
+> 授权范围：仅可对自有、厂商书面授权或仓库 fixture 的游戏执行自动化；禁止未授权商业游戏、平台账号及反作弊绕过。无需登录、开源/MIT、内测或限速均不等于自动化授权。授权声明是责任与审计记录，不是技术证明。
 
 ## 架构
 
@@ -64,7 +66,9 @@ playranger server --port 8000
 - 无头模式 rAF 被节流时自动切 CDP Performance 指标兜底（不伪造 FPS）。
 
 安全边界：修复只在 `output/fix_sandbox/` 副本中应用，原始源码只做只读校验；
-源码目录需在 `PLAYRANGER_WORKSPACE_ROOTS` 白名单内。
+源码目录需在 `PLAYRANGER_WORKSPACE_ROOTS` 白名单内。该副本不是 OS 安全沙箱。
+
+本地模式边界：执行与产物默认保存在本机；启用云端 LLM/VLM 时会发送提示词，视觉请求还会发送截图/图像。
 
 ### 方式二：命令行
 
@@ -101,26 +105,26 @@ pytest tests/ -v
 |------|--------|------|------|
 | HTML5 / DOM 网页游戏 | `web` | Win/macOS/Linux | ✅ 生产可用 |
 | Canvas / WebGL 网页游戏 | `web` + `webgl.py` | Win/macOS/Linux | ✅ 可用（视觉断言） |
-| Android（真机/模拟器） | `android` (ADB) | Win/macOS/Linux | ✅ 可用（需 adb + 设备） |
-| Windows 桌面游戏 | `windows` (Win32) | 仅 Windows | ✅ 可用（需 Pillow） |
-| Linux 桌面游戏 | `linux` (X11) | 仅 Linux | ✅ 可用（需 xdotool） |
-| iOS | `ios` (WebDriverAgent) | 仅 macOS | ⚠️ 需 Mac + WDA |
+| Android（真机/模拟器） | `android` (ADB) | Win/macOS/Linux | ⚠️ 代码/单测；无真机 E2E |
+| Windows 桌面游戏 | `windows` (Win32) | 仅 Windows | ⚠️ 仅验证非游戏窗口截图/静止帧 |
+| Linux 桌面游戏 | `linux` (X11) | 仅 Linux | ⚠️ 代码/单测；无真机 E2E |
+| iOS | `ios` (WebDriverAgent) | 仅 macOS | ⚠️ 代码/单测；无真机 E2E |
 | Unity（AltTester） | `unity-altester` | 任意 | 🚧 协议占位 |
 
-主机平台（PS/Xbox/Switch）、云游戏串流、强反作弊线上游戏：**明确不支持**。
+Windows/Linux/Android 使用 OS 级截图与合成输入，iOS 通过 WDA 执行动作；这些路径不是进程、DLL 或内存注入，但仍需目标授权。主机平台（PS/Xbox/Switch）、云游戏串流、强反作弊线上游戏：**明确不支持**。
 
 ```bash
 # 一秒钟看清本机能测哪些端、缺什么、怎么补
 playranger doctor
 
-# 原生平台冒烟观察（默认只截图，不点击）
-playranger native --platform android --package com.example.game --steps 10
-playranger native --platform windows --window-title "MyGame" --steps 10
-playranger native --platform linux   --window-title "MyGame" --steps 10
-playranger native --platform ios     --bundle-id com.company.game --steps 10
+# 原生平台冒烟观察（默认只截图，不点击；授权文件须精确匹配目标）
+playranger native --platform android --package com.example.game --steps 10 --authorization-file native-auth.json
+playranger native --platform windows --window-title "MyGame" --steps 10 --authorization-file native-auth.json
+playranger native --platform linux   --window-title "MyGame" --steps 10 --authorization-file native-auth.json
+playranger native --platform ios     --bundle-id com.company.game --steps 10 --authorization-file native-auth.json
 
-# 允许点击客户区中心（谨慎）
-playranger native --platform windows --window-title "MyGame" --auto-tap
+# 允许点击客户区中心（谨慎；授权文件须含点击动作）
+playranger native --platform windows --window-title "MyGame" --auto-tap --authorization-file native-auth.json
 ```
 
 `native` 输出 `summary.json` / `summary.md` / `trace.jsonl` / 逐帧截图。
@@ -138,13 +142,62 @@ if is_vision_required(info):             # Canvas/WebGL 没有 DOM 可断言
 
 ## 快速使用
 
-```bash
-# 测试一个网页游戏
-playranger test --url https://your-game-url.com --goal "complete the game"
+`test` / `replay` / `batch` / `native` / `agent` 都必须显式传入 `--authorization-file`。先按实际目标准备授权 JSON；下面以仓库 demo fixture 为例：
 
-# 回放一个 bug
-playranger replay bugs/bug-001/info.json
+```json
+{
+  "basis": "fixture",
+  "evidence": "仓库 examples/demo_game fixture，仅用于本地演示",
+  "targets": ["file:///absolute/path/to/playranger/examples/demo_game/index.html"],
+  "allow_actions": ["click", "wait", "set_param", "sdk_reset", "sdk_set_seed"],
+  "allow_reset": true,
+  "allow_page_instrumentation": true,
+  "allowed_origins": []
+}
 ```
+
+将 `targets` 换成当前机器的精确 `file://` URL，可用 `Path("examples/demo_game/index.html").resolve().as_uri()` 生成。`basis` 说明授权依据（`owner` / `vendor` / `fixture`），`evidence` 记录依据出处；`targets` 限定目标，`allow_actions` 限定动作，`allow_reset` 与 `allow_page_instrumentation` 分别独立控制重置和页面插桩，默认均为关闭。仓库 demo/fixture 只能使用 `basis=fixture`；其他目标应使用真实的 `owner` 或 `vendor` 依据，并按最小权限删减动作与能力。该 JSON 是责任与审计声明，**不是技术证明，也不会自动核实授权真实性**。
+
+```bash
+# 测试仓库 demo（目标 URL 是位置参数）
+GAME_URL=$(python -c "from pathlib import Path; print(Path('examples/demo_game/index.html').resolve().as_uri())")
+playranger test "$GAME_URL" --authorization-file auth.json --goal "complete the game"
+
+# 回放一个缺陷包目录（不是 info.json）
+playranger replay output/demo/bugs/BUG-001 --authorization-file auth.json
+
+# 批量清单必须同时提供 manifest 和授权文件
+playranger batch manifest.json --authorization-file auth.json --workers 4
+```
+
+原生平台示例另需 `native-auth.json`，其 `basis` / `evidence` 应匹配真实授权依据，`targets` 精确填写对应目标标识（如 `windows:title:MyGame`），并显式授予所需动作；不能复用 fixture 声明去授权外部游戏。
+
+## 统一 Agent（A 创作 / B 玩法 / C 测试）
+
+三个赛题方向共用同一套结构化状态/动作契约（`GameSession` / `SessionAction` / `RuleGate`）：
+
+```bash
+# B：NPC 与玩法（角色设定 + 记忆 + 规则校验 + 状态变化后重决策）
+playranger agent --mode play --policy rule --authorization-file auth.json
+
+# C：预写 demo 测试场景（缺陷包含初始状态、种子、完整动作序列，并重放复现）
+playranger agent --mode test --authorization-file auth.json
+
+# A：创作（读工程 → 改码 → 真实跑校验 → 按失败反馈继续改）
+playranger agent --mode create --max-rounds 3 --authorization-file auth.json
+
+# 端游：Windows 原生窗口（场景分类 + OCR + UI 树；授权文件须匹配窗口目标）
+playranger agent --mode play --window "游戏窗口标题" --pid 1234 --ocr --authorization-file native-auth.json
+
+# 真实 LLM（DeepSeek deepseek-chat，密钥填在 .env）
+playranger agent --mode play   --policy llm --authorization-file examples/demo_game.auth.fixture.json
+playranger agent --mode create --policy llm --authorization-file examples/demo_game.auth.fixture.json
+```
+
+在 demo_game 上：C 执行预写的 4 步测试场景并断言 HP 未重置，随后由 TesterAgent 自身进行 3 次 reproduction runs（3/3）；这不是通用自主发现实验。B 被规则拦截 2 次后重新决策并通关；
+A 基线失败 → 第 1 轮修 HP 仍失败 → 第 2 轮修胜利页分数 → 校验通过。
+真实 LLM 实测：B 的 3 步决策全部来自 `deepseek-chat`；A 基于基线反馈用 1 轮补丁同时修复两条缺陷。
+VLM 实测：百炼 Token Plan `qwen3.8-flash` 对 `output/ms_playtest/shots/c_001.png` 识别出 `scene=puzzle`、9 项 UI 元素与 6 条画面文字。
 
 ## 项目结构
 
@@ -167,7 +220,7 @@ playranger/
 
 ### SDK 模式（推荐，测试更精准）
 
-在游戏里实现两个函数：
+在自有或已获厂商书面授权的游戏工程里实现两个函数：
 
 ```javascript
 window.__playranger__ = {
@@ -176,9 +229,9 @@ window.__playranger__ = {
 };
 ```
 
-### 盲测模式（零代码接入）
+### 无 SDK 模式（仅限授权目标）
 
-什么都不用改，直接给 URL，PlayRanger 靠 DOM + 视觉推断。
+对自有、已获厂商书面授权或仓库 fixture 的网页游戏，可不改游戏代码，使用 DOM + 视觉推断；该技术路径不构成对第三方游戏的自动化授权。
 
 ## 奖项定位
 
@@ -217,9 +270,7 @@ pip install playranger-*.whl
 
 ## 免责声明
 
-本项目仅用于**自研游戏**的自动化测试与研究。
-请勿用于绕过反作弊、破解、未授权访问或任何违反服务条款的场景。
-在带反作弊的线上游戏中使用合成输入可能导致封号，风险自负。
+本项目仅用于**自动化自有、厂商书面授权或仓库 fixture 的游戏**；禁止未授权商业游戏、平台账号、反作弊绕过、破解及未授权访问。无需登录、开源/MIT、内测或限速都不等于自动化授权。授权声明是责任与审计记录，不是技术证明。OS 合成输入不是进程/DLL/内存注入，但仍需目标授权。
 
 ## License
 

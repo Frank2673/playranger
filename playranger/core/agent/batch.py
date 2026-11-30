@@ -24,9 +24,12 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlparse
+
+from playranger.core.security.authorization import Authorization
 
 DEFAULT_WORKERS = 2
 MAX_WORKERS = 8
@@ -106,6 +109,7 @@ def run_batch(
     workers: int = DEFAULT_WORKERS,
     base_output: str = "output/batch",
     runner: Callable[[BatchItem, str], dict] | None = None,
+    authorization: Any = None,
 ) -> dict:
     """并行执行批量任务。
 
@@ -114,15 +118,25 @@ def run_batch(
         workers: 并发数（1~8）
         base_output: 未指定 output 时的根目录
         runner: 可注入的执行器（测试用）；默认启动真实浏览器
+        authorization: 显式目标授权；缺失或任一目标/插桩未授权时，创建 worker 前失败
 
     Returns:
         BatchResult.to_dict()
     """
+    auth = Authorization.from_value(authorization)
+    for item in items:
+        auth.authorize_target(item.url)
+        if item.seed is not None:
+            auth.authorize_target(item.url, instrumentation=True)
+        # 默认执行器固定启用 perf 与 settle；自定义执行器自行声明所需能力。
+        if runner is None:
+            auth.authorize_instrumentation()
+
     if not items:
         return BatchResult(workers=workers).to_dict()
 
     workers = max(1, min(MAX_WORKERS, int(workers)))
-    execute = runner or _run_item
+    execute = runner or partial(_run_item, authorization=auth)
     started = time.perf_counter()
 
     results: list[dict] = []
@@ -169,7 +183,7 @@ def _safe_run(execute: Callable[[BatchItem, str], dict], item: BatchItem, output
     return payload
 
 
-def _run_item(item: BatchItem, output: str) -> dict:
+def _run_item(item: BatchItem, output: str, authorization: Authorization) -> dict:
     """默认执行器：真实浏览器 + ReActLoop。"""
     from playranger.core.agent.react_loop import ReActLoop
     from playranger.core.agent.recorder import BugRecorder
@@ -183,6 +197,7 @@ def _run_item(item: BatchItem, output: str) -> dict:
         ci_mode=True,
         seed=item.seed,
         perf=True,
+        authorization=authorization,
     )
     try:
         engine.start()

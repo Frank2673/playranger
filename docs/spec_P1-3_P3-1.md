@@ -104,6 +104,8 @@ class SettleResult:
 
 1. `pytest tests/test_p1_3_determinism.py` 全绿（无浏览器依赖）。
 2. 演示游戏（`examples/demo_game/index.html`）回放 3 次：
+   - 授权文件须使用 `basis=fixture`，精确授权 demo URL，并包含轨迹动作、`sdk_reset` / `sdk_set_seed`、`allow_reset=true` 与 `allow_page_instrumentation=true`。
+   - 验证命令：`playranger replay output/demo/bugs/BUG-001 --authorization-file <path> --runs 3`（位置参数为缺陷包目录，不是 `info.json`）。
    - trace：`#start-btn` → `#level1-next` → `set_param hp=40` → `#level2-restart`
    - assertion：`{"state_equals": {"hp": 100, "scene": "level1"}}`
    - 期望：`state=reproduced`，`defect.json.reproduction` 落盘。
@@ -192,7 +194,7 @@ class CodeLocation:
 - `FixPlan` 新增 `code_location: dict | None = None`，`to_dict()` 与 `to_markdown()` 输出「### 代码定位（静态扫描）」区块（字段 → 命中列表 → patch → 置信度说明）。
 - `advise(bug, provenance=None, source_root=None)`：
   - 定位成功时：在最前面插入 `FixStep("按定位结果修改", ..., file_hint="path:line:col", code_hint=patch)`；
-  - `verification_steps` 追加「修改后重跑 `playranger replay <bug_dir>`，复现状态应为 not_reproduced」；
+  - `verification_steps` 追加「修改后请显式声明目标授权，重跑 `playranger replay <bug_dir> --authorization-file <path>`，复现状态应为 not_reproduced」；
   - `evidence_note` 追加定位说明；`confidence` 最多 +0.1（上限 0.95）。
 - `fix_plan_from_file(bug_dir, source_root=None)` 透传。
 

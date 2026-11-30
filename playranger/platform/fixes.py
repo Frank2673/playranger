@@ -1,10 +1,10 @@
-"""修复沙箱 —— patch 校验、副本应用、可选测试命令。
+"""修复隔离副本 —— patch 校验与副本应用。
 
 边界：
 - 只允许操作 PLAYRANGER_WORKSPACE_ROOTS 白名单内的目录（默认当前目录与项目根）；
 - 原始源码目录只做 `git apply --check`，绝不直接写入；
 - 真正应用只发生在 output/fix_sandbox/<id>/ 的副本里；
-- 测试命令可选，默认不执行；执行时限定工作目录为沙箱副本并有超时。
+- 副本不是 OS 沙箱，不执行用户提供的测试命令。
 """
 
 from __future__ import annotations
@@ -21,7 +21,6 @@ MAX_PATCH_BYTES = 2 * 1024 * 1024
 MAX_COPY_FILES = 20_000
 MAX_COPY_BYTES = 800 * 1024 * 1024
 MAX_OUTPUT_CHARS = 8_000
-DEFAULT_TEST_TIMEOUT_S = 120
 IGNORE_DIRS = {
     ".git",
     ".hg",
@@ -110,21 +109,21 @@ def _patch_files(patch: str) -> list[str]:
     return seen
 
 
-def _run(cmd: list[str] | str, cwd: Path, timeout_s: int, shell: bool = False) -> dict:
+def _run(cmd: list[str], cwd: Path, timeout_s: int) -> dict:
     started = time.perf_counter()
     try:
         proc = subprocess.run(
             cmd,
             cwd=str(cwd),
-            shell=shell,
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
             timeout=timeout_s,
+            check=False,
         )
         return {
-            "command": cmd if isinstance(cmd, str) else " ".join(cmd),
+            "command": " ".join(cmd),
             "returncode": proc.returncode,
             "stdout": _truncate(proc.stdout),
             "stderr": _truncate(proc.stderr),
@@ -133,7 +132,7 @@ def _run(cmd: list[str] | str, cwd: Path, timeout_s: int, shell: bool = False) -
         }
     except subprocess.TimeoutExpired as exc:
         return {
-            "command": cmd if isinstance(cmd, str) else " ".join(cmd),
+            "command": " ".join(cmd),
             "returncode": -1,
             "stdout": _truncate((exc.stdout or "") if isinstance(exc.stdout, str) else ""),
             "stderr": _truncate(f"命令超时（>{timeout_s}s）"),
@@ -142,7 +141,7 @@ def _run(cmd: list[str] | str, cwd: Path, timeout_s: int, shell: bool = False) -
         }
     except OSError as exc:
         return {
-            "command": cmd if isinstance(cmd, str) else " ".join(cmd),
+            "command": " ".join(cmd),
             "returncode": -2,
             "stdout": "",
             "stderr": _truncate(f"命令无法执行：{exc}"),
@@ -154,7 +153,7 @@ def _run(cmd: list[str] | str, cwd: Path, timeout_s: int, shell: bool = False) -
 def _git_available() -> bool:
     try:
         proc = subprocess.run(
-            ["git", "--version"], capture_output=True, text=True, timeout=10
+            ["git", "--version"], capture_output=True, text=True, timeout=10, check=False
         )
         return proc.returncode == 0
     except (OSError, subprocess.SubprocessError):
@@ -211,7 +210,7 @@ def validate_patch(raw_root: str, patch: str) -> dict:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
         patch_file = temp_root / ".playranger_change.patch"
-        patch_file.write_text(patch, encoding="utf-8")
+        patch_file.write_bytes(patch.encode("utf-8"))
         result = _run(
             ["git", "apply", "--check", "--whitespace=nowarn", str(patch_file)],
             cwd=temp_root,
@@ -270,9 +269,10 @@ def verify_patch(
     raw_root: str,
     patch: str,
     test_command: str = "",
-    timeout_s: int = DEFAULT_TEST_TIMEOUT_S,
 ) -> dict:
-    """在沙箱副本里应用 patch，可选执行测试命令。"""
+    """在隔离副本里应用 patch，不执行用户提供的命令。"""
+    if (test_command or "").strip():
+        raise SandboxError("当前环境不支持在修复副本中执行测试命令")
     check = validate_patch(raw_root, patch)
     if not check["ok"]:
         return {
@@ -298,7 +298,7 @@ def verify_patch(
         raise
 
     patch_file = sandbox / ".playranger_change.patch"
-    patch_file.write_text(patch, encoding="utf-8")
+    patch_file.write_bytes(patch.encode("utf-8"))
     # 副本目录默认没有 git 仓库；git apply 在非仓库目录会静默跳过
     _run(["git", "init", "-q"], cwd=sandbox, timeout_s=30)
     apply_result = _run(
@@ -309,9 +309,6 @@ def verify_patch(
     applied = apply_result["returncode"] == 0
 
     test_result = None
-    if applied and (test_command or "").strip():
-        timeout = max(5, min(int(timeout_s or DEFAULT_TEST_TIMEOUT_S), 600))
-        test_result = _run(test_command.strip(), cwd=sandbox, timeout_s=timeout, shell=True)
 
     return {
         "ok": applied and (test_result is None or test_result["returncode"] == 0),

@@ -37,6 +37,12 @@ class PlayRangerClient:
         # 启动测试
         test = client.start_test(
             game_url="http://example.com/game.html",
+            authorization={
+                "basis": "owner",
+                "evidence": "written-owner-permission",
+                "targets": ["http://example.com/game.html"],
+                "allow_actions": ["click", "wait"],
+            },
             goal="找到所有可复现的缺陷",
             max_steps=50,
         )
@@ -52,7 +58,18 @@ class PlayRangerClient:
             print(bug.bug_id, bug.title)
 
         # 复现 bug
-        result = client.replay_bug(bug.bug_id, runs=5)
+        result = client.replay_bug(
+            bug.bug_id,
+            authorization={
+                "basis": "owner",
+                "evidence": "written-owner-permission",
+                "targets": ["http://example.com/game.html"],
+                "allow_actions": ["click", "sdk_reset"],
+                "allow_reset": True,
+                "allow_page_instrumentation": True,
+            },
+            runs=5,
+        )
         print(f"复现率: {result.rate_pct}")
     """
 
@@ -111,6 +128,8 @@ class PlayRangerClient:
         max_steps: int = 50,
         mode: str = "auto",
         seed: int | None = None,
+        *,
+        authorization: Any,
     ) -> TestInfo:
         """启动一次自动测试。
 
@@ -120,12 +139,14 @@ class PlayRangerClient:
             max_steps: 最大步数
             mode: 测试模式（auto / explore / verify）
             seed: 随机种子（可选）
+            authorization: 显式目标与动作授权声明，原样转发给服务端
 
         Returns:
             测试信息
         """
         payload: dict[str, Any] = {
             "game_url": game_url,
+            "authorization": authorization,
             "goal": goal,
             "max_steps": max_steps,
             "mode": mode,
@@ -199,15 +220,21 @@ class PlayRangerClient:
 
     # ─── 复现接口 ──────────────────────────────────────────────
 
-    def replay_bug(self, bug_id: str, runs: int = 3) -> ReplayResult:
+    def replay_bug(
+        self, bug_id: str, authorization: Any, runs: int = 3,
+    ) -> ReplayResult:
         """复现指定 bug。
 
         Args:
             bug_id: Bug ID
+            authorization: 显式目标、轨迹动作与重置授权声明，原样转发
             runs: 复现次数（1-20）
 
         Returns:
             复现结果
         """
-        data = self._post(f"/api/v1/replay/{bug_id}", json={"runs": runs})
+        data = self._post(
+            f"/api/v1/replay/{bug_id}",
+            json={"runs": runs, "authorization": authorization},
+        )
         return ReplayResult.from_dict(data)

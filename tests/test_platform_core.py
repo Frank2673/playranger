@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import json
-import os
-import sys
 from pathlib import Path
 
 import pytest
 
 from playranger.core.engines import perf
-from playranger.platform import auth, db, fixes, system
+from playranger.core.security.authorization import AuthorizationError
+from playranger.platform import auth, db, fixes, system, runner
 from playranger.platform.orchestrator import reset_orchestrator
 
 
@@ -168,24 +167,117 @@ class TestFixSandbox:
         assert "let hp = 120;" in sandbox_file.read_text(encoding="utf-8")
         assert "let hp = 100;" in (src / "game.js").read_text(encoding="utf-8")
 
+    def test_lf_source_accepts_lf_patch_on_windows(self, platform_env):
+        src = platform_env / "src"
+        src.mkdir()
+        source = src / "game.js"
+        source.write_bytes(b"let score = 0;\nlet hp = 100;\n")
+        result = fixes.verify_patch(str(src), PATCH)
+        assert result["ok"] is True
+        assert result["applied"] is True
+        assert "let hp = 120;" in (Path(result["sandbox_dir"]) / "game.js").read_text(encoding="utf-8")
+        assert source.read_bytes() == b"let score = 0;\nlet hp = 100;\n"
+
     def test_path_outside_whitelist_is_rejected(self, platform_env):
         outside = platform_env.parent / "outside_root"
         outside.mkdir(exist_ok=True)
         with pytest.raises(fixes.SandboxError):
             fixes.resolve_root(str(outside))
 
-    def test_test_command_runs_in_sandbox(self, platform_env):
+    def test_arbitrary_test_command_is_rejected(self, platform_env):
         src = self._source(platform_env)
-        command = (
-            f'"{sys.executable}" -c "import pathlib; '
-            "assert 'hp = 120' in pathlib.Path('game.js').read_text()\""
+        with pytest.raises(fixes.SandboxError, match="不支持.*测试命令"):
+            fixes.verify_patch(str(src), PATCH, test_command="echo unsafe")
+
+
+class TestRunnerAuthorization:
+    def test_direct_runner_rejects_missing_authorization_before_output(self, platform_env):
+        with pytest.raises(AuthorizationError, match="缺少授权"):
+            runner.run_task({
+                "id": "no-auth",
+                "game_url": "file:///owned-game/index.html",
+                "output_dir": str(platform_env / "no-auth"),
+            })
+        assert not (platform_env / "no-auth").exists()
+
+    @pytest.mark.parametrize(
+        ("allow_actions", "allow_instrumentation", "message"),
+        [
+            (["wait"], True, "sdk_set_seed"),
+            (["sdk_set_seed"], False, "页面插桩未授权"),
+        ],
+    )
+    def test_runner_rejects_unauthorized_seed_before_output(
+        self, platform_env, allow_actions, allow_instrumentation, message
+    ):
+        with pytest.raises(AuthorizationError, match=message):
+            runner.run_task({
+                "id": "unauthorized-seed",
+                "game_url": "file:///owned-game/index.html",
+                "seed": 42,
+                "authorization": {
+                    "basis": "fixture",
+                    "evidence": "tests/fixtures/owned-game",
+                    "targets": ["file:///owned-game/index.html"],
+                    "allow_actions": allow_actions,
+                    "allow_page_instrumentation": allow_instrumentation,
+                },
+                "output_dir": str(platform_env / "unauthorized-seed"),
+            })
+        assert not (platform_env / "unauthorized-seed").exists()
+
+    def test_runner_passes_authorization_without_enabling_instrumentation(
+        self, platform_env, monkeypatch
+    ):
+        captured = {}
+
+        class _Engine:
+            def __init__(self, **kwargs):
+                captured.update(kwargs)
+
+            def start(self):
+                raise RuntimeError("stop before browser")
+
+        monkeypatch.setenv("PLAYRANGER_SDK_MODE", "0")
+        monkeypatch.setattr(
+            "playranger.core.engines.play_engine.PlayEngine", _Engine
         )
-        result = fixes.verify_patch(str(src), PATCH, test_command=command, timeout_s=30)
-        assert result["applied"] is True
-        assert result["test"]["returncode"] == 0
+        authorization = {
+            "basis": "fixture",
+            "evidence": "tests/fixtures/owned-game",
+            "targets": ["file:///owned-game/index.html"],
+            "allow_actions": ["wait"],
+            "allow_reset": False,
+            "allow_page_instrumentation": False,
+            "allowed_origins": [],
+        }
+        with pytest.raises(RuntimeError, match="stop before browser"):
+            runner.run_task({
+                "id": "authorized",
+                "game_url": "file:///owned-game/index.html",
+                "authorization": authorization,
+                "output_dir": str(platform_env / "authorized"),
+            })
+        assert captured["authorization"] == authorization
+        assert captured["perf"] is False
+        assert captured["settle"] is False
 
 
 class TestTaskStore:
+    def test_legacy_database_gains_authorization_column(self, platform_env):
+        user, _ = auth.register("owner", "password123")
+        task = db.create_task({
+            "id": "legacy-schema",
+            "user_id": user["id"],
+            "game_url": "file:///demo/index.html",
+        })
+        with db.connect() as conn:
+            conn.execute("ALTER TABLE tasks DROP COLUMN authorization_json")
+        db.reset_initialized_cache()
+        migrated = db.get_task(task["id"])
+        assert migrated["authorization_json"] is None
+        assert db.task_to_public(migrated)["authorization"] is None
+
     def test_tasks_and_events_persist(self, platform_env):
         user, _ = auth.register("owner", "password123")
         task = db.create_task({

@@ -5,6 +5,13 @@ inputs:
   game-url:
     description: 游戏页面 URL
     required: true
+  authorization-file:
+    description: 明确声明目标、动作与页面插桩权限的授权 JSON 文件
+    required: true
+  allow-remote-target:
+    description: 确认为非本机 HTTP(S) 目标已获授权（仅 owner/vendor）
+    required: false
+    default: "false"
   goal:
     description: 测试目标
     required: false
@@ -33,6 +40,9 @@ outputs:
   bug-count:
     description: 缺陷数量
     value: ${{ steps.ci.outputs.bug_count }}
+  exit-code:
+    description: PlayRanger 测试进程退出码
+    value: ${{ steps.run.outputs.exit_code }}
 
 runs:
   using: composite
@@ -50,28 +60,83 @@ runs:
         pip install playwright
         python -m playwright install chromium --with-deps
 
+    - name: Validate target authorization
+      shell: bash
+      env:
+        PLAYRANGER_GAME_URL: ${{ inputs.game-url }}
+        PLAYRANGER_AUTHORIZATION_FILE: ${{ inputs.authorization-file }}
+        PLAYRANGER_ALLOW_REMOTE_TARGET: ${{ inputs.allow-remote-target }}
+      run: |
+        python - <<'PY'
+        import json
+        import os
+        from pathlib import Path
+        from urllib.parse import urlsplit
+
+        from playranger.core.security.authorization import Authorization, AuthorizationError
+
+        try:
+            authorization = Authorization.from_value(
+                json.loads(Path(os.environ["PLAYRANGER_AUTHORIZATION_FILE"]).read_text(encoding="utf-8"))
+            )
+            target = os.environ["PLAYRANGER_GAME_URL"]
+            authorization.authorize_target(target)
+            authorization.authorize_instrumentation()
+            parts = urlsplit(target)
+            if parts.scheme not in {"http", "https", "file"}:
+                raise AuthorizationError("CI 目标只支持 http(s) 或精确 file URL")
+            if parts.username or parts.password:
+                raise AuthorizationError("CI 目标不得包含 URL 用户信息")
+            if parts.scheme in {"http", "https"}:
+                local = parts.hostname in {"localhost", "127.0.0.1", "::1"}
+                remote_allowed = os.environ.get("PLAYRANGER_ALLOW_REMOTE_TARGET") == "true"
+                if not local and not remote_allowed:
+                    raise AuthorizationError("非本机目标需显式设置 allow-remote-target=true")
+                if not local and authorization.basis not in {"owner", "vendor"}:
+                    raise AuthorizationError("远端目标必须使用 owner 或 vendor 授权依据")
+        except (OSError, KeyError, ValueError) as exc:
+            message = str(exc).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::error::{message}")
+            raise SystemExit(1)
+        print("目标授权与页面插桩权限校验通过")
+        PY
+
     - name: Run PlayRanger
       id: run
       shell: bash
       env:
         PLAYRANGER_CI: "1"
+        PLAYRANGER_GAME_URL: ${{ inputs.game-url }}
+        PLAYRANGER_AUTHORIZATION_FILE: ${{ inputs.authorization-file }}
+        PLAYRANGER_GOAL: ${{ inputs.goal }}
+        PLAYRANGER_MAX_STEPS: ${{ inputs.max-steps }}
       run: |
         set -o pipefail
-        playranger test "${{ inputs.game-url }}" \
-          --goal "${{ inputs.goal }}" \
-          --max-steps "${{ inputs.max-steps }}" \
+        set +e
+        playranger test "$PLAYRANGER_GAME_URL" \
+          --authorization-file "$PLAYRANGER_AUTHORIZATION_FILE" \
+          --goal "$PLAYRANGER_GOAL" \
+          --max-steps "$PLAYRANGER_MAX_STEPS" \
           --ci --perf \
-          --output output/ci-run || true
+          --output output/ci-run
+        exit_code=$?
+        set -e
+        echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+        exit "$exit_code"
 
     - name: Build CI artifacts (JUnit / SARIF / Markdown)
       id: ci
+      if: always()
       shell: bash
+      env:
+        PLAYRANGER_FAIL_ON: ${{ inputs.fail-on }}
+        PLAYRANGER_ALLOW: ${{ inputs.allow }}
       run: |
         python tools/ci_report.py \
           --bugs output/ci-run/bugs \
           --out-dir output/ci \
-          --fail-on "${{ inputs.fail-on }}" \
-          --allow "${{ inputs.allow }}"
+          --fail-on "$PLAYRANGER_FAIL_ON" \
+          --allow "$PLAYRANGER_ALLOW"
         echo "bug_count=$(ls output/ci-run/bugs 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
 
     - name: Build HTML report
@@ -91,3 +156,18 @@ runs:
           output/ci/
           output/ci-run/bugs/
         if-no-files-found: warn
+
+    - name: Enforce PlayRanger result
+      if: always()
+      shell: bash
+      env:
+        PLAYRANGER_EXIT_CODE: ${{ steps.run.outputs.exit_code }}
+      run: |
+        if [[ -z "$PLAYRANGER_EXIT_CODE" ]]; then
+          echo "::error::PlayRanger did not report an exit code"
+          exit 1
+        fi
+        if [[ "$PLAYRANGER_EXIT_CODE" != "0" ]]; then
+          echo "::error::PlayRanger exited with code $PLAYRANGER_EXIT_CODE"
+          exit "$PLAYRANGER_EXIT_CODE"
+        fi

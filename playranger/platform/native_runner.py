@@ -23,6 +23,7 @@ from datetime import datetime
 from typing import Any
 
 from playranger.core.engines.adapters import get_adapter
+from playranger.core.security.authorization import Authorization, AuthorizationError
 
 
 def _save(path: str, data: bytes) -> str:
@@ -35,6 +36,7 @@ def _save(path: str, data: bytes) -> str:
 def run_native_smoke(
     platform: str,
     *,
+    authorization: Any,
     steps: int = 5,
     interval_ms: int = 500,
     output: str = "output/native",
@@ -43,7 +45,12 @@ def run_native_smoke(
     **adapter_kwargs: Any,
 ) -> dict[str, Any]:
     """执行一次原生平台冒烟观察，返回结构化结果。"""
-    adapter = get_adapter(platform, **adapter_kwargs)
+    auth = Authorization.from_value(authorization)
+    adapter = get_adapter(platform, authorization=auth, **adapter_kwargs)
+    auth.authorize_target(
+        adapter.authorization_target,
+        action="tap" if auto_tap else None,
+    )
     caps = adapter.capabilities()
     if not caps.get("available"):
         return {
@@ -83,11 +90,22 @@ def run_native_smoke(
                 "step": i,
                 "timestamp": datetime.now().isoformat(timespec="seconds"),
                 "scene": state.get("scene"),
+                "scene_confidence": state.get("scene_confidence"),
+                "scene_source": state.get("scene_source"),
                 "frame_sig": sig,
                 "frame_changed": state.get("frame_changed"),
                 "ui_tree_available": (state.get("ui_tree_summary") or {}).get("ui_tree_available"),
                 "node_count": state.get("node_count"),
                 "screenshot": os.path.relpath(shot_path, run_dir) if shot_path else None,
+                # 规则层：异常与卡死评分
+                "anomaly": (state.get("anomaly") or {}).get("type"),
+                "loop_score": (state.get("loop") or {}).get("loop_score"),
+                "loop_level": (state.get("loop") or {}).get("level"),
+                # OCR：文本与开销（未开启时为空）
+                "ocr_text": state.get("ocr_text") or "",
+                "ocr_elapsed_ms": (state.get("ocr") or {}).get("elapsed_ms"),
+                "ocr_cached": (state.get("ocr") or {}).get("cached"),
+                "ocr_skipped": (state.get("ocr") or {}).get("skipped"),
             }
             trace.write(json.dumps(record, ensure_ascii=False) + "\n")
             trace.flush()
@@ -104,7 +122,7 @@ def run_native_smoke(
                         y = (rect[1] + rect[3]) // 2
                     else:
                         # Android/iOS 没有 client_rect，退回设备屏幕中心
-                        screen = caps.get("screen") or {}
+                        screen = state.get("screen") or caps.get("screen") or {}
                         if screen.get("width") and screen.get("height"):
                             x = int(screen["width"]) // 2
                             y = int(screen["height"]) // 2
@@ -122,6 +140,7 @@ def run_native_smoke(
                 time.sleep(max(0, interval_ms) / 1000.0)
 
     # 结论：只报「疑似画面冻结」，不冒充已确认缺陷
+    ocr_texts = [f["ocr_text"] for f in frames if f.get("ocr_text")]
     summary = {
         "ok": True,
         "platform": platform,
@@ -131,6 +150,12 @@ def run_native_smoke(
         "frames_captured": len(frames),
         "frames_with_image": sum(1 for f in frames if f["screenshot"]),
         "frozen_suspect_steps": frozen_suspects,
+        "scenes_seen": sorted({f["scene"] for f in frames if f.get("scene")}),
+        "ocr_frames": len(ocr_texts),
+        "ocr_texts": ocr_texts,
+        "ocr_avg_ms": round(
+            sum(f["ocr_elapsed_ms"] or 0 for f in frames) / max(1, len(ocr_texts)), 1
+        ) if ocr_texts else 0.0,
         "verdict": (
             "unavailable" if not caps.get("available")
             else ("suspected_freeze" if frozen_suspects else "frames_changing")
@@ -159,6 +184,8 @@ def _render_md(summary: dict[str, Any], frames: list[dict[str, Any]]) -> str:
         f"- 结论: **{summary['verdict']}**",
         f"- 截图帧: {summary['frames_with_image']}/{summary['steps']}",
         f"- 疑似冻结步: {summary['frozen_suspect_steps'] or '无'}",
+        f"- 场景: {', '.join(summary.get('scenes_seen') or []) or '未识别'}",
+        f"- OCR 文本帧: {summary.get('ocr_frames', 0)}（均耗时 {summary.get('ocr_avg_ms', 0)} ms）",
         "",
         "## 适配器能力",
         "",
@@ -172,19 +199,33 @@ def _render_md(summary: dict[str, Any], frames: list[dict[str, Any]]) -> str:
         "",
         "## 逐帧",
         "",
-        "| 步 | scene | 帧指纹 | 有截图 | 节点数 |",
-        "|----|-------|--------|--------|--------|",
+        "| 步 | scene | 置信度 | 帧指纹 | 有截图 | 节点数 | 异常 | OCR 文本 |",
+        "|----|-------|--------|--------|--------|--------|------|----------|",
     ]
     for fr in frames:
+        text = (fr.get("ocr_text") or "").replace("|", "／")[:40]
         lines.append(
-            f"| {fr['step']} | {fr.get('scene')} | `{(fr.get('frame_sig') or '')[:10]}` "
-            f"| {'✅' if fr.get('screenshot') else '❌'} | {fr.get('node_count', '-')} |"
+            f"| {fr['step']} | {fr.get('scene')} | {fr.get('scene_confidence', '-')} "
+            f"| `{(fr.get('frame_sig') or '')[:10]}` "
+            f"| {'✅' if fr.get('screenshot') else '❌'} | {fr.get('node_count', '-')} "
+            f"| {fr.get('anomaly') or '-'} | {text or '-'} |"
         )
     lines += ["", "## 诚实边界", "", summary["honesty_note"], ""]
     return "\n".join(lines)
 
 
 def cmd_native(args: argparse.Namespace) -> int:
+    authorization_file = getattr(args, "authorization_file", None)
+    if not authorization_file:
+        print("❌ 必须通过 --authorization-file 提供明确的目标授权声明")
+        return 2
+    try:
+        with open(authorization_file, "r", encoding="utf-8") as f:
+            authorization = Authorization.from_value(json.load(f))
+    except (OSError, json.JSONDecodeError, AuthorizationError) as exc:
+        print(f"❌ 授权声明无效: {exc}")
+        return 2
+
     platform = args.platform
     kwargs: dict[str, Any] = {}
     if platform == "android":
@@ -194,7 +235,7 @@ def cmd_native(args: argparse.Namespace) -> int:
             activity=args.activity,
         )
     elif platform == "windows":
-        kwargs.update(title=args.window_title, exe_path=args.exe)
+        kwargs.update(title=args.window_title, exe_path=args.exe, ocr=bool(getattr(args, "ocr", False)))
     elif platform == "linux":
         kwargs.update(title=args.window_title, exe_path=args.exe, display=args.display)
     elif platform == "ios":
@@ -211,6 +252,7 @@ def cmd_native(args: argparse.Namespace) -> int:
 
     result = run_native_smoke(
         platform,
+        authorization=authorization,
         steps=args.steps,
         interval_ms=args.interval_ms,
         output=args.output,

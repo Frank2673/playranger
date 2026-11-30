@@ -19,6 +19,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from typing import Any
+from urllib.parse import urlsplit
 
 from playranger.core.engines.adapters.base import AdapterUnavailable
 from playranger.core.engines.adapters.native_base import (
@@ -28,6 +29,7 @@ from playranger.core.engines.adapters.native_base import (
     frame_signature,
     summarize_ui_nodes,
 )
+from playranger.core.security.authorization import AuthorizationError, url_origin
 
 DEFAULT_WDA_ENDPOINT = "http://127.0.0.1:8100"
 
@@ -44,14 +46,44 @@ class IOSAdapter(NativeAdapterBase):
         bundle_id: str | None = None,
         *,
         timeout: float = 15.0,
+        authorization: Any = None,
     ) -> None:
-        self.endpoint = (endpoint or os.environ.get("PLAYRANGER_WDA_ENDPOINT")
-                         or DEFAULT_WDA_ENDPOINT).rstrip("/")
+        super().__init__(authorization=authorization)
+        raw_endpoint = (
+            endpoint or os.environ.get("PLAYRANGER_WDA_ENDPOINT") or DEFAULT_WDA_ENDPOINT
+        ).strip()
+        parts = urlsplit(raw_endpoint)
+        if (
+            parts.scheme not in {"http", "https"}
+            or not parts.hostname
+            or parts.path not in {"", "/"}
+            or parts.query
+            or parts.fragment
+            or parts.username
+            or parts.password
+        ):
+            raise AuthorizationError("WDA endpoint 必须是精确 origin，不得含路径/用户信息/查询/片段")
+        self.endpoint = url_origin(raw_endpoint)
+        self._endpoint_origin = self.endpoint
         self.bundle_id = bundle_id or os.environ.get("PLAYRANGER_IOS_BUNDLE_ID") or None
         self.timeout = timeout
         self._session_id: str | None = None
         self._last_png: bytes | None = None
         self._last_sig: str = ""
+        if self.authorization is not None:
+            self._require_endpoint_authorization()
+
+    @property
+    def authorization_target(self) -> str:
+        if not self.bundle_id:
+            raise AuthorizationError("iOS 目标必须显式指定 bundle_id")
+        return f"ios:{self.bundle_id}"
+
+    def _require_endpoint_authorization(self) -> None:
+        if self.authorization is None:
+            raise AuthorizationError("缺少 WDA endpoint origin 授权")
+        if self._endpoint_origin not in self.authorization.allowed_origins:
+            raise AuthorizationError(f"WDA endpoint origin 未授权: {self._endpoint_origin}")
 
     # ── HTTP 封装 ─────────────────────────────────────────────
 
@@ -61,6 +93,7 @@ class IOSAdapter(NativeAdapterBase):
         return httpx.Client(base_url=self.endpoint, timeout=self.timeout)
 
     def _request(self, method: str, path: str, json_body: dict | None = None) -> dict:
+        self._require_endpoint_authorization()
         with self._client() as client:
             resp = client.request(method, path, json=json_body)
         if resp.status_code >= 400:
@@ -95,6 +128,12 @@ class IOSAdapter(NativeAdapterBase):
             info["note"] = "远程 WDA 模式：客户端非 macOS，连接远端 Mac 上的 WebDriverAgent"
 
         try:
+            self._require_endpoint_authorization()
+        except AuthorizationError as e:
+            info["reason"] = str(e)
+            return info
+
+        try:
             data = self._request("GET", "/status")
         except Exception as e:  # noqa: BLE001
             info["reason"] = (
@@ -110,20 +149,15 @@ class IOSAdapter(NativeAdapterBase):
                 "wda_version": build.get("version"),
                 "device": build.get("productBundleIdentifier") or build.get("device"),
                 "ui_tree": "XCUITest",
+                "target_ready": False,
+                "note": "WDA 服务可用；probe 不创建 bundle 目标会话",
             }
         )
-
-        # bundle_id 存在就提前建 session（能建成功说明设备真的可用）
-        if self.bundle_id:
-            try:
-                self._ensure_session()
-                info["session_id"] = self._session_id
-            except Exception as e:  # noqa: BLE001
-                info["available"] = False
-                info["reason"] = f"WDA 在线但建会话失败（bundle_id={self.bundle_id}）：{e}"
         return info
 
     def _ensure_session(self) -> str:
+        self._require_authorization()
+        self._require_endpoint_authorization()
         if self._session_id:
             return self._session_id
         if not self.bundle_id:
@@ -193,6 +227,7 @@ class IOSAdapter(NativeAdapterBase):
             return [], f"WDA source 解析失败: {type(e).__name__}: {e}"
 
     def get_state(self) -> dict:
+        self._require_authorization()
         self._ensure_available()
         png = self._screenshot_bytes()
         nodes, tree_error = self._dump_nodes()
@@ -232,10 +267,11 @@ class IOSAdapter(NativeAdapterBase):
         target: str | None = None,
         params: dict[str, Any] | None = None,
     ) -> dict:
+        action = (action_type or "").lower()
+        self._require_authorization(action=action, reset=action == "restart")
         self._ensure_available()
         params = params or {}
         started = time.time()
-        action = (action_type or "").lower()
 
         try:
             sid = self._ensure_session()
@@ -330,6 +366,7 @@ class IOSAdapter(NativeAdapterBase):
     # ── 重置 ──────────────────────────────────────────────────
 
     def reset(self) -> None:
+        self._require_authorization(reset=True)
         if not self.bundle_id:
             raise AdapterUnavailable("iOS 重启应用需要 bundle_id")
         sid = self._ensure_session()
@@ -347,6 +384,7 @@ class IOSAdapter(NativeAdapterBase):
         )
 
     def screenshot(self, path: str) -> str:
+        self._require_authorization()
         png = self._last_png or self._screenshot_bytes()
         if not png:
             raise AdapterUnavailable("WDA 截图失败")
@@ -357,6 +395,7 @@ class IOSAdapter(NativeAdapterBase):
 
     def close(self) -> None:
         if self._session_id:
+            self._require_authorization()
             try:
                 self._request("DELETE", f"/session/{self._session_id}")
             except Exception:

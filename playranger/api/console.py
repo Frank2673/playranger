@@ -17,6 +17,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from playranger import __version__
+from playranger.core.security.authorization import Authorization, AuthorizationError
 from playranger.platform import auth, db, fixes, system
 from playranger.platform.orchestrator import get_orchestrator
 from playranger.platform.runner import normalize_game_url, task_output_dir
@@ -110,6 +111,7 @@ class LoginRequest(BaseModel):
 
 class CreateTaskRequest(BaseModel):
     game_url: str = Field(..., description="http(s)/file URL，或本地游戏文件路径")
+    authorization: dict[str, Any] = Field(..., description="明确的目标与动作授权声明")
     goal: str = Field("找到所有可复现的缺陷", max_length=500)
     max_steps: int = Field(50, ge=1, le=500)
     seed: int | None = None
@@ -125,6 +127,7 @@ class BatchCreateRequest(BaseModel):
     game_urls: list[str] = Field(
         ..., min_length=1, max_length=50, description="多个游戏 URL/路径，每行一个"
     )
+    authorization: dict[str, Any] = Field(..., description="批次内每个目标的明确授权声明")
     goal: str = Field("找到所有可复现的缺陷", max_length=500)
     max_steps: int = Field(50, ge=1, le=500)
     seed: int | None = None
@@ -135,8 +138,8 @@ class BatchCreateRequest(BaseModel):
 class FixValidateRequest(BaseModel):
     root: str = Field(..., description="源码根目录")
     patch: str = Field(..., description="unified diff 文本")
-    test_command: str = ""
-    timeout_s: int = Field(120, ge=5, le=600)
+    test_command: str = Field("", description="已禁用：非空时拒绝执行")
+    timeout_s: int = Field(120, ge=5, le=600, description="兼容旧请求，当前不执行测试命令")
 
 
 # ─── 账号 ───────────────────────────────────────────────────────
@@ -236,7 +239,7 @@ _VERIFICATION_LEDGER: dict[str, dict] = {
         "verified": True,
         "tier": "verified",
         "evidence": "Win11 1600×952 PNG 截图 3/3；静止窗口正确标记 suspected_freeze",
-        "scope": "Win32 SetCursorPos/mouse_event/keybd_event；UIA 可选",
+        "scope": "仅 Windows 非游戏窗口截图与静止帧检测；输入、reset 与游戏 E2E 未验证",
         "source": "docs/COMPATIBILITY_多端支持矩阵.md",
         "date": "2026-11-23",
     },
@@ -339,6 +342,24 @@ def list_tasks(
     return {"total": len(rows), "tasks": [_public_task(r, include_result=False) for r in rows]}
 
 
+def _task_authorization(value: Any, game_url: str) -> dict[str, Any]:
+    try:
+        raw = dict(value)
+        targets = []
+        declared = raw.get("targets")
+        if isinstance(declared, (list, tuple)):
+            for target in declared:
+                if isinstance(target, str) and not target.startswith(("http://", "https://", "file://")):
+                    target = normalize_game_url(target)
+                targets.append(target)
+            raw["targets"] = targets
+        authorization = Authorization.from_mapping(raw)
+        authorization.authorize_target(game_url)
+        return authorization.to_dict()
+    except (AuthorizationError, TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 def _enqueue_task(
     user: dict,
     *,
@@ -348,6 +369,7 @@ def _enqueue_task(
     seed: int | None,
     source_root: str,
     project_id: str,
+    authorization: Any,
     batch_id: str = "",
 ) -> dict:
     """归一化 URL → 落库 → 交给调度器；单任务与批量共用。"""
@@ -358,6 +380,7 @@ def _enqueue_task(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     task_id = uuid.uuid4().hex[:12]
+    scope = _task_authorization(authorization, normalized)
     db.create_task({
         "id": task_id,
         "user_id": int(user["id"]),
@@ -366,6 +389,7 @@ def _enqueue_task(
         "goal": goal,
         "max_steps": max_steps,
         "seed": seed,
+        "authorization": scope,
         "source_root": str(root) if root else "",
         "batch_id": batch_id or None,
         "status": "queued",
@@ -387,6 +411,7 @@ def create_task(req: CreateTaskRequest, user: dict = Depends(require_user)) -> d
         seed=req.seed,
         source_root=req.source_root,
         project_id=req.project_id,
+        authorization=req.authorization,
     )
     return {"task": _public_task(task)}
 
@@ -416,6 +441,7 @@ def create_tasks_batch(req: BatchCreateRequest, user: dict = Depends(require_use
                 seed=req.seed,
                 source_root=req.source_root,
                 project_id=req.project_id,
+                authorization=req.authorization,
                 batch_id=batch_id,
             ))
         except HTTPException as exc:
@@ -540,6 +566,10 @@ def rerun_batch(batch_id: str, user: dict = Depends(require_user)) -> dict:
                 seed=row.get("seed", seed),
                 source_root=row.get("source_root") or source_root,
                 project_id=row.get("project_id") or project_id,
+                authorization=(
+                    json.loads(row["authorization_json"])
+                    if row.get("authorization_json") else None
+                ),
                 batch_id=new_batch,
             ))
         except HTTPException as exc:
@@ -818,9 +848,7 @@ def validate_fix(req: FixValidateRequest, user: dict = Depends(require_user)) ->
 @router.post("/fixes/verify")
 def verify_fix(req: FixValidateRequest, user: dict = Depends(require_user)) -> dict:
     try:
-        result = fixes.verify_patch(
-            req.root, req.patch, test_command=req.test_command, timeout_s=req.timeout_s
-        )
+        result = fixes.verify_patch(req.root, req.patch, test_command=req.test_command)
     except fixes.SandboxError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return result

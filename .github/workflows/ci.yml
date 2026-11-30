@@ -31,18 +31,27 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
 
-      - name: Install dependencies (no browser download)
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
           pip install pillow
 
+      - name: Install Chromium for browser tests
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            python -m playwright install --with-deps chromium
+          else
+            python -m playwright install chromium
+          fi
+
       - name: Lint (ruff)
         run: ruff check playranger tests
         continue-on-error: true
 
-      - name: Unit tests (no hardware)
-        run: pytest tests/test_adapters.py -v
+      - name: Unit and integration tests
+        run: pytest tests -v
 
       - name: Import smoke (package works without browser)
         run: python -c "import playranger; from playranger.core.engines.adapters import probe_all; print('web_available=', probe_all()['web']['available'], 'version=', playranger.__version__)"

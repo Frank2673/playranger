@@ -51,6 +51,7 @@ def get_adapter(kind: str, **kwargs: Any) -> EngineAdapter:
             package=kwargs.get("package"),
             activity=kwargs.get("activity"),
             adb_path=kwargs.get("adb_path"),
+            authorization=kwargs.get("authorization"),
         )
 
     if key in ("windows", "win32", "win"):
@@ -60,6 +61,11 @@ def get_adapter(kind: str, **kwargs: Any) -> EngineAdapter:
             title=kwargs.get("title"),
             exe_path=kwargs.get("exe_path"),
             title_regex=kwargs.get("title_regex"),
+            capture_mode=kwargs.get("capture_mode"),
+            ocr=kwargs.get("ocr"),
+            ocr_runner=kwargs.get("ocr_runner"),
+            pid=kwargs.get("pid"),
+            authorization=kwargs.get("authorization"),
         )
 
     if key in ("linux", "x11"):
@@ -69,6 +75,8 @@ def get_adapter(kind: str, **kwargs: Any) -> EngineAdapter:
             title=kwargs.get("title"),
             exe_path=kwargs.get("exe_path"),
             display=kwargs.get("display"),
+            window_id=kwargs.get("window_id"),
+            authorization=kwargs.get("authorization"),
         )
 
     if key in ("ios", "iphone", "ipad", "wda"):
@@ -77,6 +85,7 @@ def get_adapter(kind: str, **kwargs: Any) -> EngineAdapter:
         return IOSAdapter(
             endpoint=kwargs.get("endpoint"),
             bundle_id=kwargs.get("bundle_id"),
+            authorization=kwargs.get("authorization"),
         )
 
     if key in ("unity", "altester", "unity-altester"):

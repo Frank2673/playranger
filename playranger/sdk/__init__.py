@@ -9,7 +9,15 @@
    from playranger.sdk import PlayRangerClient
 
    client = PlayRangerClient("http://localhost:8000")
-   test = client.start_test(game_url="http://...")
+   test = client.start_test(
+       game_url="http://example.com/game.html",
+       authorization={
+           "basis": "owner",
+           "evidence": "written-owner-permission",
+           "targets": ["http://example.com/game.html"],
+           "allow_actions": ["click", "wait"],
+       },
+   )
    ```
 
 2. **嵌入式** (`PlayRanger`) — 直接使用本地核心模块
@@ -19,7 +27,15 @@
    from playranger.sdk import PlayRanger
 
    pr = PlayRanger()
-   result = pr.run_test(game_url="http://...")
+   result = pr.run_test(
+       game_url="http://example.com/game.html",
+       authorization={
+           "basis": "owner",
+           "evidence": "written-owner-permission",
+           "targets": ["http://example.com/game.html"],
+           "allow_actions": ["click", "wait"],
+       },
+   )
    ```
 """
 

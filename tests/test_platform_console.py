@@ -116,11 +116,34 @@ def _register(client: TestClient, username: str = "owner") -> dict:
         json={"username": username, "password": PASSWORD},
     )
     assert resp.status_code == 200, resp.text
+    # 注册响应会 Set-Cookie；单个 TestClient 共享 cookie 罐，连续注册会串号。
+    # 测试显式改用 X-Pr-Session 头通道，这里清掉罐，保证无 header 的请求
+    # （如断言未登录 401）确实匿名，不被上一个注册者的 Cookie 意外鉴权。
+    client.cookies.clear()
     return resp.json()
 
 
 def _headers(token: str) -> dict:
-    return {"Authorization": f"Bearer {token}"}
+    # 单个 TestClient 共享一个 cookie 罐：连续注册 owner/dev1 后，后注册者的
+    # 会话 Cookie 会覆盖前者，而凭证优先级为 X-Pr-Session > Cookie > Bearer。
+    # 测试与生产前端统一走最高优先级的 X-Pr-Session 头，避免 Cookie 串号
+    # 把请求身份错误地改成另一个用户（不改产品代码的凭证优先级）。
+    return {"X-Pr-Session": token}
+
+
+def _authorization(game_url: str) -> dict:
+    return {
+        "basis": "fixture",
+        "evidence": "tests/fixtures/owned-game",
+        "targets": [game_url],
+        "allow_actions": [
+            "click", "fill", "goto", "keypress", "restart", "sdk_reset",
+            "sdk_set_seed", "wait",
+        ],
+        "allow_reset": True,
+        "allow_page_instrumentation": True,
+        "allowed_origins": [],
+    }
 
 
 def _create(client: TestClient, token: str, tmp_path: Path, goal: str = "找 bug") -> dict:
@@ -130,7 +153,12 @@ def _create(client: TestClient, token: str, tmp_path: Path, goal: str = "找 bug
     resp = client.post(
         "/api/console/tasks",
         headers=_headers(token),
-        json={"game_url": str(game), "goal": goal, "max_steps": 10},
+        json={
+            "game_url": str(game),
+            "goal": goal,
+            "max_steps": 10,
+            "authorization": _authorization(game.resolve().as_uri()),
+        },
     )
     assert resp.status_code == 200, resp.text
     return resp.json()["task"]
@@ -187,6 +215,102 @@ class TestAuthApi:
         assert client.get(
             "/api/console/admin/users", headers=_headers(member["token"])
         ).status_code == 403
+
+
+class TestTaskAuthorization:
+    def test_missing_or_wrong_target_authorization_is_rejected_before_queue(self, env):
+        client, runner, tmp_path = env
+        user = _register(client)
+        game = tmp_path / "game.html"
+        game.write_text("<html></html>", encoding="utf-8")
+        url = game.resolve().as_uri()
+        response = client.post(
+            "/api/console/tasks",
+            headers=_headers(user["token"]),
+            json={"game_url": url},
+        )
+        assert response.status_code == 422
+        wrong = _authorization("file:///other-game/index.html")
+        response = client.post(
+            "/api/console/tasks",
+            headers=_headers(user["token"]),
+            json={"game_url": url, "authorization": wrong},
+        )
+        assert response.status_code == 400
+        assert "目标未授权" in response.json()["detail"]
+        assert runner.calls == []
+        assert db.list_tasks(user_id=int(user["user"]["id"])) == []
+
+    def test_batch_and_rerun_preserve_exact_authorization(self, env):
+        client, _, tmp_path = env
+        user = _register(client)
+        games = [tmp_path / "one.html", tmp_path / "two.html"]
+        for game in games:
+            game.write_text("<html></html>", encoding="utf-8")
+        authorization = _authorization(games[0].resolve().as_uri())
+        authorization["targets"].append(games[1].resolve().as_uri())
+        response = client.post(
+            "/api/console/tasks/batch",
+            headers=_headers(user["token"]),
+            json={
+                "game_urls": [str(game) for game in games],
+                "authorization": authorization,
+            },
+        )
+        assert response.status_code == 200, response.text
+        batch = response.json()
+        assert batch["total"] == 2
+        first = batch["created"][0]
+        assert first["authorization"] == authorization
+        _wait(client, user["token"], first["id"], {"completed"})
+        db.update_task(first["id"], status="failed", finished_at=db.now_iso())
+        rerun = client.post(
+            f"/api/console/batches/{batch['batch_id']}/rerun",
+            headers=_headers(user["token"]),
+        )
+        assert rerun.status_code == 200, rerun.text
+        assert rerun.json()["created"][0]["authorization"] == authorization
+
+    def test_worker_rejects_legacy_task_without_authorization(self, env):
+        client, runner, tmp_path = env
+        user = _register(client)
+        db.create_task({
+            "id": "legacy-task",
+            "user_id": user["user"]["id"],
+            "game_url": "file:///owned-game/index.html",
+            "output_dir": str(tmp_path / "legacy-task"),
+        })
+        get_orchestrator().submit("legacy-task")
+        task = _wait(client, user["token"], "legacy-task", {"failed"})
+        assert "缺少授权" in task["error"]
+        assert runner.calls == []
+
+    def test_authorization_snapshot_is_persisted_and_retried(self, env):
+        client, _, tmp_path = env
+        user = _register(client)
+        auth = _authorization((tmp_path / "game.html").resolve().as_uri())
+        auth["allow_actions"] = ["wait"]
+        auth["allow_reset"] = False
+        auth["allow_page_instrumentation"] = False
+        response = client.post(
+            "/api/console/tasks",
+            headers=_headers(user["token"]),
+            json={
+                "game_url": (tmp_path / "game.html").resolve().as_uri(),
+                "authorization": auth,
+            },
+        )
+        assert response.status_code == 200, response.text
+        task = response.json()["task"]
+        assert task["authorization"] == auth
+        stored = json.loads(db.get_task(task["id"])["authorization_json"])
+        assert stored == auth
+        retry = client.post(
+            f"/api/console/tasks/{task['id']}/retry",
+            headers=_headers(user["token"]),
+        )
+        assert retry.status_code == 200, retry.text
+        assert retry.json()["task"]["authorization"] == auth
 
 
 class TestTaskFlow:
@@ -316,3 +440,46 @@ class TestSystemAndFixApi:
         )
         assert resp.status_code == 200
         assert resp.json()["ok"] is True
+
+    def test_fix_verify_rejects_arbitrary_test_command(self, env):
+        client, _, tmp_path = env
+        user = _register(client)
+        src = tmp_path / "src"
+        src.mkdir()
+        (src / "game.js").write_text("let hp = 100;\n", encoding="utf-8")
+        patch = (
+            "diff --git a/game.js b/game.js\n"
+            "--- a/game.js\n+++ b/game.js\n"
+            "@@ -1 +1 @@\n-let hp = 100;\n+let hp = 120;\n"
+        )
+        resp = client.post(
+            "/api/console/fixes/verify",
+            headers=_headers(user["token"]),
+            json={"root": str(src), "patch": patch, "test_command": "echo unsafe"},
+        )
+        assert resp.status_code == 400
+        assert "测试命令" in resp.json()["detail"]
+
+    def test_fix_verify_applies_patch_without_running_commands(self, env):
+        client, _, tmp_path = env
+        user = _register(client)
+        src = tmp_path / "src"
+        src.mkdir()
+        (src / "game.js").write_text("let hp = 100;\n", encoding="utf-8")
+        patch = (
+            "diff --git a/game.js b/game.js\n"
+            "--- a/game.js\n+++ b/game.js\n"
+            "@@ -1 +1 @@\n-let hp = 100;\n+let hp = 120;\n"
+        )
+        resp = client.post(
+            "/api/console/fixes/verify",
+            headers=_headers(user["token"]),
+            json={"root": str(src), "patch": patch},
+        )
+        assert resp.status_code == 200
+        result = resp.json()
+        assert result["applied"] is True
+        assert result["test"] is None
+        assert "let hp = 120;" in (Path(result["sandbox_dir"]) / "game.js").read_text(
+            encoding="utf-8"
+        )

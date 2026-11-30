@@ -24,6 +24,16 @@ from playranger.core.engines.settle import (
     build_seed_script,
     settle,
 )
+from playranger.core.security.authorization import Authorization
+
+
+FIXTURE_URL = (Path(__file__).resolve().parents[1] / "examples" / "demo_game" / "index.html").as_uri()
+FIXTURE_AUTHORIZATION = Authorization.from_mapping({
+    "basis": "fixture",
+    "evidence": "examples/demo_game/index.html",
+    "targets": [FIXTURE_URL],
+    "allow_page_instrumentation": True,
+})
 
 
 # ─── 种子注入 ───────────────────────────────────────────────
@@ -102,17 +112,30 @@ class TestSettle:
 
 class TestPlayEngineDeterminism:
     def test_defaults(self) -> None:
-        engine = PlayEngine(url="about:blank", sdk_mode=False)
+        engine = PlayEngine(
+            url=FIXTURE_URL,
+            sdk_mode=False,
+            authorization=FIXTURE_AUTHORIZATION,
+        )
         assert engine.seed is None
         assert engine.seed_mode == "none"
         assert engine.settle is True
 
     def test_seed_mode_global(self) -> None:
-        engine = PlayEngine(url="about:blank", sdk_mode=False, seed=7)
+        engine = PlayEngine(
+            url=FIXTURE_URL,
+            sdk_mode=False,
+            seed=7,
+            authorization=FIXTURE_AUTHORIZATION,
+        )
         assert engine.seed_mode == "global"
 
     def test_trace_to_list_contains_duration(self) -> None:
-        engine = PlayEngine(url="about:blank", sdk_mode=False)
+        engine = PlayEngine(
+            url=FIXTURE_URL,
+            sdk_mode=False,
+            authorization=FIXTURE_AUTHORIZATION,
+        )
         engine._trace.append(
             StepRecord(
                 logic_step=1,

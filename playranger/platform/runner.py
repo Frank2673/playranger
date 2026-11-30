@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
+from playranger.core.security.authorization import Authorization
+
 OUTPUT_ROOT = Path("output/tasks")
 _MEMORY_LOCK = threading.Lock()
 
@@ -190,6 +192,14 @@ def run_task(task: dict, hooks: TaskHooks | None = None) -> dict:
     """执行一个试玩任务；返回写入 result.json 的 payload。"""
     hooks = hooks or TaskHooks()
     task_id = str(task["id"])
+    game_url = normalize_game_url(task["game_url"])
+    authorization = Authorization.from_value(task.get("authorization"))
+    authorization.authorize_target(game_url)
+    seed = task.get("seed")
+    if seed is not None:
+        authorization.authorize_target(
+            game_url, action="sdk_set_seed", instrumentation=True
+        )
     out_dir = Path(task.get("output_dir") or task_output_dir(task_id))
     out_dir.mkdir(parents=True, exist_ok=True)
     bug_dir = out_dir / "bugs"
@@ -197,10 +207,8 @@ def run_task(task: dict, hooks: TaskHooks | None = None) -> dict:
     steps_path = out_dir / "steps.jsonl"
     steps_path.write_text("", encoding="utf-8")
 
-    game_url = normalize_game_url(task["game_url"])
     goal = task.get("goal") or "找到所有可复现的缺陷"
     max_steps = int(task.get("max_steps") or 50)
-    seed = task.get("seed")
     source_root = (task.get("source_root") or "").strip()
     started = time.perf_counter()
     steps_seen = 0
@@ -261,9 +269,11 @@ def run_task(task: dict, hooks: TaskHooks | None = None) -> dict:
                 ci_mode=True,
                 retry=1,
                 viewport=(1280, 720),
-                perf=True,
+                perf=authorization.allow_page_instrumentation,
+                settle=authorization.allow_page_instrumentation,
                 seed=int(seed) if seed is not None else None,
                 sdk_mode=use_sdk,
+                authorization=authorization.to_dict(),
             )
 
         engine = _build_engine(_want_sdk)

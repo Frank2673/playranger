@@ -800,6 +800,14 @@ class ReActLoop:
         if init_hp is not None and final_hp is not None and init_hp != final_hp:
             return {"type": "state_equals", "field": "hp", "value": final_hp}
 
+        # OCR 文本变化：断言画面包含该文本（比 scene 更具体，便于定位到具体 UI）
+        init_text = str(initial.get("ocr_text") or "").strip()
+        final_text = str(final.get("ocr_text") or "").strip()
+        if final_text and final_text != init_text:
+            tokens = [t for t in final_text.split() if len(t) >= 2]
+            token = max(tokens, key=len) if tokens else final_text[:24]
+            return {"type": "text_contains", "field": "ocr_text", "value": token}
+
         # 如果 scene 变了，断言 scene 值
         init_scene = initial.get("scene")
         final_scene = final.get("scene")

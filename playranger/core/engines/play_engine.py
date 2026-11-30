@@ -50,6 +50,11 @@ from playranger.core.engines.settle import (
     settle as settle_page,
 )
 from playranger.core.engines import perf as perf_sampler
+from playranger.core.security.authorization import (
+    Authorization,
+    AuthorizationError,
+    authorize_navigation,
+)
 
 
 # CI 环境固定启动参数：禁 GPU、禁 /dev/shm、静音、关后台节流
@@ -148,7 +153,11 @@ class PlayEngine:
         action_timeout_ms: int | None = None,
         perf: bool = False,
         perf_thresholds: dict | None = None,
+        authorization: Any = None,
     ) -> None:
+        self.authorization = (
+            Authorization.from_value(authorization) if authorization is not None else None
+        )
         self.url = url
         self.headless = headless
         self.sdk_mode = sdk_mode
@@ -199,6 +208,23 @@ class PlayEngine:
 
     # ── 生命周期 ────────────────────────────────────────
 
+    def _require_authorization(
+        self, *, action: str | None = None, reset: bool = False
+    ) -> Authorization:
+        if self.authorization is None:
+            raise AuthorizationError("缺少授权：浏览器测试必须显式提供目标授权声明")
+        self.authorization.authorize_target(self.url, action=action, reset=reset)
+        return self.authorization
+
+    def _check_navigation_request(self, route: Any) -> None:
+        request = route.request
+        if request.is_navigation_request():
+            auth = self._require_authorization()
+            frame = request.frame
+            main_frame = frame is None or frame.parent_frame is None
+            authorize_navigation(auth, request.url, main_frame=main_frame)
+        route.continue_()
+
     def start(self) -> None:
         """启动浏览器，打开页面，等待 SDK 就绪。
 
@@ -207,6 +233,12 @@ class PlayEngine:
         """
         if self._started:
             return
+
+        self._require_authorization()
+        if self.seed is not None:
+            self.authorization.authorize_target(self.url, action="sdk_set_seed")
+        if self.seed is not None or self.perf or self.settle:
+            self.authorization.authorize_instrumentation()
 
         if not PLAYWRIGHT_AVAILABLE:
             raise RuntimeError(
@@ -257,6 +289,7 @@ class PlayEngine:
             reduced_motion="reduce",
         )
         self._page.set_default_timeout(self.action_timeout_ms)
+        self._browser.contexts[0].route("**/*", self._check_navigation_request)
 
         # 打开页面
         if self.perf:
@@ -347,6 +380,7 @@ class PlayEngine:
         """等待页面稳定（可在构造时用 settle=False 关闭）。"""
         if not self.settle or self._page is None:
             return
+        self.authorization.authorize_instrumentation()
         self._last_settle = settle_page(self._page, self.settle_timeout_ms)
 
     # ── 状态读取 ────────────────────────────────────────
@@ -358,6 +392,7 @@ class PlayEngine:
         盲测模式：从 DOM 推断（P1 实现）
         """
         assert self._page is not None
+        self._require_authorization()
 
         if self.sdk_mode:
             raw = self._page.evaluate("() => window.__playranger__.observe()")
@@ -418,6 +453,7 @@ class PlayEngine:
             StepRecord — 完整的步骤记录
         """
         assert self._page is not None
+        self._require_authorization(action=action_type)
         params = params or {}
         started_at = time.perf_counter()
 
@@ -484,6 +520,10 @@ class PlayEngine:
         非 SDK 模式：用 Playwright 原生 API 操作（输入层，端到端）
         """
         assert self._page is not None
+        auth = self._require_authorization(action=action_type)
+
+        if action_type == "goto" and target:
+            authorize_navigation(auth, target, main_frame=True)
 
         if action_type == "wait":
             wait_ms = int(params.get("ms", 500))
@@ -595,6 +635,7 @@ class PlayEngine:
     def screenshot(self, path: str) -> str:
         """截图保存到文件，返回文件路径。"""
         assert self._page is not None
+        self._require_authorization()
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         self._page.screenshot(path=path)
         return path
@@ -644,6 +685,7 @@ class PlayEngine:
     def sdk_reset(self) -> None:
         """通过 SDK 重置游戏到初始状态（需要 SDK 支持 reset）。"""
         assert self._page is not None
+        self._require_authorization(action="sdk_reset", reset=True)
         if not self.sdk_mode:
             raise RuntimeError("sdk_reset 只能在 SDK 模式下使用")
         self._page.evaluate("() => window.__playranger__.reset && window.__playranger__.reset()")
@@ -656,6 +698,8 @@ class PlayEngine:
             True 表示 SDK 已接受种子；False 表示游戏未提供 setSeed。
         """
         assert self._page is not None
+        self._require_authorization(action="sdk_set_seed")
+        self.authorization.authorize_instrumentation()
         if not self.sdk_mode:
             raise RuntimeError("sdk_set_seed 只能在 SDK 模式下使用")
         try:
@@ -676,6 +720,7 @@ class PlayEngine:
     def sdk_get_seed(self) -> int | None:
         """获取当前随机种子。"""
         assert self._page is not None
+        self._require_authorization()
         if not self.sdk_mode:
             return None
         return self._page.evaluate(
@@ -685,6 +730,7 @@ class PlayEngine:
     def get_capabilities(self) -> dict[str, bool]:
         """探测 SDK 能力位（可试玩/可取证/可确定性重放/可调参）。"""
         assert self._page is not None
+        self._require_authorization()
         if not self.sdk_mode:
             return {
                 "playable": False,

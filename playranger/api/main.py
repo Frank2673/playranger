@@ -20,6 +20,7 @@ import threading
 import time
 import uuid
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
@@ -27,7 +28,11 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from playranger import __version__
-
+from playranger.core.security.authorization import (
+    Authorization,
+    AuthorizationError,
+    authorize_navigation,
+)
 
 # ─── Pydantic Models ────────────────────────────────────────────
 
@@ -39,6 +44,7 @@ class HealthResponse(BaseModel):
 class StartTestRequest(BaseModel):
     """启动测试的请求体。"""
     game_url: str = Field(..., description="游戏页面 URL")
+    authorization: dict[str, Any] = Field(..., description="明确的目标与动作授权声明")
     goal: str = Field("找到所有可复现的缺陷", description="测试目标")
     max_steps: int = Field(50, ge=1, le=500, description="最大步数")
     mode: str = Field("auto", description="测试模式：auto / explore / verify")
@@ -60,6 +66,10 @@ class TestInfoResponse(BaseModel):
     conclusion: str = "human_required"
     success: bool = False
     error: str | None = None
+    execution_mode: str = "unknown"
+    evidence_origin: str = "unknown"
+    note: str | None = None
+    authorization: dict[str, Any] = Field(default_factory=dict)
 
 
 class StepListResponse(BaseModel):
@@ -121,6 +131,7 @@ class BugListResponse(BaseModel):
 class ReplayRequest(BaseModel):
     """复现请求。"""
     runs: int = Field(3, ge=1, le=20, description="复现次数")
+    authorization: dict[str, Any] = Field(..., description="目标、轨迹动作与重置授权声明")
 
 
 class ReplayResponse(BaseModel):
@@ -130,6 +141,8 @@ class ReplayResponse(BaseModel):
     reproduced_count: int
     reproduction_rate: float
     is_reproducible: bool
+    status: str = "completed"
+    note: str | None = None
 
 
 class FeedbackRequest(BaseModel):
@@ -177,6 +190,10 @@ class TestSession:
     history: list[dict] = field(default_factory=list)
     bug_ids: list[str] = field(default_factory=list)
     project_id: str = "default"
+    execution_mode: str = "unknown"
+    evidence_origin: str = "unknown"
+    note: str | None = None
+    authorization: dict[str, Any] = field(default_factory=dict)
 
 
 _TESTS: dict[str, TestSession] = {}
@@ -279,11 +296,72 @@ async def capabilities() -> CapabilitiesResponse:
     )
 
 
+def _authorize_request(value: Any, target: str, *, reset: bool = False,
+                       instrumentation: bool = False) -> Authorization:
+    try:
+        authorization = Authorization.from_value(value)
+        authorization.authorize_target(target, reset=reset)
+        if instrumentation:
+            authorization.authorize_instrumentation()
+        return authorization
+    except AuthorizationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 # ─── 测试接口 ──────────────────────────────────────────────────
+
+def _authorize_replay_trace(
+    authorization: Authorization, target: str, trace_file: str
+) -> None:
+    try:
+        text = Path(trace_file).read_text(encoding="utf-8")
+    except OSError as exc:
+        raise AuthorizationError("无法读取复现轨迹") from exc
+    if not text.strip():
+        return
+    try:
+        decoded = json.loads(text)
+    except json.JSONDecodeError:
+        steps = []
+        for line_number, line in enumerate(text.splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                steps.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                raise AuthorizationError(
+                    f"复现轨迹第 {line_number} 行不是合法 JSON"
+                ) from exc
+    else:
+        steps = decoded if isinstance(decoded, list) else [decoded]
+    for index, step in enumerate(steps, 1):
+        if not isinstance(step, dict):
+            raise AuthorizationError(f"复现轨迹第 {index} 步必须是对象")
+        action = step.get("action_type")
+        if not isinstance(action, str) or not action.strip():
+            raise AuthorizationError(f"复现轨迹第 {index} 步缺少 action_type")
+        action = action.strip()
+        authorization.authorize_target(target, action=action)
+        if action == "goto":
+            destination = step.get("action_target") or step.get("target")
+            if not destination:
+                raise AuthorizationError(f"复现轨迹第 {index} 步的 goto 缺少目标")
+            authorize_navigation(authorization, destination, main_frame=True)
+
 
 @app.post("/api/v1/tests/start", response_model=TestInfoResponse)
 async def start_test(req: StartTestRequest) -> TestInfoResponse:
     """启动一次自动测试。"""
+    authorization = _authorize_request(
+        req.authorization,
+        req.game_url,
+        instrumentation=req.seed is not None,
+    )
+    if req.seed is not None:
+        try:
+            authorization.authorize_target(req.game_url, action="sdk_set_seed")
+        except AuthorizationError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
     test_id = str(uuid.uuid4())[:8]
 
     with _LOCK:
@@ -292,6 +370,7 @@ async def start_test(req: StartTestRequest) -> TestInfoResponse:
             goal=req.goal,
             game_url=req.game_url,
             project_id=_normalize_project(req.project_id),
+            authorization=authorization.to_dict(),
         )
         _TESTS[test_id] = session
 
@@ -517,6 +596,7 @@ async def replay_bug(bug_id: str, req: ReplayRequest) -> ReplayResponse:
 
     bug_dir = bug.get("bug_dir", "")
     game_url = bug.get("game_url", "") or os.environ.get("PLAYRANGER_GAME_URL", "")
+    authorization = _authorize_request(req.authorization, game_url, reset=True)
 
     # 如果有缺陷包目录且有轨迹文件，用真实 Replayer 复现
     trace_file = os.path.join(bug_dir, "action_trace.jsonl") if bug_dir else ""
@@ -525,6 +605,11 @@ async def replay_bug(bug_id: str, req: ReplayRequest) -> ReplayResponse:
 
     if bug_dir and os.path.exists(trace_file) and game_url:
         try:
+            authorization.authorize_target(game_url, action="sdk_reset")
+            authorization.authorize_target(
+                game_url, action="sdk_set_seed", instrumentation=True
+            )
+            _authorize_replay_trace(authorization, game_url, trace_file)
             from playranger.core.agent.replayer import Replayer
 
             # 读取种子
@@ -541,7 +626,12 @@ async def replay_bug(bug_id: str, req: ReplayRequest) -> ReplayResponse:
 
             def make_engine():
                 from playranger.core.engines.play_engine import PlayEngine
-                return PlayEngine(url=game_url, headless=True)
+                return PlayEngine(
+                    url=game_url,
+                    headless=True,
+                    settle=False,
+                    authorization=authorization.to_dict(),
+                )
 
             replayer = Replayer(engine_factory=make_engine)
             report = replayer.replay_from_file(
@@ -549,6 +639,7 @@ async def replay_bug(bug_id: str, req: ReplayRequest) -> ReplayResponse:
                 assertion_file=assertion_file if assertion else None,
                 num_runs=req.runs,
                 bug_id=bug_id,
+                seed=seed,
             )
 
             return ReplayResponse(
@@ -558,22 +649,25 @@ async def replay_bug(bug_id: str, req: ReplayRequest) -> ReplayResponse:
                 reproduction_rate=report.reproduction_rate,
                 is_reproducible=report.is_reproducible,
             )
+        except AuthorizationError as e:
+            raise HTTPException(status_code=400, detail=str(e)) from e
         except Exception as e:
             # 真实复现失败，返回降级结果
             raise HTTPException(status_code=500, detail=f"replay failed: {str(e)}")
     else:
-        # 没有足够信息，返回 mock 结果
-        trace = bug.get("action_trace", [])
-        has_trace = len(trace) > 0
-        rate = 1.0 if has_trace else 0.0
-        reproduced = req.runs if has_trace else 0
-
+        missing = []
+        if not game_url:
+            missing.append("game_url")
+        if not bug_dir or not os.path.exists(trace_file):
+            missing.append("action_trace.jsonl")
         return ReplayResponse(
             bug_id=bug_id,
-            runs=req.runs,
-            reproduced_count=reproduced,
-            reproduction_rate=rate,
-            is_reproducible=has_trace,
+            runs=0,
+            reproduced_count=0,
+            reproduction_rate=0.0,
+            is_reproducible=False,
+            status="not_run",
+            note=f"证据不足，未执行复现：缺少 {', '.join(missing)}",
         )
 
 
@@ -593,6 +687,10 @@ def _session_to_response(s: TestSession) -> TestInfoResponse:
         conclusion=s.conclusion,
         success=s.success,
         error=s.error,
+        execution_mode=s.execution_mode,
+        evidence_origin=s.evidence_origin,
+        note=s.note,
+        authorization=s.authorization,
     )
 
 
@@ -753,6 +851,9 @@ def _run_test_thread(test_id: str, req: StartTestRequest) -> None:
             session.success = result.get("success", False)
             session.history = result.get("history", [])
             session.bug_ids = []
+            session.execution_mode = result.get("execution_mode", "unknown")
+            session.evidence_origin = result.get("evidence_origin", "unknown")
+            session.note = result.get("note")
             session.updated_at = time.time()
 
             # 注册 bug（回读分级明细与证据链校验结果）
@@ -782,6 +883,11 @@ def _execute_test(session: TestSession, req: StartTestRequest) -> dict:
     会尝试用真实引擎，如果不可用则降级到 mock。
     """
     # 尝试创建真实组件
+    authorization = Authorization.from_value(req.authorization)
+    authorization.authorize_target(req.game_url)
+    if req.seed is not None:
+        authorization.authorize_target(req.game_url, action="sdk_set_seed")
+        authorization.authorize_instrumentation()
     engine = None
     planner = None
     vision = None
@@ -817,7 +923,10 @@ def _execute_test(session: TestSession, req: StartTestRequest) -> dict:
             engine = PlayEngine(
                 url=req.game_url,
                 headless=True,
+                settle=authorization.allow_page_instrumentation,
+                authorization=authorization.to_dict(),
             )
+            engine.start()
             browser_usable = True
         except Exception:
             engine = None
@@ -848,7 +957,13 @@ def _execute_test(session: TestSession, req: StartTestRequest) -> dict:
                     pass
 
             result = loop.run(goal=req.goal, max_steps=req.max_steps)
-            return result.to_dict()
+            payload = result.to_dict()
+            payload.update({
+                "execution_mode": "real",
+                "evidence_origin": "browser",
+                "note": "real PlayEngine execution; success still requires task-specific verification",
+            })
+            return payload
         else:
             # Mock 模式：跑一个演示流程
             return _mock_test_run(req, planner, recorder, memory)
@@ -887,7 +1002,14 @@ def _mock_test_run(req: StartTestRequest, planner=None, recorder=None, memory=No
         },
     )
     d = result.to_dict()
-    d["note"] = "mock mode - no browser available"
+    d.update({
+        "success": False,
+        "conclusion": "human_required",
+        "bugs_found": [],
+        "execution_mode": "mock",
+        "evidence_origin": "fixture",
+        "note": "mock mode - no browser or planner available; no real game was tested",
+    })
     return d
 
 

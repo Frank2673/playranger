@@ -6,8 +6,9 @@ BUG-002: 胜利页面显示的分数是 score - 200，而不是实际 score。
 验证：用 VLM 视觉引擎分析胜利页截图，提取显示的分数，
 然后和 SDK 内部的真实 score 对比，看能否检测出不一致。
 """
-import sys
 import os
+import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -16,8 +17,17 @@ load_dotenv()
 
 from playranger.core.engines.play_engine import PlayEngine
 from playranger.core.brain.vlm_client import VLMClient
+from playranger.core.security.authorization import Authorization
 
-GAME_URL = "file:///E:/AI造游戏大赛/playranger/examples/demo_game/index.html"
+ROOT = Path(__file__).resolve().parents[1]
+GAME_URL = (ROOT / "examples" / "demo_game" / "index.html").as_uri()
+AUTHORIZATION = Authorization.from_mapping({
+    "basis": "fixture",
+    "evidence": "examples/demo_game/index.html",
+    "targets": [GAME_URL],
+    "allow_actions": ["click"],
+    "allow_page_instrumentation": True,
+})
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output", "bug002_vision_test")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -29,7 +39,7 @@ def main():
 
     # 1. 启动引擎，玩到胜利页
     print("\n[1/4] 启动游戏并玩到胜利页...")
-    engine = PlayEngine(url=GAME_URL, headless=True)
+    engine = PlayEngine(url=GAME_URL, headless=True, authorization=AUTHORIZATION)
     engine.start()
 
     # 点开始

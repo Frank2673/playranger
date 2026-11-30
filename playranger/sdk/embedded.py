@@ -6,10 +6,63 @@
 
 from __future__ import annotations
 
+import json
 import os
-import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlsplit
+
+from playranger.core.security.authorization import (
+    Authorization,
+    AuthorizationError,
+    authorize_navigation,
+)
+
+
+def _authorize_game(authorization: Any, game_url: str) -> Authorization:
+    auth = Authorization.from_value(authorization)
+    auth.authorize_target(game_url)
+    if game_url.startswith("file:"):
+        path = Path(unquote(urlsplit(game_url).path))
+        if os.name == "nt" and path.drive == "":
+            path = Path(path.as_posix().lstrip("/"))
+        path = path.resolve()
+        repo = Path(__file__).resolve().parents[2]
+        if (
+            any(path.is_relative_to((repo / name).resolve()) for name in ("examples", "tests/fixtures"))
+            and auth.basis != "fixture"
+        ):
+            raise AuthorizationError("仓库 demo/fixture 目标必须使用 basis=fixture")
+    return auth
+
+
+def _authorize_replay(
+    authorization: Any, game_url: str, trace_file: str,
+) -> Authorization:
+    auth = _authorize_game(authorization, game_url)
+    auth.authorize_target(game_url, action="sdk_reset", reset=True)
+    # Replayer 每次运行都会设置随机种子并调用 SDK setSeed。
+    auth.authorize_target(game_url, action="sdk_set_seed")
+    auth.authorize_instrumentation()
+    with open(trace_file, "r", encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, 1):
+            if not line.strip():
+                continue
+            try:
+                step = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise AuthorizationError(f"重放轨迹第 {line_number} 行不是合法 JSON") from exc
+            if not isinstance(step, dict):
+                raise AuthorizationError(f"重放轨迹第 {line_number} 行必须是对象")
+            action = str(step.get("action_type") or "").strip()
+            if not action:
+                raise AuthorizationError(f"重放轨迹第 {line_number} 行缺少 action_type")
+            auth.authorize_target(game_url, action=action)
+            if action == "goto":
+                destination = step.get("action_target") or step.get("target")
+                authorize_navigation(auth, str(destination or ""), main_frame=True)
+    return auth
 
 
 @dataclass
@@ -46,6 +99,12 @@ class PlayRanger:
         # 运行测试
         result = pr.run_test(
             game_url="http://example.com/game.html",
+            authorization={
+                "basis": "owner",
+                "evidence": "written-owner-permission",
+                "targets": ["http://example.com/game.html"],
+                "allow_actions": ["click", "wait"],
+            },
             goal="找到所有可复现的缺陷",
             max_steps=50,
         )
@@ -83,6 +142,7 @@ class PlayRanger:
     def run_test(
         self,
         game_url: str,
+        authorization: Any,
         goal: str = "找到所有可复现的缺陷",
         max_steps: int = 50,
         seed: int | None = None,
@@ -92,6 +152,7 @@ class PlayRanger:
 
         Args:
             game_url: 游戏页面 URL
+            authorization: 显式目标与动作授权声明
             goal: 测试目标
             max_steps: 最大步数
             seed: 随机种子
@@ -100,6 +161,13 @@ class PlayRanger:
         Returns:
             测试结果
         """
+        auth = _authorize_game(authorization, game_url)
+        for action in ("click", "wait"):
+            auth.authorize_target(game_url, action=action)
+        if seed is not None:
+            auth.authorize_target(game_url, action="sdk_set_seed")
+            auth.authorize_instrumentation()
+
         engine = None
         try:
             # 创建组件
@@ -116,7 +184,12 @@ class PlayRanger:
 
             # 创建引擎
             from playranger.core.engines.play_engine import PlayEngine
-            engine = PlayEngine(url=game_url, headless=headless)
+            engine = PlayEngine(
+                url=game_url,
+                headless=headless,
+                settle=auth.allow_page_instrumentation,
+                authorization=authorization,
+            )
 
             if seed is not None:
                 try:
@@ -171,6 +244,7 @@ class PlayRanger:
         self,
         bug_dir: str,
         game_url: str,
+        authorization: Any,
         runs: int = 3,
         headless: bool = True,
     ) -> Any:
@@ -179,6 +253,7 @@ class PlayRanger:
         Args:
             bug_dir: Bug 输出目录
             game_url: 游戏 URL
+            authorization: 显式目标、轨迹动作、种子与重置授权声明
             runs: 复现次数
             headless: 是否无头模式
 
@@ -194,9 +269,16 @@ class PlayRanger:
         if not os.path.exists(trace_file):
             raise FileNotFoundError(f"trace file not found: {trace_file}")
 
+        _authorize_replay(authorization, game_url, trace_file)
+
         def make_engine():
             from playranger.core.engines.play_engine import PlayEngine
-            return PlayEngine(url=game_url, headless=headless)
+            return PlayEngine(
+                url=game_url,
+                headless=headless,
+                settle=False,
+                authorization=authorization,
+            )
 
         replayer = Replayer(engine_factory=make_engine)
         return replayer.replay_from_file(
@@ -210,6 +292,7 @@ class PlayRanger:
     def quick_test(
         self,
         game_url: str,
+        authorization: Any,
         goal: str = "快速检查常见缺陷",
         max_steps: int = 20,
     ) -> str:
@@ -217,7 +300,12 @@ class PlayRanger:
 
         用于快速验证或命令行输出。
         """
-        result = self.run_test(game_url=game_url, goal=goal, max_steps=max_steps)
+        result = self.run_test(
+            game_url=game_url,
+            authorization=authorization,
+            goal=goal,
+            max_steps=max_steps,
+        )
         if result.error:
             return f"❌ 测试失败: {result.error}"
 

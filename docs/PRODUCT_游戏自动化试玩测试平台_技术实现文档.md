@@ -17,7 +17,9 @@
 | 5 | 修 Bug 靠猜，改完不知道有没有引入回归 | 改一版跑一遍 | patch 沙箱校验 + 可选测试命令 + 变更前后结果 |
 | 6 | 工具只能本地命令行，团队协作困难 | 各自装环境 | 账号注册登录、首个账号管理员、任务与缺陷持久化 |
 
-**明确不做**：不做通用 RPA、不做云游戏平台、不承诺「全自动修完所有 Bug」。修复是「定位 + patch 草案 + 沙箱验证」，最终由开发者确认。
+**明确不做**：不做通用 RPA、不做云游戏平台、不承诺「全自动修完所有 Bug」。修复是「定位 + patch 草案 + 隔离副本验证」，最终由开发者确认。
+
+**授权范围**：仅自动化自有、厂商书面授权或仓库 fixture 的游戏；禁止未授权商业游戏、平台账号及反作弊绕过。无需登录、开源/MIT、内测或限速都不等于自动化授权。授权声明是责任与审计记录，不是技术证明；2048 MIT 仓库 fixture 的源码定位与本地授权注入副本实验不推导到任意线上游戏。
 
 ---
 
@@ -29,7 +31,7 @@
 | AI 能力落地 | LLM Planner + 视觉检测 + ReAct 自修正 + 规则修复建议 | 无 API Key 自动降级 MockBrain，仍可演示流程 |
 | 解决实际痛点 | 自动试玩、并发调度、Bug 审查、修复验证 | 单游戏/多游戏并发、内存自适应 |
 | 完整体验 | 注册登录 → 建任务 → 看板 → 审查 → 修复验证 | 一条龙 Demo 脚本（见第八节） |
-| 工程质量 | 302 项自动化测试、持久化、鉴权、限流边界 | `pytest` 全绿、数据库可查 |
+| 工程质量 | 302 项自动化测试（历史快照）、持久化、鉴权、限流边界 | 最终以完整 `pytest` 为准，数据库可查 |
 | 安全与边界 | 密码 PBKDF2、Token 会话、路径白名单、修复只在沙箱 | 无 Key 401、越界路径拒绝 |
 | 可持续 | 分阶段路线图、实验方案、诚实不足清单 | ROADMAP + 实验文档 |
 
@@ -167,7 +169,7 @@ recommended     = clamp(recommended, 1, min(8, cpu_count))
 | POST | `/api/console/stop-all` | 全部停止 |
 | GET | `/api/console/events?since=` | 增量事件流 |
 | POST | `/api/console/fixes/validate` | 校验 patch 是否可应用 |
-| POST | `/api/console/fixes/verify` | 沙箱应用 + 可选测试命令 |
+| POST | `/api/console/fixes/verify` | 隔离副本应用 patch；测试命令已禁用 |
 | GET | `/api/console/tasks/{id}/steps` | 逐步试玩轨迹 |
 | GET | `/api/console/tasks/{id}/artifacts/{name}` | 读取任务产物（截图/状态文件） |
 | GET | `/api/console/admin/users` | 管理员查看用户列表 |
@@ -182,26 +184,32 @@ recommended     = clamp(recommended, 1, min(8, cpu_count))
 1. 启动：`playranger serve` → 打开 `http://127.0.0.1:8000/app`；
 2. 注册第一个账号 → 自动成为管理员，顶部显示角色；
 3. 系统卡显示本机内存与建议并发（例如 32GB → 建议 8）；
-4. 新建任务：填入 `examples/demo_game/index.html` 与目标，步数 10；
+4. 新建任务：填入 `examples/demo_game/index.html` 的精确 `file://` URL、目标与步数 10，并粘贴必填的 `authorization` 对象（`basis=fixture`、非空 `evidence`、精确 `targets`、所需 `allow_actions`、重置与页面插桩权限）；
 5. 同一页面再建 2 个任务（不同目标/不同游戏），把并发从 2 调到 4 → 看板同时出现多个 running；
 6. 点击暂停 → 队列不再启动；恢复 → 继续；停止某个任务 → 状态 `cancelled`；
 7. 打开任务 → 步骤时间线、Bug 卡片 → 查看证据链、源码定位、修复建议；
-8. 在修复面板点击「沙箱验证」→ 返回 patch 是否可应用（可选跑测试命令）；
+8. 在修复面板点击「沙箱验证」→ 返回 patch 是否可应用；任意测试命令输入会被拒绝；
 9. 管理员接口可查看用户列表；退出登录后访问任务接口返回 401。
 
 ---
 
 ## 九、安全与边界
 
-- 密码：PBKDF2-HMAC-SHA256，200k 迭代，随机盐；不存明文。
+- 密码：<REDACTED_PASSWORD_ROTATE_REQUIRED>，200k 迭代，随机盐；不存明文。
 - 会话：随机 32 字节 Token，服务端以 SHA-256 摘要入库，有效期 7 天；前端 localStorage 保存原始值，退出或 401 自动清除。
-- 路径：修复沙箱仅允许 `PLAYRANGER_WORKSPACE_ROOTS` 白名单内目录。
-- 资源：并发硬上限 8；单任务步数上限 500；修复测试命令超时 120s。
+- OAuth：当前未实现授权码登录或回调，不宣称具备第三方 OAuth 能力。未来接入必须由服务端生成并存储随机 `state`，绑定发起会话与精确 `redirect_uri`，设置短有效期且只能消费一次；`redirect_uri` 必须匹配服务端白名单的 scheme、host、port 和 path，禁止通配符及客户端任意回跳；授权码只能在服务端换取，浏览器回跳本身不能作为登录凭证。
+- 支付：当前未实现支付、订单或异步通知，不宣称具备第三方支付能力。未来接入必须使用官方服务端 SDK 对原始通知验签，并校验商户/应用标识、服务端订单号、精确金额与币种、支付状态；以支付流水号/通知事件唯一约束落库，在同一事务内幂等发放权益并记录通知；浏览器同步跳转只用于展示，不能作为支付成功凭证；未经人工授权不得执行真实退款或资金操作。
+- 第三方资源许可：当前项目未引用或下载 GameCoding。官方页面元数据标注 MIT License，但同页 README 明确“仅供学习、研究和非商业用途”并禁止商业用途；冲突解决前按非商业处理，不得宣传可商用或用于商业训练/产品。需取得维护者书面澄清，并逐项核查数据集内各上游仓库版权与许可。资源许可不等于游戏自动化授权。来源：https://modelscope.cn/datasets/paFeeLing/GameCoding 。
+- 本地模式边界：执行与产物默认保存在本机；启用云端 LLM/VLM 时会发送提示词，视觉请求还会发送截图/图像，不能宣称截图报告一律不出本机。
+- 路径：修复隔离副本仅允许 `PLAYRANGER_WORKSPACE_ROOTS` 白名单内目录；副本只用于应用 patch，不是 OS 安全沙箱。
+- MCP / Skill：当前项目未实现 MCP Server，也未注册 MCP 工具；控制台的 SSE 是事件流，不是 MCP。未来接入必须默认拒绝任意 shell、代码执行和文件系统工具，按任务显式开放最小工具集；文件工具限定到单次任务的只读/写入根目录并解析符号链接，shell/code 工具必须在独立容器或微虚拟机中运行，限制非特权用户、CPU/内存/进程/时长、只读根文件系统、临时目录、网络白名单与密钥注入，且不得挂载宿主敏感目录。Skill 只是工作流指令，不是沙箱、授权或权限边界；不得以“已安装 Skill”替代服务端鉴权、工具 allowlist 和隔离。
+- 任意命令：`/api/console/fixes/verify` 拒绝非空 `test_command`，修复副本不执行用户提供的回归命令；需要在真实隔离执行环境验证 patch 后再引入测试能力。
+- 资源：并发硬上限 8；单任务步数上限 500；patch 大小上限 2MB、单次复制文件数/总大小有限额。
 - 诚实边界：
   - 无 LLM API Key 时自动降级 MockBrain（会走 wait 动作），Demo 需配置真实 Key 才能看到有效探索；
-  - 修复是「patch 草案 + 沙箱验证」，不是无人值守自动合并；
-  - patch 校验已落地 `git apply --check`（非 git 目录用临时仓库等价校验），沙箱应用与可选测试命令已验证；但「修复后缺陷消失」的回归判定尚未自动化；
-  - A/B/C/E 对照实验仍 pending，不输出发现率/节省工时结论；C 组目前只有 2 个夹具用例；
+  - 修复是「patch 草案 + 隔离副本应用」，不是无人值守自动合并，也不是“缺陷已修复”的回归证明；
+  - patch 校验已落地 `git apply --check`（非 git 目录用临时仓库等价校验）；副本应用已验证，回归命令因缺少 OS 隔离已禁用；
+  - A/B/E 完整对照实验仍 pending；C 组已有 5 个预写场景各一次运行的确定性状态桥接/定位产物（5/5），另有 2 个浏览器夹具用例，但没有多次回放、LLM 自主发现率或节省工时结论；
   - 暂只支持 Web 游戏；Unity/手游通过适配协议占位，未验证。
 
 ---
@@ -214,12 +222,12 @@ recommended     = clamp(recommended, 1, min(8, cpu_count))
 | P2 调度 | 队列、Worker 池、内存建议、暂停/恢复/扩缩/停止 | **已完成** | `playranger/platform/orchestrator.py`；并发上限、暂停、取消、重跑测试 |
 | P3 执行 | Runner 接入 PlayEngine/ReActLoop、步进进度、Bug 归档 | **已完成** | `playranger/platform/runner.py`；真实 demo_game 8 步跑通并产出 `steps.jsonl` / `result.json` / 截图 |
 | P4 可视化 | 控制台登录、内存仪表、任务看板、Bug 审查 | **已完成** | `playranger/web/index.html`（真实 API 轮询，非静态 mock）；API E2E 返回 200/40KB |
-| P5 修复 | patch 校验、沙箱应用、测试命令 | **已完成** | `playranger/platform/fixes.py`；正确 patch 通过、错误 patch 拒绝、原目录不被修改、测试命令在沙箱执行 |
+| P5 修复 | patch 校验、隔离副本应用；测试命令禁用 | **已完成** | `playranger/platform/fixes.py`；正确 patch 通过、错误 patch 拒绝、原目录不被修改、任意测试命令被拒绝 |
 | P6 性能兜底 | CDP 指标、无头模式判定 | **已完成** | `core/engines/perf.py::summarize_cdp`、`play_engine._cdp_perf_fallback`；真实浏览器返回 `mode=cdp_fallback`、`fps_unavailable=true` |
 
 ### 10.1 关键实现约束
 
-- `/api/console` 与 `/api/v1` 完全独立；既有集成与 302 项回归不受影响。
+- `/api/console` 与 `/api/v1` 完全独立；既有 302 项回归为历史快照，当前兼容性最终以完整 `pytest` 为准。
 - 任务入队使用**条件更新**（`status NOT IN ('queued','running')`），避免调度器刚领取的 running 被提交动作写回 queued，导致同一任务被执行两次。
 - 调度器每 0.5s 补位；缩容只影响后续领取，不打断运行中任务。
 - 取消为协作式：`ReActLoop` 每步开始/结束检查 `should_stop()`，最多等待一个动作周期。
@@ -227,14 +235,14 @@ recommended     = clamp(recommended, 1, min(8, cpu_count))
 
 ### 10.2 已验证证据
 
-- 新增平台测试 **25 项全部通过**（`tests/test_platform_core.py` 16 项、`tests/test_platform_console.py` 9 项）。
+- 新增平台测试 **25 项全部通过（历史快照）**（`tests/test_platform_core.py` 16 项、`tests/test_platform_console.py` 9 项）；当前以完整 `pytest` 为准。
 - 真实浏览器 E2E：demo_game 跑完 8 步，生成 `progress.json`、`steps.jsonl`、`result.json`、16 张步骤截图；API 全链路（注册 → 扩缩 → 建任务 → 轮询 → 步骤/事件）通过。
 - CDP 兜底实测返回 `busy_ratio=0.013`、`heap_used_mb=1.8`、`fps_unavailable=true`，未伪造 FPS。
-- 全量回归：既有 302 项 + 新增 25 项，运行方式见第十一节。
+- 全量回归：既有 302 项 + 新增 25 项（历史快照），当前结果以完整 `pytest` 为准，运行方式见第十一节。
 
 ### 10.3 尚未完成（诚实标注）
 
-- A 人工 / B 盲测 / C 状态桥接 / E 人工定位对照实验 still pending；C 组仅 2 个夹具用例，**不能**据此给发现率、误报率或节省工时结论。
+- A 人工 / B 无 SDK / 完整 C 状态桥接 / E 人工定位对照实验仍 pending；C 组已有 5 个预写场景各单次运行的确定性产物（5/5），另有 2 个夹具用例，**不能**据此给通用发现率、误报率或节省工时结论。
 - 修复后的自动回归（重新跑任务确认缺陷消失）尚未接入修复沙箱。
 - 多机分布式调度、Unity/手游真机适配未实现。
 

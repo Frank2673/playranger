@@ -250,6 +250,10 @@
             });
           });
         }
+        const winScoreEl = document.getElementById("win-score-text");
+        const winScoreMatch = winScoreEl
+          ? (winScoreEl.textContent || "").match(/-?\d+/)
+          : null;
         return {
           logic_step: _logicStep,
           scene: state.scene,
@@ -258,6 +262,9 @@
           level: state.level,
           game_over: false,
           victory: state.scene === "win",
+          // 把玩家实际看到的胜利页分数暴露到结构化状态，便于 Agent 断言 UI 类缺陷
+          win_score_display:
+            state.scene === "win" && winScoreMatch ? parseInt(winScoreMatch[0], 10) : null,
           available_actions: getAvailableActions(),
           interactables,
         };

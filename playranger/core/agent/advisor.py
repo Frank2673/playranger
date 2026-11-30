@@ -806,7 +806,7 @@ def advise(
             ),
         )
         plan.verification_steps.append(
-            "修改后重跑 `playranger replay <bug_dir>`，复现状态应为 not_reproduced"
+            "修改后请显式声明目标授权，重跑 `playranger replay <bug_dir> --authorization-file <path>`，复现状态应为 not_reproduced"
         )
         loc_note = f"静态定位：{first.path}:{first.line}"
         plan.evidence_note = (

@@ -2,8 +2,9 @@
 
 目标：验证 PlayRanger 能否自动玩 Demo Game 并发现 BUG-001（HP 不重置）。
 """
-import sys
 import os
+import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -15,8 +16,17 @@ from playranger.core.brain.brain_factory import create_brain, list_available_bac
 from playranger.core.engines.action_validator import ActionValidator
 from playranger.core.agent.react_loop import ReActLoop
 from playranger.core.agent.recorder import BugRecorder
+from playranger.core.security.authorization import Authorization
 
-GAME_URL = "file:///E:/AI造游戏大赛/playranger/examples/demo_game/index.html"
+ROOT = Path(__file__).resolve().parents[1]
+GAME_URL = (ROOT / "examples" / "demo_game" / "index.html").as_uri()
+AUTHORIZATION = Authorization.from_mapping({
+    "basis": "fixture",
+    "evidence": "examples/demo_game/index.html",
+    "targets": [GAME_URL],
+    "allow_actions": ["click", "wait", "set_param"],
+    "allow_page_instrumentation": True,
+})
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output", "e2e_test")
 BUGS_DIR = os.path.join(OUTPUT_DIR, "bugs")
 SCREENSHOT_DIR = os.path.join(OUTPUT_DIR, "screenshots")
@@ -36,6 +46,7 @@ def main():
     engine = PlayEngine(
         url=GAME_URL,
         headless=True,
+        authorization=AUTHORIZATION,
     )
     engine.start()
     print(f"  ✅ 引擎已启动，游戏 URL: {GAME_URL}")

@@ -10,6 +10,7 @@ import json
 import os
 import time
 import xml.etree.ElementTree as ET
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -29,6 +30,8 @@ from playranger.core.agent.memory import (
     tokenize,
 )
 from playranger.core.agent.batch import BatchItem, load_manifest, run_batch
+from playranger.core.agent.sessions import BrowserSession
+from playranger.core.security.authorization import Authorization, AuthorizationError
 from playranger.core.engines.adapters import (
     AdapterUnavailable,
     AltTesterAdapter,
@@ -36,6 +39,22 @@ from playranger.core.engines.adapters import (
     WebAdapter,
     get_adapter,
 )
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE_URL = (ROOT / "examples" / "demo_game" / "index.html").as_uri()
+
+
+def _fixture_authorization(**overrides):
+    values = {
+        "basis": "fixture",
+        "evidence": "examples/demo_game/index.html",
+        "targets": [FIXTURE_URL],
+        "allow_actions": ["click", "wait"],
+        "allow_page_instrumentation": True,
+    }
+    values.update(overrides)
+    return Authorization.from_mapping(values)
 
 
 # ─── P1-5 性能采样 ──────────────────────────────────────────────
@@ -87,11 +106,12 @@ class TestPerfSampling:
 class TestEngineStability:
     def test_runtime_stats_defaults(self):
         engine = PlayEngine(
-            "http://example.test",
+            FIXTURE_URL,
             ci_mode=True,
             retry=2,
             viewport=(800, 600),
             perf=True,
+            authorization=_fixture_authorization(),
         )
         stats = engine.runtime_stats()
         assert stats["ci_mode"] is True
@@ -101,7 +121,12 @@ class TestEngineStability:
         assert stats["seed_mode"] == "none"
 
     def test_start_retries_once_then_succeeds(self):
-        engine = PlayEngine("http://example.test", headless=True, retry=1)
+        engine = PlayEngine(
+            FIXTURE_URL,
+            headless=True,
+            retry=1,
+            authorization=_fixture_authorization(),
+        )
         calls = {"n": 0}
 
         def flaky():
@@ -117,7 +142,12 @@ class TestEngineStability:
         assert engine.retry_reasons and "boom" in engine.retry_reasons[0]
 
     def test_start_raises_after_retries_exhausted(self):
-        engine = PlayEngine("http://example.test", headless=True, retry=1)
+        engine = PlayEngine(
+            FIXTURE_URL,
+            headless=True,
+            retry=1,
+            authorization=_fixture_authorization(),
+        )
 
         def always_fail():
             raise RuntimeError("nope")
@@ -127,7 +157,11 @@ class TestEngineStability:
             engine.start()
 
     def test_perf_sample_without_enable_is_insufficient(self):
-        engine = PlayEngine("http://example.test", perf=False)
+        engine = PlayEngine(
+            FIXTURE_URL,
+            perf=False,
+            authorization=_fixture_authorization(),
+        )
         sample = engine.perf_sample()
         assert sample["insufficient_data"] is True
 
@@ -375,7 +409,7 @@ class TestBatchScheduling:
         path = tmp_path / "manifest.json"
         path.write_text(json.dumps({
             "defaults": {"goal": "默认目标", "max_steps": 12},
-            "items": [{"url": "http://a.test"}, {"url": "http://b.test", "max_steps": 5}],
+            "items": [{"url": FIXTURE_URL}, {"url": FIXTURE_URL, "max_steps": 5}],
         }), encoding="utf-8")
         items = load_manifest(path)
         assert items[0].goal == "默认目标" and items[0].max_steps == 12
@@ -390,10 +424,16 @@ class TestBatchScheduling:
             }
 
         items = [
-            BatchItem(url="http://a.test", name="a"),
-            BatchItem(url="http://b.test", name="b"),
+            BatchItem(url=FIXTURE_URL, name="a"),
+            BatchItem(url=FIXTURE_URL, name="b"),
         ]
-        result = run_batch(items, workers=2, base_output="output/test-batch", runner=runner)
+        result = run_batch(
+            items,
+            workers=2,
+            base_output="output/test-batch",
+            runner=runner,
+            authorization=_fixture_authorization(),
+        )
         assert result["total_tasks"] == 2
         assert result["failed_tasks"] == 0
         assert result["total_bugs"] == 2
@@ -406,14 +446,275 @@ class TestBatchScheduling:
                 raise RuntimeError("worker down")
             return {"status": "completed", "bugs_found": []}
 
-        items = [BatchItem(url="http://a.test", name="good"), BatchItem(url="http://b.test", name="bad")]
-        result = run_batch(items, workers=2, base_output="output/test-batch", runner=runner)
+        items = [BatchItem(url=FIXTURE_URL, name="good"), BatchItem(url=FIXTURE_URL, name="bad")]
+        result = run_batch(
+            items,
+            workers=2,
+            base_output="output/test-batch",
+            runner=runner,
+            authorization=_fixture_authorization(),
+        )
         assert result["failed_tasks"] == 1
         assert any(i.get("error") == "worker down" for i in result["items"])
 
     def test_worker_limit_clamped(self):
-        result = run_batch([], workers=99)
+        result = run_batch([], workers=99, authorization=_fixture_authorization())
         assert result["workers"] == 99 or result["workers"] <= 8
+
+    def test_missing_authorization_fails_before_runner(self, tmp_path):
+        calls = []
+
+        def runner(item, output):
+            calls.append(item.url)
+            return {"status": "completed", "bugs_found": []}
+
+        with pytest.raises(AuthorizationError, match="缺少授权"):
+            run_batch(
+                [BatchItem(url=FIXTURE_URL)],
+                base_output=str(tmp_path / "batch"),
+                runner=runner,
+            )
+        assert calls == []
+        assert list(tmp_path.iterdir()) == []
+
+    def test_seed_requires_instrumentation_before_custom_runner(self, tmp_path):
+        calls = []
+
+        def runner(item, output):
+            calls.append(item.url)
+            return {"status": "completed", "bugs_found": []}
+
+        with pytest.raises(AuthorizationError, match="页面插桩未授权"):
+            run_batch(
+                [BatchItem(url=FIXTURE_URL, seed=42)],
+                base_output=str(tmp_path / "batch"),
+                runner=runner,
+                authorization=_fixture_authorization(allow_page_instrumentation=False),
+            )
+        assert calls == []
+        assert list(tmp_path.iterdir()) == []
+
+    def test_custom_runner_seed_does_not_require_sdk_action(self, tmp_path):
+        result = run_batch(
+            [BatchItem(url=FIXTURE_URL, seed=42)],
+            base_output=str(tmp_path / "batch"),
+            runner=lambda item, output: {"status": "completed", "bugs_found": []},
+            authorization=_fixture_authorization(),
+        )
+        assert result["failed_tasks"] == 0
+
+    def test_custom_runner_does_not_require_default_engine_instrumentation(self, tmp_path):
+        authorization = _fixture_authorization(allow_page_instrumentation=False)
+        result = run_batch(
+            [BatchItem(url=FIXTURE_URL)],
+            base_output=str(tmp_path / "batch"),
+            runner=lambda item, output: {"status": "completed", "bugs_found": []},
+            authorization=authorization,
+        )
+        assert result["failed_tasks"] == 0
+
+    def test_default_engine_requires_instrumentation_before_dispatch(self, tmp_path, monkeypatch):
+        monkeypatch.setattr("playranger.core.engines.play_engine.PlayEngine", lambda **kwargs: pytest.fail("不得启动引擎"))
+        with pytest.raises(AuthorizationError, match="页面插桩未授权"):
+            run_batch(
+                [BatchItem(url=FIXTURE_URL)],
+                base_output=str(tmp_path / "batch"),
+                authorization=_fixture_authorization(allow_page_instrumentation=False),
+            )
+        assert list(tmp_path.iterdir()) == []
+
+    def test_authorization_is_forwarded_to_default_engine(self, tmp_path, monkeypatch):
+        received = []
+        authorization = _fixture_authorization()
+
+        class FakeEngine:
+            def __init__(self, **kwargs):
+                received.append(kwargs["authorization"])
+                self.kwargs = kwargs
+
+            def start(self):
+                return None
+
+            def close(self):
+                return None
+
+        class FakeResult:
+            status = "completed"
+
+            def to_dict(self):
+                return {"status": "completed", "bugs_found": []}
+
+        class FakeLoop:
+            def __init__(self, **kwargs):
+                assert kwargs["play_engine"].kwargs["authorization"] is authorization
+
+            def run(self, **kwargs):
+                return FakeResult()
+
+        monkeypatch.setattr("playranger.core.engines.play_engine.PlayEngine", FakeEngine)
+        monkeypatch.setattr("playranger.core.agent.react_loop.ReActLoop", FakeLoop)
+        monkeypatch.setattr("playranger.core.brain.brain_factory.create_brain", lambda: object())
+        result = run_batch(
+            [BatchItem(url=FIXTURE_URL)],
+            base_output=str(tmp_path / "batch"),
+            authorization=authorization,
+        )
+        assert result["failed_tasks"] == 0
+        assert received == [authorization]
+
+    def test_all_targets_are_checked_before_runner(self, tmp_path):
+        calls = []
+
+        def runner(item, output):
+            calls.append(item.url)
+            return {"status": "completed", "bugs_found": []}
+
+        with pytest.raises(AuthorizationError, match="目标未授权"):
+            run_batch(
+                [BatchItem(url=FIXTURE_URL), BatchItem(url="http://b.test")],
+                base_output=str(tmp_path / "batch"),
+                runner=runner,
+                authorization=_fixture_authorization(),
+            )
+        assert calls == []
+        assert list(tmp_path.iterdir()) == []
+
+
+class TestBrowserSessionAuthorization:
+    def test_missing_authorization_fails_before_engine_creation(self, monkeypatch):
+        created = []
+
+        class FakeEngine:
+            def __init__(self, **kwargs):
+                created.append(kwargs)
+
+            def start(self):
+                raise AssertionError("不应启动引擎")
+
+        monkeypatch.setattr("playranger.core.engines.play_engine.PlayEngine", FakeEngine)
+        session = BrowserSession(FIXTURE_URL)
+        with pytest.raises(AuthorizationError, match="缺少授权"):
+            session.start()
+        assert created == []
+
+    def test_authorization_is_forwarded_to_engine(self, monkeypatch):
+        created = []
+        authorization = _fixture_authorization()
+
+        class FakeEngine:
+            def __init__(self, **kwargs):
+                created.append(kwargs)
+                self.seed_mode = "none"
+
+            def start(self):
+                return None
+
+            def close(self):
+                return None
+
+        monkeypatch.setattr("playranger.core.engines.play_engine.PlayEngine", FakeEngine)
+        session = BrowserSession(FIXTURE_URL, authorization=authorization)
+        session.start()
+        try:
+            assert created[0]["authorization"] is authorization
+        finally:
+            session.close()
+
+    def test_injected_engine_does_not_bypass_authorization(self):
+        class FakeEngine:
+            def __init__(self):
+                self.started = False
+
+            def start(self):
+                self.started = True
+
+        engine = FakeEngine()
+        session = BrowserSession(FIXTURE_URL, engine=engine)
+        with pytest.raises(AuthorizationError, match="缺少授权"):
+            session.start()
+        assert engine.started is False
+
+    def test_seed_requires_instrumentation_before_engine_creation(self, monkeypatch):
+        created = []
+
+        class FakeEngine:
+            def __init__(self, **kwargs):
+                created.append(kwargs)
+
+        monkeypatch.setattr("playranger.core.engines.play_engine.PlayEngine", FakeEngine)
+        session = BrowserSession(
+            FIXTURE_URL,
+            seed=42,
+            authorization=_fixture_authorization(allow_page_instrumentation=False),
+        )
+        with pytest.raises(AuthorizationError, match="页面插桩未授权"):
+            session.start()
+        assert created == []
+
+
+    def test_injected_engine_action_is_checked_before_execution(self):
+        from playranger.core.agent.contracts import SessionAction
+
+        class FakeEngine:
+            def __init__(self):
+                self.executed = []
+
+            def execute(self, *args):
+                self.executed.append(args)
+
+        engine = FakeEngine()
+        session = BrowserSession(
+            FIXTURE_URL,
+            engine=engine,
+            authorization=_fixture_authorization(allow_actions=[]),
+        )
+        with pytest.raises(AuthorizationError, match="动作未授权: keypress"):
+            session.act(SessionAction("keypress", params={"key": "F12"}))
+        assert engine.executed == []
+
+    def test_injected_engine_reset_requires_reset_action(self):
+        class FakeEngine:
+            reset_called = False
+
+            def sdk_reset(self):
+                self.reset_called = True
+
+        engine = FakeEngine()
+        session = BrowserSession(
+            FIXTURE_URL,
+            engine=engine,
+            authorization=_fixture_authorization(
+                allow_actions=["click", "wait"], allow_reset=True,
+            ),
+        )
+        with pytest.raises(AuthorizationError, match="动作未授权: sdk_reset"):
+            session.reset()
+        assert engine.reset_called is False
+
+    def test_injected_engine_seed_requires_action_and_instrumentation(self):
+        class FakeEngine:
+            def __init__(self):
+                self.seeded = False
+                self.reset_called = False
+
+            def sdk_set_seed(self, seed):
+                self.seeded = seed
+
+            def sdk_reset(self):
+                self.reset_called = True
+
+        engine = FakeEngine()
+        session = BrowserSession(
+            FIXTURE_URL,
+            engine=engine,
+            authorization=_fixture_authorization(
+                allow_actions=["click", "wait", "sdk_reset"], allow_reset=True,
+            ),
+        )
+        with pytest.raises(AuthorizationError, match="动作未授权: sdk_set_seed"):
+            session.reset(seed=42)
+        assert engine.seeded is False
+        assert engine.reset_called is False
 
 
 # ─── P3-4 平台适配 ──────────────────────────────────────────────

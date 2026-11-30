@@ -46,7 +46,7 @@
 
 ### 主轴 ③ 零接入私有化（Zero-Onboarding & Private）
 
-- 现状：盲测零接入；单文件 HTML 报告；离线可跑。
+- 现状：仅授权目标的无 SDK 模式；单文件 HTML 报告；离线可跑。
 - 竞品状态：SDK 接入是硬门槛；SaaS 要上传素材。
 - 深化方向：**「5 分钟出第一份报告」**体验指标 + 端到端断网可运行证明。
 
@@ -70,7 +70,7 @@
 ### P0 — 已完成基线（不计入新排期）
 
 双引擎试玩、ReAct 三层自修正、动作校验、状态签名记忆、5 档分级 + 3 档结论、SHA-256 证据链、一键回放、Bug 溯源、修复方案、离线报告、CLI/API/SDK。
-验收基线：`test_day5_trace_advisor_report.py` 52 项 + 全量回归 302 项通过（含浏览器级用例）。
+验收基线（历史快照）：`test_day5_trace_advisor_report.py` 52 项 + 全量回归 302 项通过（含浏览器级用例）；当前通过数最终以完整 `pytest` 为准。
 
 ---
 
@@ -189,7 +189,7 @@
 - **风险**：需要用户提供源码路径；闭源游戏自动降级为现有规则模板。
 - **落地**：新增 `core/agent/code_locator.py`（`CodeHit/CodeLocation/extract_fields/scan_js/scan_html/scan_python/locate/build_patch/locate_bug`）；`FixPlan.code_location` + markdown「代码定位」区块；`advise/fix_plan_from_file/analyze_bug/save_intel` 透传 `source_root`；CLI `locate --source --write --json`。
 - **实测**：演示游戏 BUG-001 → 命中 `index.html:181`（`level2-restart`），patch 追加 `state.hp = 100;`；BUG-002 → 命中 `index.html:149`，patch 去掉 `- 200`；两者置信度 90%、退出码 0。
-- **第二个真实第三方游戏验证（已补）**：夹具 `tests/fixtures/thirdparty_2048` 引入 2048（MIT，上游 commit `478b6e…`，SHA-256 校验保证源码未改）。16 项测试覆盖：原生源码定位（`setup` / `move` / `updateScore`）、`self.` 前缀识别、注入副本上的三条 patch 策略（补 `this.score = 0;` / 去 `this.score - 100` / 绑定 `this.score`）、CLI `locate --json --write` 端到端、无源码降级。验证中发现并修复三处第三方代码适配问题：原型式函数归属、`self.` 状态前缀、patch 硬编码 `state.` 前缀；全量回归 **236 项通过**。
+- **第二个公开仓库 fixture 静态定位验证（已补）**：夹具 `tests/fixtures/thirdparty_2048` 引入 2048（MIT，上游 commit `478b6e…`，SHA-256 校验保证源码未改）。16 项测试覆盖：原生源码定位（`setup` / `move` / `updateScore`）、`self.` 前缀识别、注入副本上的三条 patch 策略（补 `this.score = 0;` / 去 `this.score - 100` / 绑定 `this.score`）、CLI `locate --json --write` 端到端、无源码降级。验证中发现并修复三处第三方代码适配问题：原型式函数归属、`self.` 状态前缀、patch 硬编码 `state.` 前缀；全量回归 **236 项通过（历史快照）**，当前以完整 `pytest` 为准。
 - **实现偏离**：JS 侧未引入 `@babel/parser`，改为零依赖轻量扫描（正则 + 函数归属回溯 + 注释屏蔽），以保持「离线、零依赖」约束。
 
 #### P3-2 语义记忆（解决不足 3）✅ 已完成（近似语义，非神经向量）
@@ -207,7 +207,7 @@
 - **验收**：3 个测试并发跑，总耗时 < 串行 60%，缺陷数一致。
 - **成本**：约 3 人日。改动：`api/main.py`、`core/agent/react_loop.py`（隔离状态）。
 - **依赖**：P2-2（项目隔离）。
-- **落地**：新增 `core/agent/batch.py`（`load_manifest / run_batch`，ThreadPoolExecutor，worker 上限 8，单任务异常隔离，缺陷按「类型 + 标题」去重）；CLI `playranger batch <manifest> --workers N --json`；每任务独立输出目录。
+- **落地**：新增 `core/agent/batch.py`（`load_manifest / run_batch`，ThreadPoolExecutor，worker 上限 8，单任务异常隔离，缺陷按「类型 + 标题」去重）；CLI `playranger batch <manifest> --authorization-file <path> --workers 4 --json`；manifest 与授权文件均为必填，每任务独立输出目录。
 - **实现偏离（诚实标注）**：未使用 `asyncio`，改为线程池（Playwright sync API 与线程池更匹配）；**合成任务实测** 4 个各 0.3s 的任务，串行 1210ms → 4 worker 304ms（3.98×）；真实浏览器并发未做性能基线。
 
 #### P3-4 多平台适配（解决不足 6）⚠️ 部分完成（协议 + Web 实现，Unity 仅占位）
@@ -230,7 +230,8 @@
 - 这是把「我们的缺陷是 AI 找的」变成「我们的缺陷发现效率是人工的 N 倍」的唯一路径。
 - **已执行（2026-11-23）**：2048 D 组静态定位 10/10，Top-3 4/10、patch 可用 2/10、可操作定位 6/10，与预注册一致；Top-1 0/10（setup 写点抢占），中位 30ms。执行器 `tools/run_2048_experiment.py`，产物 `output/experiments/2048/`。
 - **已执行（夹具级）**：2048 浏览器确定性回放 2/2（同种子状态一致），D03 渲染不一致可被「探针 vs DOM」检出；`tests/test_2048_browser_determinism.py`。
-- **未执行**：A 人工 / B 盲测 / C 状态桥接 / E 人工定位；发现率、误报率、节省工时仍无数据，不得给出结论。
+- **C 组已执行简化确定性管道**：`tools/run_2048_cgroup.py` 对 5 个预写场景各运行一次，结合种子垫片、只读探针、DOM 比对与静态定位，产物为 5/5、Top-3 4/5、可操作定位 5/5；不是多次回放或通用发现率。
+- **未执行**：A 人工 / B 盲测 / 完整 C 状态桥接（10 缺陷 × 3 轮）/ E 人工定位；通用发现率、误报率、节省工时仍无数据，不得给出结论。
 
 ---
 
@@ -246,9 +247,9 @@
 - 修复沙箱：`git apply --check`（非 git 临时仓库等价校验）+ 副本应用 + 可选测试命令；
 - CDP 兜底：无头 rAF 不足时用 Performance 指标，标记 `fps_unavailable`，不伪造 FPS。
 
-验收：平台新增 25 项测试通过；真实 demo_game 8 步 E2E 通过；全量 327 项回归通过。
+验收（历史快照）：平台新增 25 项测试通过；真实 demo_game 8 步 E2E 通过；全量 327 项回归通过。当前通过数最终以完整 `pytest` 为准。
 
-仍未完成：A/B/C/E 对照实验（C 组仅 2 个夹具用例）、修复后自动回归、多机调度、Unity/手游真机。
+仍未完成：A/B/E 与完整 10 缺陷 × 3 轮 C 组对照实验（C 组已有 5 个预写场景各一次运行的确定性产物，另有 2 个浏览器夹具用例）、修复后自动回归、多机调度、Unity/手游真机。
 
 ## 六、优先级矩阵（更新）
 
@@ -284,7 +285,7 @@
 
 | 里程碑 | 内容 | 可对外展示的成果 |
 |---|---|---|
-| M0（已完成） | P0 基线全部能力 | 52 项专项测试 + 演示报告 |
+| M0（已完成） | P0 基线全部能力 | 52 项专项测试（历史快照）+ 演示报告 |
 | M1（P1 全部完成） | 趋势对比 / 反馈闭环 / 回放确定性 / CI 稳定性 / 性能采样 | 两次版本对比报告 + 误报降级演示 + 3 次一致回放 + `--ci --perf` |
 | M2（P2 全部完成） | CI 插件 / 鉴权 / 配置化 | JUnit+SARIF 门禁产物 + 双项目隔离测试 + `playranger.triage.json` |
 | M3（P3-1 完成；P3-2/3 完成；P3-4 部分） | 代码级修复定位 / 语义记忆 / 并行调度 / 适配协议 | 「缺陷 → 文件:行 → patch 草案」+ batch 3.98× 合成加速 + AltTester 占位说明 |

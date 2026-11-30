@@ -1,0 +1,663 @@
+{
+  "mode": "held_out_template",
+  "n_template": 5,
+  "config": {
+    "black_mean_luma": 16.0,
+    "black_dark_ratio": 0.96,
+    "black_std": 10.0,
+    "white_mean_luma": 240.0,
+    "white_bright_ratio": 0.96,
+    "white_std": 10.0,
+    "template_min_score": 0.8,
+    "dialogue_min_score": 0.75,
+    "combat_min_score": 0.75,
+    "loading_min_score": 0.6,
+    "dialogue_focus_ratio": 2.0,
+    "combat_bar_run": 0.015,
+    "template_dir": "C:\\Users\\hr173\\AppData\\Local\\Temp\\held_out_templates",
+    "freeze_hamming": 2,
+    "freeze_frames": 6,
+    "action_repeat_m": 3,
+    "state_stagnant_s": 20.0,
+    "loading_timeout_s": 20.0,
+    "wait_scenes": [
+      "loading",
+      "cutscene"
+    ],
+    "weight_frame": 0.4,
+    "weight_action": 0.3,
+    "weight_state": 0.3,
+    "retry_score": 0.6,
+    "report_score": 0.85,
+    "abort_score": 0.95
+  },
+  "results": {
+    "menu": {
+      "accuracy": 1.0,
+      "n": 15,
+      "rows": [
+        {
+          "file": "menu_05.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_06.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_07.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_08.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_09.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_10.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_11.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_12.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_13.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_14.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_15.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_16.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_17.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_18.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        },
+        {
+          "file": "menu_19.png",
+          "pred": "menu",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.068,
+            "combat": 0.0,
+            "loading": 0.239,
+            "menu": 1.0
+          }
+        }
+      ]
+    },
+    "combat": {
+      "accuracy": 1.0,
+      "n": 15,
+      "rows": [
+        {
+          "file": "combat_05.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.123,
+            "combat": 1.0,
+            "loading": 0.324,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_06.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.123,
+            "combat": 1.0,
+            "loading": 0.323,
+            "menu": 0.865
+          }
+        },
+        {
+          "file": "combat_07.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.122,
+            "combat": 0.991,
+            "loading": 0.321,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_08.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.123,
+            "combat": 0.991,
+            "loading": 0.324,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_09.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.123,
+            "combat": 0.99,
+            "loading": 0.324,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_10.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.123,
+            "combat": 0.99,
+            "loading": 0.324,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_11.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.123,
+            "combat": 0.99,
+            "loading": 0.324,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_12.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.124,
+            "combat": 0.99,
+            "loading": 0.325,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_13.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.124,
+            "combat": 0.99,
+            "loading": 0.327,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_14.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.124,
+            "combat": 0.99,
+            "loading": 0.328,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_15.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.125,
+            "combat": 0.99,
+            "loading": 0.33,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_16.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.125,
+            "combat": 0.99,
+            "loading": 0.33,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_17.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.125,
+            "combat": 0.99,
+            "loading": 0.329,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_18.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.126,
+            "combat": 0.99,
+            "loading": 0.332,
+            "menu": 0.874
+          }
+        },
+        {
+          "file": "combat_19.png",
+          "pred": "combat",
+          "ok": true,
+          "conf": 0.99,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.125,
+            "combat": 0.99,
+            "loading": 0.331,
+            "menu": 0.874
+          }
+        }
+      ]
+    },
+    "puzzle": {
+      "accuracy": 1.0,
+      "n": 15,
+      "rows": [
+        {
+          "file": "puzzle_05.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.913,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.508,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.913
+          }
+        },
+        {
+          "file": "puzzle_06.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.903,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.517,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.903
+          }
+        },
+        {
+          "file": "puzzle_07.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.93,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.53,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.93
+          }
+        },
+        {
+          "file": "puzzle_08.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.959,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.513,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.959
+          }
+        },
+        {
+          "file": "puzzle_09.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.951,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.509,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.951
+          }
+        },
+        {
+          "file": "puzzle_10.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.951,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.523,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.951
+          }
+        },
+        {
+          "file": "puzzle_11.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.959,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.576,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.959
+          }
+        },
+        {
+          "file": "puzzle_12.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.922,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.582,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.922
+          }
+        },
+        {
+          "file": "puzzle_13.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.967,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.639,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.967
+          }
+        },
+        {
+          "file": "puzzle_14.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.926,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.61,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.926
+          }
+        },
+        {
+          "file": "puzzle_15.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.907,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.614,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.907
+          }
+        },
+        {
+          "file": "puzzle_16.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.917,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.604,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.917
+          }
+        },
+        {
+          "file": "puzzle_17.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.904,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.56,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.904
+          }
+        },
+        {
+          "file": "puzzle_18.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.948,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.51,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.948
+          }
+        },
+        {
+          "file": "puzzle_19.png",
+          "pred": "puzzle",
+          "ok": true,
+          "conf": 0.897,
+          "source": "template",
+          "scores": {
+            "dialogue": 0.451,
+            "combat": 0.0,
+            "loading": 0.25,
+            "puzzle": 0.897
+          }
+        }
+      ]
+    }
+  },
+  "overall_accuracy": 1.0,
+  "total": 45,
+  "confusion": {
+    "menu": {
+      "menu": 15
+    },
+    "combat": {
+      "combat": 15
+    },
+    "puzzle": {
+      "puzzle": 15
+    }
+  },
+  "sources": {
+    "menu": {
+      "template": 15
+    },
+    "combat": {
+      "template": 15
+    },
+    "puzzle": {
+      "template": 15
+    }
+  }
+}

@@ -7,10 +7,12 @@
 from __future__ import annotations
 
 import os
-import sys
 import tempfile
+from pathlib import Path
 
 import pytest
+
+from playranger.core.security.authorization import Authorization, authorize_navigation
 
 # 检查 Playwright 是否可用
 playwright = pytest.importorskip("playwright")
@@ -29,7 +31,18 @@ DEMO_GAME_PATH = os.path.join(
 
 
 def _file_url(path: str) -> str:
-    return "file:///" + os.path.abspath(path).replace("\\", "/")
+    return Path(path).resolve().as_uri()
+
+
+DEMO_GAME_URL = _file_url(DEMO_GAME_PATH)
+FIXTURE_AUTHORIZATION = Authorization.from_mapping({
+    "basis": "fixture",
+    "evidence": "examples/demo_game/index.html",
+    "targets": [DEMO_GAME_URL],
+    "allow_actions": ["click", "wait", "set_param", "sdk_set_seed", "sdk_reset"],
+    "allow_reset": True,
+    "allow_page_instrumentation": True,
+})
 
 
 @pytest.fixture
@@ -81,6 +94,11 @@ def page(browser):
 
 class TestDemoGameSDK:
     """Demo 游戏的 SDK 接口测试。"""
+
+    def test_fixture_url_matches_browser_location(self, page):
+        """授权目标必须与 Chromium 规范化后的 fixture URL 精确一致。"""
+        assert page.url == DEMO_GAME_URL
+        authorize_navigation(FIXTURE_AUTHORIZATION, page.url, main_frame=True)
 
     def test_sdk_exists(self, page):
         """SDK 已注入。"""
@@ -234,9 +252,10 @@ class TestPlayEngine:
         from playranger.core.engines.play_engine import PlayEngine
 
         engine = PlayEngine(
-            url=_file_url(DEMO_GAME_PATH),
+            url=DEMO_GAME_URL,
             headless=True,
             sdk_mode=True,
+            authorization=FIXTURE_AUTHORIZATION,
         )
         engine.start()
         try:
@@ -250,7 +269,7 @@ class TestPlayEngine:
     def test_play_engine_context_manager(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             state = engine.read_state()
             assert state.scene == "menu"
             assert engine.logic_step == 0
@@ -258,7 +277,7 @@ class TestPlayEngine:
     def test_play_engine_execute_records_trace(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             # 执行一个动作
             record = engine.execute("click", target="#start-btn")
 
@@ -279,7 +298,7 @@ class TestPlayEngine:
     def test_play_engine_multiple_steps(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             engine.execute("click", target="#start-btn")
             engine.execute("click", target="#level1-next")
             engine.execute("wait", params={"ms": 100})
@@ -295,7 +314,7 @@ class TestPlayEngine:
     def test_play_engine_screenshot(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             with tempfile.TemporaryDirectory() as tmpdir:
                 path = os.path.join(tmpdir, "test.png")
                 result = engine.screenshot(path)
@@ -306,7 +325,7 @@ class TestPlayEngine:
         """失败的动作也应该被记录。"""
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             record = engine.execute("click", target="#nonexistent-button")
 
             # SDK 模式下失败的 click 应该 ok=False
@@ -318,7 +337,7 @@ class TestPlayEngine:
     def test_play_engine_reset_trace(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             engine.execute("wait")
             assert engine.logic_step == 1
             assert len(engine.trace) == 1
@@ -330,7 +349,7 @@ class TestPlayEngine:
     def test_play_engine_trace_to_list(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             engine.execute("wait")
             trace_list = engine.trace_to_list()
 
@@ -344,7 +363,7 @@ class TestPlayEngine:
     def test_play_engine_get_capabilities(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             caps = engine.get_capabilities()
             # Demo 游戏支持所有四种能力
             assert caps["playable"] is True
@@ -355,7 +374,7 @@ class TestPlayEngine:
     def test_play_engine_sdk_reset(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             # 玩几步
             engine.execute("click", target="#start-btn")
             engine.execute("click", target="#level1-next")
@@ -372,7 +391,7 @@ class TestPlayEngine:
     def test_play_engine_seed(self):
         from playranger.core.engines.play_engine import PlayEngine
 
-        with PlayEngine(url=_file_url(DEMO_GAME_PATH)) as engine:
+        with PlayEngine(url=DEMO_GAME_URL, authorization=FIXTURE_AUTHORIZATION) as engine:
             engine.sdk_set_seed(999)
             assert engine.sdk_get_seed() == 999
 
@@ -387,9 +406,10 @@ class TestReplayer:
 
         def make_engine():
             return PlayEngine(
-                url=_file_url(DEMO_GAME_PATH),
+                url=DEMO_GAME_URL,
                 headless=True,
                 sdk_mode=True,
+                authorization=FIXTURE_AUTHORIZATION,
             )
 
         replayer = Replayer(engine_factory=make_engine)
@@ -414,7 +434,11 @@ class TestReplayer:
         from playranger.core.agent.replayer import Replayer
 
         def make_engine():
-            return PlayEngine(url=_file_url(DEMO_GAME_PATH), headless=True)
+            return PlayEngine(
+                url=DEMO_GAME_URL,
+                headless=True,
+                authorization=FIXTURE_AUTHORIZATION,
+            )
 
         replayer = Replayer(engine_factory=make_engine)
 
@@ -441,7 +465,11 @@ class TestReplayer:
         from playranger.core.agent.replayer import Replayer
 
         def make_engine():
-            return PlayEngine(url=_file_url(DEMO_GAME_PATH), headless=True)
+            return PlayEngine(
+                url=DEMO_GAME_URL,
+                headless=True,
+                authorization=FIXTURE_AUTHORIZATION,
+            )
 
         replayer = Replayer(engine_factory=make_engine)
 
@@ -467,7 +495,11 @@ class TestReplayer:
         from playranger.core.agent.replayer import Replayer, build_assertion_from_dict
 
         def make_engine():
-            return PlayEngine(url=_file_url(DEMO_GAME_PATH), headless=True)
+            return PlayEngine(
+                url=DEMO_GAME_URL,
+                headless=True,
+                authorization=FIXTURE_AUTHORIZATION,
+            )
 
         replayer = Replayer(engine_factory=make_engine)
 
@@ -510,7 +542,11 @@ class TestReplayer:
         from playranger.core.agent.replayer import Replayer
 
         def make_engine():
-            return PlayEngine(url=_file_url(DEMO_GAME_PATH), headless=True)
+            return PlayEngine(
+                url=DEMO_GAME_URL,
+                headless=True,
+                authorization=FIXTURE_AUTHORIZATION,
+            )
 
         replayer = Replayer(engine_factory=make_engine)
 

@@ -27,8 +27,9 @@ from playranger.core.engines.adapters.native_base import (
     run_command,
     which,
 )
+from playranger.core.security.authorization import AuthorizationError
 
-_SCREENSHOT_TOOLS = ("import", "scrot", "grim")
+_SCREENSHOT_TOOLS = ("import", "scrot")
 
 
 class LinuxAdapter(NativeAdapterBase):
@@ -44,11 +45,20 @@ class LinuxAdapter(NativeAdapterBase):
         exe_path: str | None = None,
         display: str | None = None,
         backend: str | None = None,
+        window_id: str | int | None = None,
+        authorization: Any = None,
     ) -> None:
+        super().__init__(authorization=authorization)
         self.title = title or os.environ.get("PLAYRANGER_WINDOW_TITLE") or None
         self.exe_path = exe_path or os.environ.get("PLAYRANGER_GAME_EXE") or None
         self.display = display or os.environ.get("DISPLAY") or None
         self.backend = backend or os.environ.get("PLAYRANGER_LINUX_BACKEND") or None
+        self.window_id = None
+        if window_id is not None:
+            raw_window_id = str(window_id).strip()
+            if not raw_window_id.isdecimal() or int(raw_window_id) <= 0:
+                raise ValueError("window_id 必须是正整数")
+            self.window_id = raw_window_id
         self._window_id: str | None = None
         self._last_png: bytes | None = None
         self._last_sig: str = ""
@@ -84,80 +94,87 @@ class LinuxAdapter(NativeAdapterBase):
             return info
 
         shot_tool = next((t for t in _SCREENSHOT_TOOLS if which(t)), None)
-        pil_ok = _pillow_ok()
-        info["screenshot_backend"] = shot_tool or ("Pillow" if pil_ok else None)
-        if not shot_tool and not pil_ok:
+        info["screenshot_backend"] = shot_tool
+        if not shot_tool:
             info["reason"] = (
-                "缺少截图工具：安装 ImageMagick(import) / scrot / grim 之一，或 pip install pillow"
+                "缺少可精确截取窗口的工具：安装 ImageMagick(import) / scrot"
             )
             return info
 
-        if self.title:
-            wid = self._search_window(self.title)
-            if not wid:
-                info["reason"] = f"未找到标题匹配 {self.title!r} 的窗口"
-                return info
-            self._window_id = wid
-            info["window_id"] = wid
-
+        # capabilities/probe_all 只探测环境，不搜索或绑定任何目标窗口。
         info.update(
             {
                 "available": True,
+                "target_ready": False,
                 "window_title": self.title,
                 "ui_tree": False,
-                "note": "X11 无跨工具包控件树，使用截图 + 视觉判定",
+                "note": "X11 无跨工具包控件树，使用截图 + 视觉判定；目标观察需精确窗口授权",
             }
         )
         if wayland:
             info["warning"] = "Wayland 会话：仅能操作 XWayland 窗口，原生 Wayland 窗口会失败"
         return info
 
+    @property
+    def authorization_target(self) -> str:
+        if self.window_id is not None:
+            return f"linux:window:{self.window_id}"
+        if self.title:
+            return f"linux:title:{self.title}"
+        raise AuthorizationError("Linux 目标必须显式指定 window_id 或精确 title")
+
+    def _prepare_window(self) -> None:
+        self._ensure_available()
+        if self.window_id is not None:
+            self._window_id = self.window_id
+            return
+        if not self.title:
+            raise AuthorizationError("Linux 目标必须指定窗口，禁止 root/全屏截图")
+        wid = self._search_window(self.title)
+        if not wid:
+            raise AdapterUnavailable(f"未找到目标窗口: {self.title!r}")
+        self._window_id = wid
+
     def _search_window(self, title: str) -> str | None:
         res = run_command(["xdotool", "search", "--name", title], timeout=8)
         if not res.ok or not res.stdout.strip():
             return None
-        ids = res.stdout.split()
-        return ids[-1] if ids else None
+        matches: list[str] = []
+        for wid in res.stdout.split():
+            name = run_command(["xdotool", "getwindowname", wid], timeout=8)
+            if name.ok and name.stdout.rstrip("\r\n") == title:
+                matches.append(wid)
+        if len(matches) > 1:
+            raise AdapterUnavailable(
+                f"精确标题 {title!r} 匹配到多个窗口，必须显式指定 window_id"
+            )
+        return matches[0] if matches else None
 
     # ── 截图 ──────────────────────────────────────────────────
 
     def _capture(self) -> bytes | None:
+        if not self._window_id:
+            return None
         tool = next((t for t in _SCREENSHOT_TOOLS if which(t)), None)
         if tool == "import":
-            target = self._window_id or "root"
             res = run_command(
-                ["import", "-window", target, "png:-"], timeout=20, binary=True
+                ["import", "-window", self._window_id, "png:-"], timeout=20, binary=True
             )
             if res.ok and res.stdout_bytes.startswith(b"\x89PNG"):
                 return res.stdout_bytes
         elif tool == "scrot":
-            res = run_command(["scrot", "-o", "-"], timeout=20, binary=True)
-            if res.ok and res.stdout_bytes.startswith(b"\x89PNG"):
-                return res.stdout_bytes
-        elif tool == "grim":
-            res = run_command(["grim", "-"], timeout=20, binary=True)
-            if res.ok and res.stdout_bytes.startswith(b"\x89PNG"):
-                return res.stdout_bytes
-
-        # 兜底：Pillow（X11）
-        if _pillow_ok():
-            try:
-                import io
-
-                from PIL import ImageGrab
-
-                img = ImageGrab.grab()
-                buf = io.BytesIO()
-                img.save(buf, format="PNG")
-                return buf.getvalue()
-            except Exception:
+            if not self._focus_window():
                 return None
+            res = run_command(["scrot", "-u", "-o", "-"], timeout=20, binary=True)
+            if res.ok and res.stdout_bytes.startswith(b"\x89PNG"):
+                return res.stdout_bytes
         return None
 
     # ── 状态 ──────────────────────────────────────────────────
 
     def get_state(self) -> dict:
-        self._ensure_available()
+        self._require_authorization()
+        self._prepare_window()
         png = self._capture()
         sig = frame_signature(png) if png else ""
         changed = sig != self._last_sig if self._last_sig else True
@@ -184,22 +201,38 @@ class LinuxAdapter(NativeAdapterBase):
 
     # ── 动作 ──────────────────────────────────────────────────
 
+    def _focus_window(self) -> bool:
+        if not self._window_id:
+            return False
+        activate = run_command(
+            ["xdotool", "windowactivate", "--sync", self._window_id], timeout=10
+        )
+        if not activate.ok:
+            return False
+        focus = run_command(
+            ["xdotool", "windowfocus", "--sync", self._window_id], timeout=10
+        )
+        return focus.ok
+
     def execute(
         self,
         action_type: str,
         target: str | None = None,
         params: dict[str, Any] | None = None,
     ) -> dict:
-        self._ensure_available()
+        action = (action_type or "").lower()
+        self._require_authorization(action=action, reset=action == "restart")
+        self._prepare_window()
         params = params or {}
         started = time.time()
-        action = (action_type or "").lower()
         res = None
 
         try:
             if action in ("tap", "click"):
                 if "x" not in params or "y" not in params:
                     raise ValueError("X11 无控件树，click/tap 必须提供 x/y 屏幕坐标")
+                if not self._focus_window():
+                    raise AdapterUnavailable("无法激活并聚焦授权窗口")
                 res = run_command(
                     ["xdotool", "mousemove", "--sync",
                      str(int(params["x"])), str(int(params["y"])), "click", "1"],
@@ -211,6 +244,8 @@ class LinuxAdapter(NativeAdapterBase):
                 x2, y2 = int(params["x2"]), int(params["y2"])
                 dur = int(params.get("duration_ms", 300))
                 steps = max(6, dur // 20)
+                if not self._focus_window():
+                    raise AdapterUnavailable("无法激活并聚焦授权窗口")
                 run_command(["xdotool", "mousemove", "--sync", str(x1), str(y1)], timeout=10)
                 run_command(["xdotool", "mousedown", "1"], timeout=10)
                 for i in range(1, steps + 1):
@@ -227,12 +262,16 @@ class LinuxAdapter(NativeAdapterBase):
                 key = str(params.get("key") or target or "")
                 if not key:
                     raise ValueError("keypress 需要 key")
+                if not self._focus_window():
+                    raise AdapterUnavailable("无法激活并聚焦授权窗口")
                 res = run_command(["xdotool", "key", "--clearmodifiers", key], timeout=10)
 
             elif action == "text":
                 text = str(params.get("text") or target or "")
                 if not text:
                     raise ValueError("text 需要非空文本")
+                if not self._focus_window():
+                    raise AdapterUnavailable("无法激活并聚焦授权窗口")
                 res = run_command(["xdotool", "type", "--delay", "20", text], timeout=30)
 
             elif action == "wait":
@@ -240,6 +279,8 @@ class LinuxAdapter(NativeAdapterBase):
                 time.sleep(max(0, ms) / 1000.0)
 
             elif action == "back":
+                if not self._focus_window():
+                    raise AdapterUnavailable("无法激活并聚焦授权窗口")
                 res = run_command(["xdotool", "key", "Escape"], timeout=10)
 
             elif action == "home":
@@ -274,10 +315,19 @@ class LinuxAdapter(NativeAdapterBase):
     # ── 重置 ──────────────────────────────────────────────────
 
     def reset(self) -> None:
+        self._require_authorization(reset=True)
         if not self.exe_path:
             raise AdapterUnavailable("重启游戏需要 exe_path（或设置 PLAYRANGER_GAME_EXE）")
-        name = os.path.basename(self.exe_path)
-        run_command(["pkill", "-f", name], timeout=10)
+        self._prepare_window()
+        pid_result = run_command(["xdotool", "getwindowpid", self._window_id or ""], timeout=10)
+        raw_pid = pid_result.stdout.strip()
+        if not pid_result.ok or not raw_pid.isdecimal() or int(raw_pid) <= 0:
+            raise AdapterUnavailable("无法精确定位授权窗口所属 PID，拒绝重置")
+        pid = int(raw_pid)
+        terminated = run_command(["kill", "-TERM", str(pid)], timeout=10)
+        if not terminated.ok:
+            raise AdapterUnavailable(f"终止 PID {pid} 失败: {terminated.brief()}")
+        self._window_id = None
         time.sleep(0.6)
         try:
             subprocess.Popen(
@@ -293,7 +343,11 @@ class LinuxAdapter(NativeAdapterBase):
             self._window_id = self._search_window(self.title)
 
     def screenshot(self, path: str) -> str:
-        png = self._last_png or self._capture()
+        self._require_authorization()
+        png = self._last_png
+        if not png:
+            self._prepare_window()
+            png = self._capture()
         if not png:
             raise AdapterUnavailable("X11 截图失败")
         os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)

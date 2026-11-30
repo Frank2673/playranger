@@ -9,7 +9,9 @@
 
 一句话：**给独立游戏开发者一支「不需要写测试脚本」的 AI 试玩队——它会自己玩、自己判断哪里不对、自己留下可审计的证据，并直接告诉你怎么修。**
 
-传统自动化测试（GameDriver / AltTester / Playwright 脚本）要求开发者先写好「点哪里、断言什么」；PlayRanger 反过来：你只给一个游戏地址和一句目标（例如「通关第一关」），Agent 自己探索、自己发现异常、自己生成缺陷单与修复建议。
+传统自动化测试（GameDriver / AltTester / Playwright 脚本）要求开发者先写好「点哪里、断言什么」；PlayRanger 反过来：对自有或已获厂商书面授权的游戏，提供地址/本地路径与一句目标（例如「通关第一关」），Agent 可执行探索与预写场景，记录异常并生成缺陷单与修复建议；真实 LLM 的通用缺陷发现率尚未量化。
+
+> 授权范围：仅自动化自有、厂商书面授权或仓库 fixture；禁止未授权商业游戏、平台账号及反作弊绕过。无需登录、开源/MIT、内测或限速都不等于自动化授权。授权声明是责任与审计记录，不是技术证明。仓库 2048 fixture 的源码定位与本地授权注入副本实验不推导到任意线上游戏。
 
 ---
 
@@ -19,14 +21,14 @@
 
 | 项 | 说明 |
 |---|---|
-| 做什么 | 输入游戏 URL + 目标，Agent 自主感知页面、规划下一步动作、执行、验证结果，循环推进直到达成目标或判定卡死 |
+| 做什么 | 对自有/书面授权目标或仓库 fixture 输入游戏 URL/本地路径 + 目标，Agent 自主感知页面、规划下一步动作、执行、验证结果，循环推进直到达成目标或判定卡死 |
 | 帮用户完成什么 | 替代「人工反复点、写脚本录制」的重复劳动，把探索式试玩变成一条命令 |
 | 相比原有方式 | 原方式需先写测试代码或手动录屏，脚本与游戏版本强耦合、改版即失效；本方案零脚本启动，动作由 LLM 现场决策，不依赖固定选择器序列 |
 
 两种引擎可切换：
 
 - **SDK 精确模式**：游戏侧上报结构化状态（血量、分数、场景、可用动作），Agent 直接对真值断言，定位精度到字段；
-- **盲测模式**：不接入任何 SDK，用 Playwright 抓 DOM + 截图，交由 VLM 做结构化异常识别，适用于第三方/已上线游戏。
+- **无 SDK 模式**：不接入 SDK，用 Playwright 抓 DOM + 截图，交由 VLM 做结构化异常识别；仅适用于自有、厂商书面授权或仓库 fixture，不适用于未授权第三方/已上线游戏。
 
 ### 2. 三层自修正（ReAct 循环）
 
@@ -112,6 +114,18 @@
 - API：`/api/v1/tests/start`、`/api/v1/bugs`、`/api/v1/bugs/{id}/provenance`、`/fix-plan`、`/api/v1/bugs/{id}/feedback`、`/api/v1/report`、`/api/v1/replay/{bug_id}` 等 12 个端点；
 - SDK：`BugSummary` / `BugDetail` 直接带 `provenance` 与 `fix_plan`。
 
+API 与 SDK 均必填 `authorization`，按实际目标填写 `basis/evidence/targets/allow_actions` 等最小权限字段：
+
+```python
+auth = {
+    "basis": "owner", "evidence": "written-owner-permission",
+    "targets": ["https://owned.example/game.html"],
+    "allow_actions": ["click", "wait"],
+}
+client.start_test(game_url=auth["targets"][0], authorization=auth, max_steps=10)
+# POST /api/v1/tests/start 的 JSON 至少包含 game_url、authorization、max_steps。
+```
+
 ### 12. 跨版本趋势对比（新增）
 
 | 项 | 说明 |
@@ -132,13 +146,13 @@
 
 报告同步输出「人工复核一致率」，用于判断自动分级是否可信。
 
-### 14. 回放确定性增强（新增）
+### 14. 回放可复现性增强（新增）
 
 | 项 | 说明 |
 |---|---|
-| 做什么 | 动作前后统一等待「网络空闲 + 连续 2 帧 DOM 稳定 + 动画结束」（`MutationObserver` + `requestAnimationFrame` + `getAnimations`，超时自动降级）；缺陷包记录 `seed`、`started_at`、每步 `duration_ms`；回放通过 `window.__PLAYRANGER_SEED__` 注入种子，游戏支持 SDK 时再调 `setSeed` 双重保险 |
-| 帮用户完成什么 | 把「我这边复现不了」变成可判定结论：回放结果分 `reproduced / partial / not_reproduced` 三态并写回 `defect.json`，CLI 退出码 0/2/1 可直接进 CI |
-| 相比原有方式 | 原实现动作后直接读状态，动画未结束就点击会导致复现率偏低；现在用可观察的稳定信号替代固定 `sleep`，并在缺陷包里明确标注 `seed_mode`（`sdk` / `global` / `none`），不假装种子生效 |
+| 做什么 | 动作前后统一等待「网络空闲 + 连续 2 帧 DOM 稳定 + 动画结束」（`MutationObserver` + `requestAnimationFrame` + `getAnimations`，超时自动降级）；缺陷包记录 `seed`、`started_at`、每步 `duration_ms`；回放通过 `window.__PLAYRANGER_SEED__` 注入种子，游戏支持 SDK 时再调 `setSeed`；种子仅提高可复现性，不保证复现 |
+| 帮用户完成什么 | 通过多次回放验证形成可判定记录：回放结果分 `reproduced / partial / not_reproduced` 三态并写回 `defect.json`，CLI 退出码 0/2/1 可直接进 CI |
+| 相比原有方式 | 原实现动作后直接读状态，动画未结束就点击会导致复现率偏低；现在用可观察的稳定信号替代固定 `sleep`，并在缺陷包里明确标注 `seed_mode`（`sdk` / `global` / `none`），不把种子当作复现保证 |
 
 ### 15. 代码级修复定位（新增）
 
@@ -148,7 +162,7 @@
 | 帮用户完成什么 | 把「修复方案」从「该改重置逻辑」推进到「改 `index.html:181`，补一行 `state.hp = 100;`」，研发不必再从零搜代码 |
 | 相比原有方式 | 原方案是规则模板 + 证据定制，不知道源码在哪一行；本方案纯标准库（JS 轻量扫描 + Python `ast`），零依赖、离线可跑，定位不到时明确降级为通用模板并说明原因 |
 | 验证（自研） | 单文件内联脚本：`index.html:181` → 补 `state.hp = 100;`（置信度 90%）；`index.html:149` → 去掉 `- 200`（置信度 90%） |
-| 验证（第三方） | 真实开源游戏 2048（MIT，多文件原型式代码）：3 个字段共 **4 个写点 4/4** 命中并归属到正确函数（`score`→`setup`、`over`→`move`、`won`→`move`、渲染写点→`updateScore`）；注入 3 类缺陷副本上 **3/3** 生成带 `this.` 前缀的正确 patch；单次定位中位耗时 **139 ms**（20 次采样，min 122 / max 175 ms） |
+| 验证（仓库 fixture） | MIT 2048 仓库 fixture（多文件原型式代码）：3 个字段共 **4 个写点 4/4** 命中并归属到正确函数（`score`→`setup`、`over`→`move`、`won`→`move`、渲染写点→`updateScore`）；仅在本地授权注入副本上 **3/3** 生成带 `this.` 前缀的正确 patch；单次定位中位耗时 **139 ms**（20 次采样，min 122 / max 175 ms） |
 
 为适配第三种代码结构（原型式、`self.` 惯用法、渲染与状态分离），定位器做了三处真实修正——均由 2048 验证暴露，而不是事后补文档：
 
@@ -199,7 +213,7 @@ playranger --no-env locate output/2048/BUG-2048-001 --source tests/fixtures/thir
 
 ### 21. 批量并行调度（新增）
 
-`playranger batch manifest.json --workers 4`：每个任务独立输出目录，线程池并发（上限 8），单任务异常隔离，汇总按「异常类型 + 标题」去重。合成任务实测：4 个各 0.3s 任务，串行 1210ms → 4 worker 304ms（3.98×）。
+`playranger batch manifest.json --authorization-file auth.json --workers 4`：manifest 与授权文件均为必填，每个任务独立输出目录，线程池并发（上限 8），单任务异常隔离，汇总按「异常类型 + 标题」去重。合成任务实测：4 个各 0.3s 任务，串行 1210ms → 4 worker 304ms（3.98×）。
 
 ### 22. 引擎适配协议（新增）
 
@@ -233,9 +247,9 @@ playranger --no-env locate output/2048/BUG-2048-001 --source tests/fixtures/thir
 
 ## 三、亮点
 
-### 亮点 1：双引擎可切换，一个工具覆盖「自家游戏」与「别人的游戏」
+### 亮点 1：双引擎可切换，覆盖自有与书面授权目标
 
-同类工具二选一：GameDriver / AltTester 要求先接 SDK 写代码，Applitools 只能做纯视觉对比。PlayRanger 用同一套 Agent 内核切换两种感知通道——自家游戏走 SDK 拿真值（高精度），外部/竞品游戏走盲测（零接入）。
+同类工具二选一：GameDriver / AltTester 要求先接 SDK 写代码，Applitools 只能做纯视觉对比。PlayRanger 用同一套 Agent 内核切换两种感知通道——自有/书面授权工程可接 SDK 拿真值（高精度），授权目标可使用无 SDK 模式；仓库 fixture 仅用于验证，不构成对第三方游戏的自动化授权。
 
 ### 亮点 2：缺陷结论「可审计」，不是「AI 说有就有」
 
@@ -249,17 +263,17 @@ playranger --no-env locate output/2048/BUG-2048-001 --source tests/fixtures/thir
 
 状态对错由规则比对（SDK 真值 / 断言 / 视觉结构化输出）决定，LLM 只负责「下一步做什么」和「这段界面描述是否异常」。好处：结论可复算、成本可控、模型波动不会直接变成误报。
 
-### 亮点 5：离线、零依赖、可私有化
+### 亮点 5：本地模式、可私有化
 
-报告是单文件 HTML，无需服务器；记忆无向量库；证据链无外部服务。可完全断网运行（配 mock 决策器），源码不外流——对怕上传未上线游戏素材的独立团队是关键门槛。
+报告是单文件 HTML，无需服务器；记忆无向量库；证据链无外部服务。本地模式默认在本机执行并保存产物，配 mock 决策器可断网运行；但启用云端 LLM/VLM 时会发送提示词，视觉请求还会发送截图/图像，不能宣称源码、截图或报告一律不外发。
 
 ### 亮点 6：可验证，不是 PPT
 
-- 新增 `tests/test_day5_trace_advisor_report.py` **52 项全部通过**；P1 能力（趋势对比 + 误报闭环）**15 项**、P1-3 回放确定性 **18 项**、P3-1 代码级定位 **25 项**、第三方真实游戏（2048）验证 **16 项**、P1–P3 深度构建 **34 项**新增测试全部通过；
-- **平台化新增 25 项测试**：账号/首用户管理员/Token/持久化、内存并发公式、CDP 兜底、patch 校验与沙箱、并发上限/暂停/取消/重跑/权限/事件；真实浏览器 E2E 跑通 demo_game 8 步并产出轨迹与结果文件；
-- 全量回归 **327 项通过**（既有 302 + 平台 25；含浏览器级用例，需注入本机 Edge：`PLAYWRIGHT_CHROMIUM_PATH`）；
-- 浏览器级验收：用本机 Edge 回放演示游戏 BUG-001 **3/3 复现**（`reproduced` + `seed_mode=sdk`），并完成 `locate` 对 BUG-001/BUG-002 的真实定位；第三方 2048 上 3 个字段共 **4 个写点 4/4** 归属正确（`score`→`setup`、`over`→`move`、`won`→`move`、渲染写点→`updateScore`），注入 3 类缺陷副本 **3/3** 生成正确 `this.` 前缀 patch，单次定位中位 **139 ms**；
-- `tools/smoke_new_features.py` 7 段冒烟全通过，`tools/demo_report.py` 可一键生成 4 个演示缺陷包 + 报告 + 4 份工单。
+- 2026-11-30 本地完整回归：**600 passed，0 skipped**（Windows + Python 3.13 + 本机 Chromium，75 条依赖弃用警告）；测试覆盖授权边界、API/CLI/SDK、平台调度、证据完整性与浏览器执行；
+- 真实浏览器 A/B/C Demo E2E：**3 passed**；API 进程内验证未授权请求返回 422 且不创建会话，授权 fixture 使用真实 Chromium 完成 1 步，规划器为无网络 Mock；
+- 历史能力专项：Day5 轨迹/修复/报告 52 项、P1 趋势与误报闭环 15 项、P1-3 回放验证 18 项、P3-1 代码定位 25 项、MIT 2048 fixture 16 项、平台化 25 项；这些历史快照不再相加作为当前总数；
+- 浏览器级验收：用本机 Chromium 对演示游戏 BUG-001 多次回放，**3/3 复现**（`reproduced` + `seed_mode=sdk`），并完成 `locate` 对 BUG-001/BUG-002 的定位；MIT 2048 仓库 fixture 上 3 个字段共 **4 个写点 4/4** 归属正确，仅在本地授权注入副本上 **3/3** 生成正确 `this.` 前缀 patch，单次定位中位 **139 ms**；
+- `tools/smoke_new_features.py` 7 段冒烟与 `tools/demo_report.py` 演示产物生成已通过；演示服务中的 8 个任务/8 个缺陷是脚本自动播种的历史数据，不是本次新跑出的实验结果。
 
 ### 亮点 8：能进流水线，而不是「本地跑一次看看」
 
@@ -267,11 +281,11 @@ CI 场景被当成一等公民：固定启动参数、失败重试、视口与�
 
 > 诚实边界：PR 评论摘要尚未实现；10 次连续跑测成功率、真实仓库 PR 标红未采数。
 
-### 亮点 7：跨代码结构的第三方源码定位，而不是「只对自己的演示游戏有效」
+### 亮点 7：仓库 2048 fixture 的跨代码结构源码定位
 
-多数「缺陷定位」能力只在自研 Demo 上演示，因为 Demo 是自己的代码风格。PlayRanger 用两个结构完全不同的真实游戏验证了泛化：
+多数「缺陷定位」能力只在自研 Demo 上演示，因为 Demo 是自己的代码风格。PlayRanger 用自研 Demo 与 MIT 2048 仓库 fixture 两种结构验证静态定位：
 
-| 维度 | 自研演示游戏 | 第三方 2048（上游 commit `478b6ec…`，MIT） |
+| 维度 | 自研演示游戏 | MIT 2048 仓库 fixture（上游 commit `478b6ec…`） |
 |---|---|---|
 | 代码组织 | 单文件内联 `<script>` | 10 个 JS 文件，按状态 / 渲染 / 输入 / 存储分层 |
 | 函数写法 | 普通函数声明 | 原型式 `GameManager.prototype.setup = function` |
@@ -279,7 +293,7 @@ CI 场景被当成一等公民：固定启动参数、失败重试、视口与�
 | 定位结果 | `index.html:181`、`:149` | `js/game_manager.js:48`、`:186`、`:170`、`js/html_actuator.js:110` |
 | patch 前缀 | `state.` | `this.`（按源码推断，非硬编码） |
 
-差异化的关键不在「能扫 JS」，而在**定位器会随代码结构自适应**：函数归属、`self` 别名、回调误判、patch 接收者前缀都由源码上下文推断。2048 的源码用 SHA-256 清单锁定、未做任何修改（`PROVENANCE.json`），验证不是靠改游戏迎合工具。
+差异化的关键不在「能扫 JS」，而在**定位器会随代码结构自适应**：函数归属、`self` 别名、回调误判、patch 接收者前缀都由源码上下文推断。2048 基线 fixture 的源码用 SHA-256 清单锁定、未做任何修改（`PROVENANCE.json`）；缺陷只注入本地授权副本，验证不是靠改基线游戏迎合工具，也不推导到任意线上游戏。
 
 ### 亮点 9：从「单机命令行」到「团队可审查的控制台」
 
@@ -294,12 +308,12 @@ CI 场景被当成一等公民：固定启动参数、失败重试、视口与�
 ### 技术层
 
 1. **视觉检测依赖 VLM**：有延迟与调用成本；对动态特效、3D 场景的误报率仍需真实项目校准。
-2. **盲测模式对 Canvas/WebGL 游戏可读性有限**：DOM 拿不到状态时只能靠截图，定位精度下降。第三方游戏若把状态放在 `localStorage` 或 Canvas 内部，还需要为每个游戏写只读探针才能拿到真值，通用探针协议尚未抽象（2048 的状态在 `localStorage.gameState`，本次仅静态定位，未做运行时状态断言）。
+2. **无 SDK 模式对 Canvas/WebGL 游戏可读性有限**：DOM 拿不到状态时只能靠截图，定位精度下降。对自有/书面授权源码，若状态放在 `localStorage` 或 Canvas 内部，需要只读探针才能拿到真值，通用探针协议尚未抽象（2048 仓库 fixture 的状态在 `localStorage.gameState`）；未授权目标不得为读取状态而植入探针。
 3. **记忆是状态签名相似度，不是语义向量** —— 部分收敛：已加 TF-IDF + 中文字符/二元组近似语义与容量/半衰期衰减，跨场景名的语义召回可用；但仍是**词频近似**，不是神经 embedding，跨游戏迁移「步数下降 ≥20%」尚未实测。
-4. **修复方案是「规则模板 + 证据定制」，不是代码级自动修复** —— 部分收敛：新增静态扫描定位（JS/HTML 轻量扫描 + Python `ast`），可输出 `文件:行:列` 与 patch 草案；已在演示游戏与第三方 2048 上验证：2048 的 4 个写点归属 4/4、三类注入缺陷 patch 3/3 正确。但仍是「定位 + 建议」而非自动改写，未接入完整调用链 / 跨文件数据流分析；目前仅覆盖「遗漏重置 / 渲染偏移 / 渲染未绑定」三类策略，像重复事件绑定、输入节流、存档字段写错这类逻辑缺陷，预期只能定位到函数、给不出可直接应用的 patch（已作为对照实验的预注册失败样本）。静态复核还暴露两个边界：①「遗漏重置」策略要求重置函数内**完全查不到**该字段写点，若只破坏单条重置分支（如 `this.score = this.score || 0;`），策略会拒绝出 patch；②多写点文件里写点权重最高，Top-1 可能落在同函数更早的赋值（如 `setup:42` 而非注入行 `:48`），目前靠 Top-3 + patch 兜底，不保证第一条即命中。
-5. **回放依赖动作序列** —— 部分收敛：已用「网络空闲 + 连续 2 帧 DOM 稳定 + 动画结束」替代固定 sleep，并注入 `seed` / 记录 `seed_mode`；游戏自身不支持种子、或用时间戳/真随机时，复现率仍会受影响。当前全局种子只写入 `window.__PLAYRANGER_SEED__`，不会自动覆写 `Math.random()`；2048 这类直接调用 `Math.random` 的游戏，需要实验侧的种子垫片才能确定性回放。
+4. **修复方案是「规则模板 + 证据定制」，不是代码级自动修复** —— 部分收敛：新增静态扫描定位（JS/HTML 轻量扫描 + Python `ast`），可输出 `文件:行:列` 与 patch 草案；已在演示游戏与 MIT 2048 仓库 fixture 上验证：fixture 的 4 个写点归属 4/4、本地授权注入副本的三类缺陷 patch 3/3 正确。但仍是「定位 + 建议」而非自动改写，未接入完整调用链 / 跨文件数据流分析；目前仅覆盖「遗漏重置 / 渲染偏移 / 渲染未绑定」三类策略，像重复事件绑定、输入节流、存档字段写错这类逻辑缺陷，预期只能定位到函数、给不出可直接应用的 patch（已作为对照实验的预注册失败样本）。静态复核还暴露两个边界：①「遗漏重置」策略要求重置函数内**完全查不到**该字段写点，若只破坏单条重置分支（如 `this.score = this.score || 0;`），策略会拒绝出 patch；②多写点文件里写点权重最高，Top-1 可能落在同函数更早的赋值（如 `setup:42` 而非注入行 `:48`），目前靠 Top-3 + patch 兜底，不保证第一条即命中。
+5. **回放依赖动作序列** —— 部分收敛：已用「网络空闲 + 连续 2 帧 DOM 稳定 + 动画结束」替代固定 sleep，并注入 `seed` / 记录 `seed_mode`；游戏自身不支持种子、或用时间戳/真随机时，复现率仍会受影响。当前全局种子只写入 `window.__PLAYRANGER_SEED__`，不会自动覆写 `Math.random()`；2048 fixture 直接调用 `Math.random`，实验侧用种子垫片提高可复现性。已执行的 C 组仅是预写场景的单次确定性管道，完整多轮回放仍待执行，不把种子当作复现保证。
 6. **目前以 Web 游戏为主** —— 部分收敛：已定义 `EngineAdapter` 协议与 `WebAdapter`，并提供 `AltTesterAdapter` 占位；但 AltTester 闭环未验证（缺 Unity 工程与 AltServer），原生手游仍明确不支持。
-7. **单机串行执行** —— 已收敛：新增 `playranger batch --workers N` 线程池并行，以及控制台调度器（内存建议并发 + 1-8 手动扩缩 + 暂停/恢复/取消）。合成任务 3.98×；真实浏览器多任务并行的内存/稳定性基线仍需按机器采集，控制台会显示本机建议值但不保证压满。
+7. **单机串行执行** —— 已收敛：新增 `playranger batch <manifest> --authorization-file <path> --workers 4` 线程池并行，以及控制台调度器（内存建议并发 + 1-8 手动扩缩 + 暂停/恢复/取消）。合成任务 3.98×；真实浏览器多任务并行的内存/稳定性基线仍需按机器采集，控制台会显示本机建议值但不保证压满。
 
 ### 产品层
 
@@ -311,22 +325,22 @@ CI 场景被当成一等公民：固定启动参数、失败重试、视口与�
 
 ### 验证层
 
-13. **浏览器相关测试在无头/CI 环境不稳定** —— 部分收敛：已固化启动参数、固定视口、失败重试、导航/动作超时分离，并提供 `--ci`；「连续 10 次成功率 ≥9/10」尚未采数。2048 原有静态级验证 + 注入副本 patch 验证（16 项测试）；**新增**浏览器级夹具验证（2 项）：同种子两次独立加载状态一致（score 104），D03 渲染不一致可由「探针 104 vs DOM 4」检出。**C 组（浏览器级 + 状态桥接 + 代码定位）已实测 5/5 全部发现**：状态类 4 个（D01/D02/D05/D06）均能由状态探针检出，UI 类 1 个（D03）由 DOM vs 状态差异检出；定位可操作率 5/5（Top-3 命中 4/5 + patch 指向 1/5）。详细数据见 `output/experiments/2048/c_group_report.json`。
-14. **缺少与人工测试的对照基线**：漏报率、误报率、节省工时均无量化数据——这是后续最需要补的实验。通用方案见 `EXPERIMENT_真实项目对照实验方案.md`；针对 2048 的专项方案已细化到「10 个注入缺陷 × 三组 × 3 轮 + 人工定位基线」，见 `EXPERIMENT_2048_真实项目对照实验方案.md`。**D 组静态定位已实测**（10/10，Top-3 4/10、patch 2/10、可操作 6/10）；**C 组状态桥接已实测 5 个缺陷**（发现率 100%、定位可操作率 100%、Top-3 召回 80%）；A/B/E 仍 pending；盲测模式（B 组）发现率仍无量化数据，不能据此给真实项目的节省工时结论。
+13. **浏览器相关测试在无头/CI 环境不稳定** —— 部分收敛：已固化启动参数、固定视口、失败重试、导航/动作超时分离，并提供 `--ci`；「连续 10 次成功率 ≥9/10」尚未采数。2048 原有静态级验证 + 注入副本 patch 验证（16 项测试）；**新增**浏览器级夹具验证（2 项）：同种子两次独立加载状态一致（score 104），D03 渲染不一致可由「探针 104 vs DOM 4」检出。**C 组已有确定性管道产物（5 个预写场景各单次运行，5/5 命中）**：状态类 4 个（D01/D02/D05/D06）由状态探针检出，UI 类 1 个（D03）由 DOM vs 状态差异检出；定位可操作率 5/5（Top-3 命中 4/5 + patch 指向 1/5）。这不是多次回放、LLM 自主探索或通用运行时发现率。详细数据见 `output/experiments/2048/c_group_report.json`。
+14. **缺少与人工测试的对照基线**：漏报率、误报率、节省工时均无量化数据——这是后续最需要补的实验。通用方案见 `EXPERIMENT_真实项目对照实验方案.md`；针对 2048 的专项方案已细化到「10 个注入缺陷 × 三组 × 3 轮 + 人工定位基线」，见 `EXPERIMENT_2048_真实项目对照实验方案.md`。**D 组静态定位已实测**（10/10，Top-3 4/10、patch 2/10、可操作 6/10）；**C 组已有 5 个预写场景各单次运行的确定性产物**（5/5 命中、定位可操作率 100%、Top-3 召回 80%），不是多次回放或通用运行时发现率；A/B/E 与完整多轮 C 组仍 pending，无 SDK 模式（B 组）发现率仍无量化数据，不能据此给真实项目的节省工时结论。
 15. **修复验证到 patch 为止**：已实现 `git apply --check`、沙箱副本应用与可选测试命令，但尚未自动重跑原任务确认「缺陷消失」；跨文件调用链修复仍不在覆盖范围。
 16. **平台是单机形态**：SQLite + 进程内调度适合本地/内网 Demo；多机分布式、任务持久化恢复、细粒度权限（邀请/审批/审计导出）未实现。
 17. **无 LLM Key 时体验受限**：客户端的 MockBrain 只会产生保守动作，真实探索质量取决于配置的模型；Demo 需提前配置 Key。
 
 ---
 
-## 五、真实第三方游戏验证：2048
+## 五、MIT 2048 仓库 fixture 验证
 
 ### 5.1 为什么是 2048
 
-- **真实第三方**：来自 `github.com/gabrielecirulli/2048`，commit `478b6ec346e3787f589e4af751378d06ded4cbbc`（2024-10-24），MIT 许可；
+- **仓库 fixture**：来自 `github.com/gabrielecirulli/2048`，commit `478b6ec346e3787f589e4af751378d06ded4cbbc`（2024-10-24），MIT 许可；仅用于仓库 fixture 与本地授权副本实验；
 - **源码未改**：夹具内 14 个文件全部登记 SHA-256，`PROVENANCE.json` 与逐文件哈希一致；测试还断言目录里没有夹带任何自研代码；
 - **结构不同**：10 个 JS 文件分层（状态 / 渲染 / 输入 / 存储），原型式写法 + `var self = this` + 渲染与状态分离；
-- **无 SDK**：不能靠游戏上报状态，正好检验「第三方 / 已上线游戏」这条差异化路径。
+- **无 SDK**：不能靠游戏上报状态，用于检验仓库 fixture 的无 SDK 处理路径；不推导到未授权第三方或任意线上游戏。
 
 ### 5.2 已完成的验证与实测数据
 
@@ -335,18 +349,18 @@ CI 场景被当成一等公民：固定启动参数、失败重试、视口与�
 | 上游完整性 | SHA-256 逐文件比对 + 目录白名单 | 14/14 一致，无夹带文件 |
 | 原生源码定位 | `locate("score"/"over"/"won")` | 4/4 命中并归属到 `setup` / `move` / `move` / `updateScore` |
 | 多字段缺陷定位 | `locate_bug()` 取 `initial/final/assertion` 字段 | `fields=["score","over","won"]`，置信度 0.6，不伪造 patch |
-| 注入缺陷 patch | 在 tmp 副本注入 3 类缺陷（遗漏重置样本删除 `setup` 内两处 `score` 写点） | 3/3 策略正确，前缀均为 `this.`；若只破坏单条重置分支、字段写点仍在，策略会拒绝出 patch（实验方案 D01 即此情形） |
+| 注入缺陷 patch | 仅在本地授权 tmp 副本注入 3 类缺陷（遗漏重置样本删除 `setup` 内两处 `score` 写点） | 3/3 策略正确，前缀均为 `this.`；若只破坏单条重置分支、字段写点仍在，策略会拒绝出 patch（实验方案 D01 即此情形） |
 | 无源码降级 | 不传 `--source` | `has_hits=False`、`confidence=0.0`、说明「未提供源码目录」 |
 | CLI 端到端 | `locate --json --write` | 退出码 0、JSON 正确、`code_location.json` 落盘；无源码退出码 1 |
 | 定位耗时 | `locate_bug()` 连续 20 次 | 中位 139 ms（min 122 / max 175） |
 | 自动化测试 | `tests/test_p3_1_thirdparty_game.py` | 16/16 通过 |
-| 回归 | 全量（排除浏览器依赖） | 236/236 通过 |
+| 回归 | 当前完整 `pytest tests/`：600 passed，0 skipped | Windows + Python 3.13 + 本机 Chromium；236/236 为排除浏览器依赖的历史快照 |
 
 ### 5.3 这组验证能证明什么、不能证明什么
 
-**能证明**：定位器不是「只对自研 Demo 有效」——它能识别原型式函数、`self.` 状态别名、排除 `forEach` 回调误判，并按源码推断 patch 前缀；第三方源码未被修改，结果可复核。
+**能证明**：定位器不是「只对自研 Demo 有效」——它能识别原型式函数、`self.` 状态别名、排除 `forEach` 回调误判，并按源码推断 patch 前缀；MIT 2048 基线 fixture 未被修改，结果可复核。
 
-**不能证明**：它还没有证明「能在 2048 上自动发现缺陷」。上述验证是**已知真值的静态定位**和**注入副本上的 patch 生成**，不是运行时发现率、误报率、复现率。后者需要浏览器级对照实验，方案见 [EXPERIMENT_2048_真实项目对照实验方案.md](EXPERIMENT_2048_真实项目对照实验方案.md)：10 个注入缺陷 × 三组（人工 / 盲测 / 状态桥接）× 3 轮，并单独测量「定位到源码行」的人工基线。
+**不能证明**：静态定位与 patch 验证本身不证明运行时发现能力。C 组另有 5 个预写场景各单次运行的确定性状态桥接产物（5/5），但这仍不是 LLM 自主发现率、多次回放、误报率或通用运行时发现率，也不证明对任意线上游戏的自动化授权或能力。完整发现实验见 [EXPERIMENT_2048_真实项目对照实验方案.md](EXPERIMENT_2048_真实项目对照实验方案.md)：10 个注入缺陷 × 三组（人工 / 无 SDK / 状态桥接）× 3 轮，并单独测量「定位到源码行」的人工基线。
 
 另外，patch 能力有明确边界：10 个实验缺陷中预注册仅 **2/10** 能给出可应用 patch（渲染偏移 D03、渲染未绑定 D04），4/10 可定位到 Top-3 但无 patch，4/10 预期定位失败（交互/节流/对象字面量等）。这组数字写在实验方案里作为失败样本，是为了让「定位能力」可被证伪，而不是把 3/3 当成通用结论。
 
@@ -360,43 +374,43 @@ CI 场景被当成一等公民：固定启动参数、失败重试、视口与�
 | 是否理解游戏状态 | 是（SDK 真值 / 结构化视觉） | 是 | **否**，只比像素 | 是 | 是 |
 | 缺陷是否可审计 | **哈希链 + 字段级溯源** | 只有日志 | 只有图差 | 报告 + 录像 | 只有文字描述 |
 | 是否给修复方案 | **是**（根因/步骤/验证/风险） | 否 | 否 | 否 | 否 |
-| 能否定位到第三方源码行 | **是**（JS/HTML 轻量扫描，原型式/内联均可） | 否（只对自己接入的工程） | 否（只比像素） | 否 | 否（仅文字描述） |
-| 是否零接入跑第三方游戏 | **是**（盲测模式） | 否 | 是（但不懂玩法） | 否 | 是 |
-| 部署形态 | **本地私有化、可离线** | 本地 | SaaS 为主 | 云 SaaS | 人力 |
+| 能否定位到授权源码行 | **是**（JS/HTML 轻量扫描，原型式/内联均可） | 限自有/授权工程 | 否（只比像素） | 否 | 限授权源码 |
+| 无 SDK 模式适用边界 | **仅自有/书面授权目标或仓库 fixture** | 需 SDK | 无需 SDK | 需 SDK | 人工测试 |
+| 部署形态 | **本地模式（云模型可选）** | 本地 | SaaS 为主 | 云 SaaS | 人力 |
 | 成本结构 | 一次性 + 模型调用费 | 接入人力 | 订阅 | 订阅 + 规模费 | 按人天 |
 
 差异化主轴（详见 `ROADMAP_不足收敛与差异化.md`）：
-**① 证据可审计 → ② 结论到修法（含第三方源码行） → ③ 零接入私有化（跑别人的游戏 + 定位别人的源码）**。这三条是竞品结构性缺失、且短期难以补齐的部分；性能、并行、多平台等属于工程追赶项，不作为主打。
+**① 证据可审计 → ② 结论到修法（含授权源码行） → ③ 授权目标的无 SDK 本地模式**。未授权商业游戏、平台账号与反作弊绕过不在适用范围内；性能、并行、多平台等属于工程追赶项，不作为主打。
 
 ---
 
 ## 附：本地验证方式
 
-```powershell
-# 全量回归（排除浏览器依赖）
-D:\Python313\python.exe -m pytest tests --ignore=tests/test_day3_play_engine.py -q
+```bash
+# 全量回归（包含浏览器依赖；按本机环境设置 PLAYWRIGHT_CHROMIUM_PATH）
+python -m pytest tests/ -q
 
 # 新增能力专项
-D:\Python313\python.exe -m pytest tests/test_day5_trace_advisor_report.py -q
+python -m pytest tests/test_day5_trace_advisor_report.py -q
 
-# 第三方 2048 验证（16 项：完整性 / 定位 / patch / CLI）
-D:\Python313\python.exe -m pytest tests/test_p3_1_thirdparty_game.py -q -p no:cacheprovider
+# MIT 2048 仓库 fixture 验证（16 项：完整性 / 定位 / patch / CLI）
+python -m pytest tests/test_p3_1_thirdparty_game.py -q -p no:cacheprovider
 
-# 第三方源码定位（输出 JSON，可加 --write 落盘 code_location.json）
-D:\Python313\python.exe -m playranger.cli --no-env locate output/2048/BUG-2048-001 --source tests/fixtures/thirdparty_2048 --json
+# 2048 仓库 fixture 源码定位（输出 JSON，可加 --write 落盘 code_location.json）
+python -m playranger.cli --no-env locate output/2048/BUG-2048-001 --source tests/fixtures/thirdparty_2048 --json
 
 # 一键演示：生成 4 个缺陷包 + 报告 + 工单
-D:\Python313\python.exe -m tools.demo_report
+python -m tools.demo_report
 
 # 生成报告与工单（从既有缺陷目录）
-D:\Python313\python.exe -m tools.build_report --bugs output/bugs --out output/report.html --tickets output/tickets
+python -m tools.build_report --bugs output/bugs --out output/report.html --tickets output/tickets
 
 # 跨版本趋势：v1 落盘快照，v2 对比基线
-D:\Python313\python.exe -m tools.build_report --bugs output/bugs --out output/report_v1.html --version v1 --versions-dir output/versions
-D:\Python313\python.exe -m tools.build_report --bugs output/bugs --out output/report_v2.html --version v2 --baseline v1 --versions-dir output/versions
+python -m tools.build_report --bugs output/bugs --out output/report_v1.html --version v1 --versions-dir output/versions
+python -m tools.build_report --bugs output/bugs --out output/report_v2.html --version v2 --baseline v1 --versions-dir output/versions
 
 # 误报反馈闭环（同一异常类型连续 2 次误报后自动降级）
-D:\Python313\python.exe -m playranger.cli feedback --bug BUG-001 --label false_positive --note "按钮截断属于设计预期"
+python -m playranger.cli feedback --bug BUG-001 --label false_positive --note "按钮截断属于设计预期"
 ```
 
 产物：`output/demo/report.html`（离线报告）、`output/demo/tickets/*.md`（缺陷工单）。

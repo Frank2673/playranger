@@ -14,6 +14,7 @@ import threading
 import time
 from typing import Any, Callable
 
+from playranger.core.security.authorization import Authorization
 from playranger.platform import auth, db, system
 from playranger.platform.runner import TaskHooks, run_task, task_output_dir
 
@@ -152,6 +153,11 @@ class Orchestrator:
         )
 
         try:
+            authorization = Authorization.from_value(
+                json.loads(task["authorization_json"])
+                if task.get("authorization_json") else None
+            )
+            authorization.authorize_target(task["game_url"])
             result = self._runner(task, hooks)
             bugs = result.get("bugs_found") or []
             if token.cancelled or result.get("status") == "cancelled":
@@ -241,6 +247,10 @@ class Orchestrator:
             "goal": task["goal"],
             "max_steps": task["max_steps"],
             "seed": task.get("seed"),
+            "authorization": (
+                json.loads(task["authorization_json"])
+                if task.get("authorization_json") else None
+            ),
             "source_root": task.get("source_root"),
             "status": "queued",
             "output_dir": str(task_output_dir(new_id)),

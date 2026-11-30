@@ -22,9 +22,10 @@ import shutil
 import subprocess
 import time
 from dataclasses import dataclass, field
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
 from playranger.core.engines.adapters.base import AdapterUnavailable
+from playranger.core.security.authorization import Authorization, AuthorizationError
 
 
 # ─────────────────────────────────────────────────────────────
@@ -218,6 +219,31 @@ class NativeAdapterBase:
     name: str = "native"
     platform_id: str = "unknown"
 
+    def __init__(self, *, authorization: Any = None) -> None:
+        self.authorization = Authorization.from_value(authorization) if authorization is not None else None
+
+    @property
+    def authorization_target(self) -> str:
+        raise NotImplementedError
+
+    def _require_authorization(
+        self,
+        *,
+        action: str | None = None,
+        reset: bool = False,
+        extra_checks: tuple[Callable[[], None], ...] = (),
+    ) -> Authorization:
+        if self.authorization is None:
+            raise AuthorizationError("缺少授权：原生观察与输入必须显式授权")
+        self.authorization.authorize_target(
+            self.authorization_target,
+            action=action,
+            reset=reset,
+        )
+        for check in extra_checks:
+            check()
+        return self.authorization
+
     # 子类必须覆盖：可用性探测
     def probe(self) -> dict[str, Any]:
         raise NotImplementedError
@@ -226,6 +252,7 @@ class NativeAdapterBase:
         info = self.probe()
         info.setdefault("adapter", self.name)
         info.setdefault("platform", self.platform_id)
+        info.setdefault("target_ready", False)
         info.setdefault("actions", list(NATIVE_ACTION_TYPES))
         info.setdefault("deterministic", False)
         info.setdefault("evidential", True)

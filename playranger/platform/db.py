@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS tasks (
     goal TEXT NOT NULL,
     max_steps INTEGER NOT NULL DEFAULT 50,
     seed INTEGER,
+    authorization_json TEXT,
     source_root TEXT,
     batch_id TEXT,
     status TEXT NOT NULL DEFAULT 'queued',
@@ -121,6 +122,7 @@ TASK_FIELDS = {
     "goal",
     "max_steps",
     "seed",
+    "authorization_json",
     "source_root",
     "batch_id",
     "status",
@@ -190,6 +192,8 @@ def connect() -> Iterator[sqlite3.Connection]:
                     # 轻量迁移：老库补 batch_id 列（批量入队分组用）
                     if "batch_id" not in columns:
                         conn.execute("ALTER TABLE tasks ADD COLUMN batch_id TEXT")
+                    if "authorization_json" not in columns:
+                        conn.execute("ALTER TABLE tasks ADD COLUMN authorization_json TEXT")
                     _INITIALIZED.add(key)
         yield conn
     except Exception:
@@ -310,6 +314,10 @@ def create_task(task: dict) -> dict:
         "goal": task.get("goal") or "找到所有可复现的缺陷",
         "max_steps": int(task.get("max_steps") or 50),
         "seed": task.get("seed"),
+        "authorization_json": (
+            json.dumps(task["authorization"], ensure_ascii=False, sort_keys=True)
+            if task.get("authorization") is not None else None
+        ),
         "source_root": task.get("source_root"),
         "batch_id": task.get("batch_id") or None,
         "status": task.get("status") or "queued",
@@ -328,11 +336,11 @@ def create_task(task: dict) -> dict:
     with connect() as conn:
         conn.execute(
             "INSERT INTO tasks(id, user_id, project_id, game_url, goal, max_steps, seed,"
-            " source_root, batch_id, status, workers, output_dir, created_at, started_at,"
+            " authorization_json, source_root, batch_id, status, workers, output_dir, created_at, started_at,"
             " finished_at, current_step, total_steps, bugs_found, progress_json,"
             " result_json, error)"
             " VALUES(:id, :user_id, :project_id, :game_url, :goal, :max_steps, :seed,"
-            " :source_root, :batch_id, :status, :workers, :output_dir, :created_at, :started_at,"
+            " :authorization_json, :source_root, :batch_id, :status, :workers, :output_dir, :created_at, :started_at,"
             " :finished_at, :current_step, :total_steps, :bugs_found, :progress_json,"
             " :result_json, :error)",
             payload,
@@ -771,6 +779,12 @@ def task_to_public(row: dict, include_result: bool = False) -> dict:
             result = json.loads(row["result_json"])
         except (TypeError, json.JSONDecodeError):
             result = None
+    authorization = None
+    if row.get("authorization_json"):
+        try:
+            authorization = json.loads(row["authorization_json"])
+        except (TypeError, json.JSONDecodeError):
+            authorization = None
     return {
         "id": row["id"],
         "user_id": row["user_id"],
@@ -779,6 +793,7 @@ def task_to_public(row: dict, include_result: bool = False) -> dict:
         "goal": row["goal"],
         "max_steps": row["max_steps"],
         "seed": row.get("seed"),
+        "authorization": authorization,
         "source_root": row.get("source_root"),
         "batch_id": row.get("batch_id"),
         "status": row["status"],

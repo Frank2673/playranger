@@ -26,6 +26,7 @@ from playranger.core.engines.adapters.native_base import (
     summarize_ui_nodes,
 )
 from playranger.core.engines.adapters.webgl import detect_web_render_mode, is_vision_required
+from playranger.core.security.authorization import Authorization
 
 
 # ── 注册表 ────────────────────────────────────────────────────
@@ -109,7 +110,14 @@ def test_linux_on_non_linux_is_explicit():
 
 
 def test_unavailable_adapter_raises_on_state():
-    adapter = get_adapter("linux")
+    authorization = Authorization.from_mapping(
+        {
+            "basis": "fixture",
+            "evidence": "tests/fixtures/owned-game",
+            "targets": ["linux:title:Demo"],
+        }
+    )
+    adapter = get_adapter("linux", title="Demo", authorization=authorization)
     if sys.platform != "linux":
         with pytest.raises(AdapterUnavailable):
             adapter.get_state()

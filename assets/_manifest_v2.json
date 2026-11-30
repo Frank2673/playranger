@@ -1,0 +1,2471 @@
+{
+  "per_scene": 20,
+  "scenes": {
+    "menu": [
+      {
+        "file": "menu_00.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 10.2,
+          "std": 10.8,
+          "edge_ratio": 0.0148,
+          "png_kb": 28.6
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 10.236317321688501,
+          "std_luma": 10.385410203681158,
+          "dark_ratio": 0.9629306162057254,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.015259582726831636,
+          "bottom_edge_ratio": 0.0111353711790393,
+          "bottom_std": 10.173908250280743,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.15741593839800394,
+          "combat": 0.0,
+          "loading": 0.4307648074464655
+        },
+        "template": {
+          "combat": 0.7498202614379086,
+          "puzzle": 0.4171157104817235,
+          "menu": 0.7576345013313968
+        }
+      },
+      {
+        "file": "menu_01.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 10.2,
+          "std": 10.8,
+          "edge_ratio": 0.0148,
+          "png_kb": 28.6
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 10.236317321688501,
+          "std_luma": 10.385410203681158,
+          "dark_ratio": 0.9629306162057254,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.015259582726831636,
+          "bottom_edge_ratio": 0.0111353711790393,
+          "bottom_std": 10.173908250280743,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.15741593839800394,
+          "combat": 0.0,
+          "loading": 0.4307648074464655
+        },
+        "template": {
+          "combat": 0.7498202614379086,
+          "puzzle": 0.4171157104817235,
+          "menu": 0.7576345013313968
+        }
+      },
+      {
+        "file": "menu_02.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_03.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_04.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_05.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_06.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_07.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_08.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_09.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_10.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_11.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_12.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_13.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_14.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_15.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_16.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_17.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_18.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      },
+      {
+        "file": "menu_19.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 25.2,
+          "std": 21.5,
+          "edge_ratio": 0.0216,
+          "png_kb": 30.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 25.16877729257642,
+          "std_luma": 21.018543149964223,
+          "dark_ratio": 0.06846191169335274,
+          "bright_ratio": 0.0,
+          "edge_ratio": 0.022804463852498787,
+          "bottom_edge_ratio": 0.013682678311499273,
+          "bottom_std": 25.222805087805746,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.3206414424355538,
+          "combat": 0.0,
+          "loading": 0.23855970777107716
+        },
+        "template": {
+          "combat": 0.7746757746308399,
+          "puzzle": 0.4477918482207698,
+          "menu": 0.7448980271120794
+        }
+      }
+    ],
+    "combat": [
+      {
+        "file": "combat_00.png",
+        "scene": "menu",
+        "confidence": 0.803,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.2,
+          "edge_ratio": 0.0182,
+          "png_kb": 15.4
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.17532751091703,
+          "std_luma": 16.821784635787434,
+          "dark_ratio": 0.06768558951965066,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019262493934983017,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.01875,
+          "top_red_ratio": 0.01875,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.28125,
+          "loading": 0.3238222804432782
+        },
+        "template": {
+          "combat": 0.7950794299201163,
+          "puzzle": 0.4454597857661583,
+          "menu": 0.8029015371580731
+        }
+      },
+      {
+        "file": "combat_01.png",
+        "scene": "menu",
+        "confidence": 0.803,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.3,
+          "edge_ratio": 0.0183,
+          "png_kb": 15.5
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.19842309558467,
+          "std_luma": 16.890777148514125,
+          "dark_ratio": 0.06778262979136342,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.01938379427462397,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.01801470588235294,
+          "top_red_ratio": 0.01801470588235294,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.2702205882352941,
+          "loading": 0.3213694049113872
+        },
+        "template": {
+          "combat": 0.7950391854272574,
+          "puzzle": 0.44543830186395544,
+          "menu": 0.8028612926652142
+        }
+      },
+      {
+        "file": "combat_02.png",
+        "scene": "menu",
+        "confidence": 0.812,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.3,
+          "edge_ratio": 0.0183,
+          "png_kb": 16.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.199684619116933,
+          "std_luma": 16.893070245424237,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019408054342552158,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.017279411764705883,
+          "top_red_ratio": 0.017279411764705883,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.25919117647058826,
+          "loading": 0.3209507385902292
+        },
+        "template": {
+          "combat": 0.8044150931977729,
+          "puzzle": 0.43606299927378356,
+          "menu": 0.8122372004357299
+        }
+      },
+      {
+        "file": "combat_03.png",
+        "scene": "menu",
+        "confidence": 0.812,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.3,
+          "edge_ratio": 0.0182,
+          "png_kb": 15.7
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.18862202814168,
+          "std_luma": 16.862945018444435,
+          "dark_ratio": 0.06775836972343523,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019262493934983017,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.015808823529411764,
+          "top_red_ratio": 0.015808823529411764,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.23713235294117646,
+          "loading": 0.323565028051672
+        },
+        "template": {
+          "combat": 0.8044356693294602,
+          "puzzle": 0.4360763132413459,
+          "menu": 0.812257776567417
+        }
+      },
+      {
+        "file": "combat_04.png",
+        "scene": "menu",
+        "confidence": 0.812,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.3,
+          "edge_ratio": 0.0182,
+          "png_kb": 16.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.190393013100437,
+          "std_luma": 16.861082807197725,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019335274138767587,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.015073529411764706,
+          "top_red_ratio": 0.015073529411764706,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.2261029411764706,
+          "loading": 0.3223636634755544
+        },
+        "template": {
+          "combat": 0.8044311304768821,
+          "puzzle": 0.4360796417332365,
+          "menu": 0.812253237714839
+        }
+      },
+      {
+        "file": "combat_05.png",
+        "scene": "menu",
+        "confidence": 0.803,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.2,
+          "edge_ratio": 0.0181,
+          "png_kb": 15.7
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.16739446870451,
+          "std_luma": 16.76613185977024,
+          "dark_ratio": 0.06775836972343523,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.01928675400291121,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.014338235294117646,
+          "top_red_ratio": 0.014338235294117646,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.21507352941176472,
+          "loading": 0.3237657758279159
+        },
+        "template": {
+          "combat": 0.7950969801500847,
+          "puzzle": 0.44548762406197046,
+          "menu": 0.8029190873880416
+        }
+      },
+      {
+        "file": "combat_06.png",
+        "scene": "menu",
+        "confidence": 0.812,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.2,
+          "edge_ratio": 0.0182,
+          "png_kb": 16.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.17590975254731,
+          "std_luma": 16.807007011272404,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019311014070839398,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.013602941176470588,
+          "top_red_ratio": 0.013602941176470588,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.20404411764705882,
+          "loading": 0.3231059716655575
+        },
+        "template": {
+          "combat": 0.8044583635923506,
+          "puzzle": 0.4361038489469862,
+          "menu": 0.8122804708303075
+        }
+      },
+      {
+        "file": "combat_07.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.3,
+          "edge_ratio": 0.0182,
+          "png_kb": 16.1
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.194856865599224,
+          "std_luma": 16.854472372439062,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019408054342552158,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.012867647058823529,
+          "top_red_ratio": 0.012867647058823529,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.19301470588235292,
+          "loading": 0.32119197529638654
+        },
+        "template": {
+          "combat": 0.7951553800532558,
+          "puzzle": 0.42671856088114263,
+          "menu": 0.8216276325344953
+        }
+      },
+      {
+        "file": "combat_08.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.3,
+          "edge_ratio": 0.0182,
+          "png_kb": 16.0
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.181416787967006,
+          "std_luma": 16.82968842696598,
+          "dark_ratio": 0.06775836972343523,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019262493934983017,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.011397058823529411,
+          "top_red_ratio": 0.011397058823529411,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.17095588235294115,
+          "loading": 0.32377288174841234
+        },
+        "template": {
+          "combat": 0.7951786794964899,
+          "puzzle": 0.4267448862260954,
+          "menu": 0.8216509319777294
+        }
+      },
+      {
+        "file": "combat_09.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.2,
+          "edge_ratio": 0.0181,
+          "png_kb": 16.1
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.175497331392528,
+          "std_luma": 16.787973714355292,
+          "dark_ratio": 0.0678068898592916,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019262493934983017,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.010661764705882353,
+          "top_red_ratio": 0.010661764705882353,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.15992647058823528,
+          "loading": 0.32403359870222914
+        },
+        "template": {
+          "combat": 0.7951895727426773,
+          "puzzle": 0.42675456911159526,
+          "menu": 0.8216618252239167
+        }
+      },
+      {
+        "file": "combat_10.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.2,
+          "edge_ratio": 0.0181,
+          "png_kb": 16.1
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.173144104803495,
+          "std_luma": 16.793487848638478,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019238233867054828,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.009926470588235294,
+          "top_red_ratio": 0.009926470588235294,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.1488970588235294,
+          "loading": 0.32440346982842905
+        },
+        "template": {
+          "combat": 0.7951932038247398,
+          "puzzle": 0.42675638465262655,
+          "menu": 0.8216654563059791
+        }
+      },
+      {
+        "file": "combat_11.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.2,
+          "edge_ratio": 0.018,
+          "png_kb": 16.1
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.165623483745755,
+          "std_luma": 16.75016224365178,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019262493934983017,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.008823529411764706,
+          "top_red_ratio": 0.008823529411764706,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.1323529411764706,
+          "loading": 0.32426992039412605
+        },
+        "template": {
+          "combat": 0.7952071229726458,
+          "puzzle": 0.42677151416122006,
+          "menu": 0.8216793754538853
+        }
+      },
+      {
+        "file": "combat_12.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.2,
+          "edge_ratio": 0.018,
+          "png_kb": 16.3
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.162833575934012,
+          "std_luma": 16.75365440668425,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.01921397379912664,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.007720588235294118,
+          "top_red_ratio": 0.007720588235294118,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.11580882352941177,
+          "loading": 0.3250567633061128
+        },
+        "template": {
+          "combat": 0.7952143851367708,
+          "puzzle": 0.4267781711450012,
+          "menu": 0.8216866376180101
+        }
+      },
+      {
+        "file": "combat_13.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.2,
+          "std": 17.1,
+          "edge_ratio": 0.018,
+          "png_kb": 16.2
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.150485201358563,
+          "std_luma": 16.69158365981738,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019141193595342068,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.006985294117647059,
+          "top_red_ratio": 0.006985294117647059,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.1047794117647059,
+          "loading": 0.32665770887044027
+        },
+        "template": {
+          "combat": 0.7952355664488018,
+          "puzzle": 0.426797536916001,
+          "menu": 0.8217078189300411
+        }
+      },
+      {
+        "file": "combat_14.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.1,
+          "std": 17.1,
+          "edge_ratio": 0.018,
+          "png_kb": 16.1
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.14063561377972,
+          "std_luma": 16.681412498172342,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019092673459485687,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.00625,
+          "top_red_ratio": 0.00625,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.09375,
+          "loading": 0.3275299475616614
+        },
+        "template": {
+          "combat": 0.7952528140885984,
+          "puzzle": 0.4268184156378601,
+          "menu": 0.8217250665698378
+        }
+      },
+      {
+        "file": "combat_15.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.1,
+          "std": 17.1,
+          "edge_ratio": 0.0179,
+          "png_kb": 15.8
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.13541969917516,
+          "std_luma": 16.64246138035721,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.018971373119844735,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.004779411764705883,
+          "top_red_ratio": 0.004779411764705883,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.07169117647058824,
+          "loading": 0.32979506437535516
+        },
+        "template": {
+          "combat": 0.7952497881868796,
+          "puzzle": 0.42682930888404746,
+          "menu": 0.8217220406681192
+        }
+      },
+      {
+        "file": "combat_16.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.1,
+          "std": 17.1,
+          "edge_ratio": 0.0178,
+          "png_kb": 16.2
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.133163512857838,
+          "std_luma": 16.66406389100106,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.018947113051916546,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.004044117647058824,
+          "top_red_ratio": 0.004044117647058824,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.06066176470588236,
+          "loading": 0.3300643831493009
+        },
+        "template": {
+          "combat": 0.795239802711208,
+          "puzzle": 0.42680600944081337,
+          "menu": 0.8217120551924473
+        }
+      },
+      {
+        "file": "combat_17.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.1,
+          "std": 17.0,
+          "edge_ratio": 0.0178,
+          "png_kb": 16.3
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.12416302765648,
+          "std_luma": 16.594491856088187,
+          "dark_ratio": 0.06770984958757885,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.019044153323629305,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.0033088235294117647,
+          "top_red_ratio": 0.0033088235294117647,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.049632352941176475,
+          "loading": 0.32888187050562706
+        },
+        "template": {
+          "combat": 0.7952416182522393,
+          "puzzle": 0.42681811304768824,
+          "menu": 0.8217138707334786
+        }
+      },
+      {
+        "file": "combat_18.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.1,
+          "std": 17.0,
+          "edge_ratio": 0.0178,
+          "png_kb": 16.2
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.109631246967492,
+          "std_luma": 16.55693101069284,
+          "dark_ratio": 0.06773410965550704,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.018874332848131975,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.0022058823529411764,
+          "top_red_ratio": 0.0022058823529411764,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.03308823529411765,
+          "loading": 0.3319469670476368
+        },
+        "template": {
+          "combat": 0.7952525114984266,
+          "puzzle": 0.4268193234083757,
+          "menu": 0.8217247639796659
+        }
+      },
+      {
+        "file": "combat_19.png",
+        "scene": "menu",
+        "confidence": 0.822,
+        "source": "template",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 24.1,
+          "std": 17.0,
+          "edge_ratio": 0.0177,
+          "png_kb": 16.5
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 24.113852498786997,
+          "std_luma": 16.554087529389644,
+          "dark_ratio": 0.06770984958757885,
+          "bright_ratio": 2.4260067928190198e-05,
+          "edge_ratio": 0.018947113051916546,
+          "bottom_edge_ratio": 0.016885007278020378,
+          "bottom_std": 20.28306995128657,
+          "top_saturated_ratio": 0.0011029411764705882,
+          "top_red_ratio": 0.0011029411764705882,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.2872557359029676,
+          "combat": 0.016544117647058824,
+          "loading": 0.3307517354093723
+        },
+        "template": {
+          "combat": 0.79523526385863,
+          "puzzle": 0.42681175865407894,
+          "menu": 0.8217075163398693
+        }
+      }
+    ],
+    "puzzle": [
+      {
+        "file": "puzzle_00.png",
+        "scene": "dialogue",
+        "confidence": 0.804,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 198.7,
+          "std": 61.5,
+          "edge_ratio": 0.0904,
+          "png_kb": 39.4
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 198.72185832120329,
+          "std_luma": 61.19227103635253,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.3750121300339641,
+          "edge_ratio": 0.0881125667151868,
+          "bottom_edge_ratio": 0.09541484716157206,
+          "bottom_std": 32.71029129138506,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.8041771487217109,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4158359053497942,
+          "puzzle": 0.6979445049624788,
+          "menu": 0.39391778625030255
+        }
+      },
+      {
+        "file": "puzzle_01.png",
+        "scene": "unknown",
+        "confidence": 0.0,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 197.2,
+          "std": 61.1,
+          "edge_ratio": 0.087,
+          "png_kb": 37.8
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 197.2284813197477,
+          "std_luma": 60.75650772173909,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.37489082969432314,
+          "edge_ratio": 0.08146530810286269,
+          "bottom_edge_ratio": 0.074745269286754,
+          "bottom_std": 30.754624535637745,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.6812725917901474,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.42754387557492135,
+          "puzzle": 0.7064462297264584,
+          "menu": 0.4056257564754297
+        }
+      },
+      {
+        "file": "puzzle_02.png",
+        "scene": "dialogue",
+        "confidence": 0.791,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 198.4,
+          "std": 61.5,
+          "edge_ratio": 0.0933,
+          "png_kb": 41.4
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 198.36787967006308,
+          "std_luma": 61.13342235859379,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.3700388161086851,
+          "edge_ratio": 0.08896166909267346,
+          "bottom_edge_ratio": 0.0927947598253275,
+          "bottom_std": 32.709175731350044,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.7910655564401379,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4445188816267247,
+          "puzzle": 0.7062622549019608,
+          "menu": 0.4038507625272331
+        }
+      },
+      {
+        "file": "puzzle_03.png",
+        "scene": "dialogue",
+        "confidence": 0.804,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 198.4,
+          "std": 61.5,
+          "edge_ratio": 0.0917,
+          "png_kb": 41.7
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 198.36225133430375,
+          "std_luma": 61.1209455667547,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.36999029597282873,
+          "edge_ratio": 0.08988355167394468,
+          "bottom_edge_ratio": 0.09541484716157206,
+          "bottom_std": 32.710215455678146,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.8041763903646417,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4257734204793028,
+          "puzzle": 0.688620642701525,
+          "menu": 0.3851053013798112
+        }
+      },
+      {
+        "file": "puzzle_04.png",
+        "scene": "dialogue",
+        "confidence": 0.776,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 198.4,
+          "std": 61.4,
+          "edge_ratio": 0.0905,
+          "png_kb": 40.8
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 198.43789422610382,
+          "std_luma": 61.023561522364616,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.37011159631246965,
+          "edge_ratio": 0.08852498786996603,
+          "bottom_edge_ratio": 0.09082969432314411,
+          "bottom_std": 32.17877731611898,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.7759362447769105,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4256581336238199,
+          "puzzle": 0.6887952372306947,
+          "menu": 0.38499001452432824
+        }
+      },
+      {
+        "file": "puzzle_05.png",
+        "scene": "dialogue",
+        "confidence": 0.809,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 199.5,
+          "std": 61.8,
+          "edge_ratio": 0.0949,
+          "png_kb": 43.9
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 199.47025715672004,
+          "std_luma": 61.468758812335054,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.37020863658418246,
+          "edge_ratio": 0.09446870451237263,
+          "bottom_edge_ratio": 0.09606986899563319,
+          "bottom_std": 32.9141457153913,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.809490802132079,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.45217153836843377,
+          "puzzle": 0.7063173263132414,
+          "menu": 0.4067934519486807
+        }
+      },
+      {
+        "file": "puzzle_06.png",
+        "scene": "dialogue",
+        "confidence": 0.823,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 199.5,
+          "std": 61.8,
+          "edge_ratio": 0.0933,
+          "png_kb": 43.9
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 199.4673702086366,
+          "std_luma": 61.46870801347201,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.37020863658418246,
+          "edge_ratio": 0.09536632702571567,
+          "bottom_edge_ratio": 0.09868995633187773,
+          "bottom_std": 32.91517905685902,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.8226015722279789,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.44279593318809,
+          "puzzle": 0.7083979363350278,
+          "menu": 0.3974178467683369
+        }
+      },
+      {
+        "file": "puzzle_07.png",
+        "scene": "dialogue",
+        "confidence": 0.805,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 198.8,
+          "std": 61.5,
+          "edge_ratio": 0.0916,
+          "png_kb": 41.3
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 198.78908296943231,
+          "std_luma": 61.1784894886429,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.37025715672003884,
+          "edge_ratio": 0.0901018922852984,
+          "bottom_edge_ratio": 0.09548762736535663,
+          "bottom_std": 32.75407118413993,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.8049788486681824,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.49073786613410797,
+          "puzzle": 0.6966082667634956,
+          "menu": 0.41256974703461635
+        }
+      },
+      {
+        "file": "puzzle_08.png",
+        "scene": "dialogue",
+        "confidence": 0.81,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 199.5,
+          "std": 61.7,
+          "edge_ratio": 0.0948,
+          "png_kb": 41.8
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 199.49495390587094,
+          "std_luma": 61.34079046781363,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.3703056768558952,
+          "edge_ratio": 0.09475982532751091,
+          "bottom_edge_ratio": 0.09716157205240175,
+          "bottom_std": 32.450354593493344,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.8103114061969423,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.46151446381021544,
+          "puzzle": 0.6882675199709514,
+          "menu": 0.4395963447107238
+        }
+      },
+      {
+        "file": "puzzle_09.png",
+        "scene": "dialogue",
+        "confidence": 0.812,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 199.0,
+          "std": 61.6,
+          "edge_ratio": 0.0943,
+          "png_kb": 42.3
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 199.02748665696265,
+          "std_luma": 61.28865926046283,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.3700873362445415,
+          "edge_ratio": 0.09573022804463853,
+          "bottom_edge_ratio": 0.0975254730713246,
+          "bottom_std": 32.40551438701377,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.8116825092267607,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4153774812394093,
+          "puzzle": 0.6991727184701042,
+          "menu": 0.36999939481965627
+        }
+      },
+      {
+        "file": "puzzle_10.png",
+        "scene": "dialogue",
+        "confidence": 0.784,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 198.2,
+          "std": 61.3,
+          "edge_ratio": 0.09,
+          "png_kb": 41.1
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 198.17646773410965,
+          "std_luma": 60.95144032723616,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.37013585638039787,
+          "edge_ratio": 0.08918000970402717,
+          "bottom_edge_ratio": 0.0933042212518195,
+          "bottom_std": 31.709845665780524,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.7836195629169027,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.43545222101186154,
+          "puzzle": 0.6973535463568143,
+          "menu": 0.39478410191236984
+        }
+      },
+      {
+        "file": "puzzle_11.png",
+        "scene": "dialogue",
+        "confidence": 0.883,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 199.1,
+          "std": 61.8,
+          "edge_ratio": 0.0952,
+          "png_kb": 43.4
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 199.0562105773896,
+          "std_luma": 61.47007468285739,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.37018437651625424,
+          "edge_ratio": 0.0943231441048035,
+          "bottom_edge_ratio": 0.10873362445414847,
+          "bottom_std": 33.941724301117354,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.883085365281916,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4621856088114258,
+          "puzzle": 0.7250818506414911,
+          "menu": 0.40276748971193416
+        }
+      },
+      {
+        "file": "puzzle_12.png",
+        "scene": "dialogue",
+        "confidence": 0.896,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 199.5,
+          "std": 61.9,
+          "edge_ratio": 0.094,
+          "png_kb": 43.1
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 199.45126152353225,
+          "std_luma": 61.51062382537446,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.37042697719553613,
+          "edge_ratio": 0.09551188743328481,
+          "bottom_edge_ratio": 0.11120815138282387,
+          "bottom_std": 33.95345728399753,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.8955753297540947,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4615861776809489,
+          "puzzle": 0.668350429678044,
+          "menu": 0.40216805858145727
+        }
+      },
+      {
+        "file": "puzzle_13.png",
+        "scene": "dialogue",
+        "confidence": 0.95,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 200.5,
+          "std": 62.2,
+          "edge_ratio": 0.0985,
+          "png_kb": 44.7
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 200.50123726346433,
+          "std_luma": 61.83326779911929,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.3702328966521106,
+          "edge_ratio": 0.10184376516254245,
+          "bottom_edge_ratio": 0.13005822416302765,
+          "bottom_std": 35.04445896858624,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.9504445896858624,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.45056538973614135,
+          "puzzle": 0.6790522875816993,
+          "menu": 0.39114727063664967
+        }
+      },
+      {
+        "file": "puzzle_14.png",
+        "scene": "dialogue",
+        "confidence": 0.951,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 201.3,
+          "std": 62.4,
+          "edge_ratio": 0.1035,
+          "png_kb": 45.8
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 201.26242115477925,
+          "std_luma": 62.08791766049978,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.36496846191169335,
+          "edge_ratio": 0.10613779718583212,
+          "bottom_edge_ratio": 0.12940320232896652,
+          "bottom_std": 35.14119153112094,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.9514119153112094,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4493762103606875,
+          "puzzle": 0.6970458121520213,
+          "menu": 0.37120809126119586
+        }
+      },
+      {
+        "file": "puzzle_15.png",
+        "scene": "dialogue",
+        "confidence": 0.951,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 201.3,
+          "std": 62.4,
+          "edge_ratio": 0.1009,
+          "png_kb": 46.1
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 201.2588791848617,
+          "std_luma": 62.087329619476264,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.36496846191169335,
+          "edge_ratio": 0.10781174187287725,
+          "bottom_edge_ratio": 0.13231441048034934,
+          "bottom_std": 35.14262440295272,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.9514262440295271,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.44937953885257803,
+          "puzzle": 0.6889516763495521,
+          "menu": 0.38525084725248127
+        }
+      },
+      {
+        "file": "puzzle_16.png",
+        "scene": "dialogue",
+        "confidence": 0.946,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 201.2,
+          "std": 62.3,
+          "edge_ratio": 0.0991,
+          "png_kb": 44.8
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 201.16242115477922,
+          "std_luma": 61.95095679488154,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.36523532265890346,
+          "edge_ratio": 0.10584667637069384,
+          "bottom_edge_ratio": 0.12794759825327512,
+          "bottom_std": 34.56683889258942,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.9456683889258942,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4214130961026386,
+          "puzzle": 0.7084418119099491,
+          "menu": 0.3947844045025417
+        }
+      },
+      {
+        "file": "puzzle_17.png",
+        "scene": "dialogue",
+        "confidence": 0.944,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 201.0,
+          "std": 62.4,
+          "edge_ratio": 0.1002,
+          "png_kb": 46.3
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 200.967224648229,
+          "std_luma": 62.04213768975487,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.36618146530810286,
+          "edge_ratio": 0.10650169820475497,
+          "bottom_edge_ratio": 0.11935953420669577,
+          "bottom_std": 34.675827847817146,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.9435559495116503,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4685979484386347,
+          "puzzle": 0.716527172597434,
+          "menu": 0.4091798293391431
+        }
+      },
+      {
+        "file": "puzzle_18.png",
+        "scene": "dialogue",
+        "confidence": 0.828,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 198.9,
+          "std": 61.9,
+          "edge_ratio": 0.0926,
+          "png_kb": 45.8
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 198.9056768558952,
+          "std_luma": 61.51670882861582,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.3677826297913634,
+          "edge_ratio": 0.09771955361475013,
+          "bottom_edge_ratio": 0.09963609898107714,
+          "bottom_std": 32.98457791282865,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.8280262740336722,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4155793088840474,
+          "puzzle": 0.6795449043815057,
+          "menu": 0.3936611897845558
+        }
+      },
+      {
+        "file": "puzzle_19.png",
+        "scene": "dialogue",
+        "confidence": 0.753,
+        "source": "rule",
+        "stats": {
+          "size": [
+            1254,
+            987
+          ],
+          "mean": 198.7,
+          "std": 61.9,
+          "edge_ratio": 0.0898,
+          "png_kb": 45.4
+        },
+        "frame_stats": {
+          "width": 229,
+          "height": 180,
+          "mean_luma": 198.7404415332363,
+          "std_luma": 61.56914827264563,
+          "dark_ratio": 0.06094129063561378,
+          "bright_ratio": 0.3680009704027171,
+          "edge_ratio": 0.09560892770499757,
+          "bottom_edge_ratio": 0.08624454148471616,
+          "bottom_std": 32.14415677712874,
+          "top_saturated_ratio": 0.0,
+          "top_red_ratio": 0.0,
+          "top_green_ratio": 0.0
+        },
+        "heuristic": {
+          "dialogue": 0.7526642751948682,
+          "combat": 0.0,
+          "loading": 0.25
+        },
+        "template": {
+          "combat": 0.4252109053497942,
+          "puzzle": 0.7084203280077463,
+          "menu": 0.3985828189300411
+        }
+      }
+    ]
+  },
+  "capture_compare": {
+    "printwindow": {
+      "png": true,
+      "meta": {
+        "mode": "printwindow",
+        "fallback": false
+      },
+      "p50_ms": 28.2,
+      "stats": {
+        "size": [
+          1254,
+          987
+        ],
+        "mean": 25.2,
+        "std": 21.5,
+        "edge_ratio": 0.0216,
+        "png_kb": 30.0
+      },
+      "path": "C:\\Users\\hr173\\AppData\\Local\\Temp\\v2cap_printwindow.png"
+    },
+    "imagegrab": {
+      "png": true,
+      "meta": {
+        "mode": "imagegrab",
+        "fallback": false
+      },
+      "p50_ms": 81.6,
+      "stats": {
+        "size": [
+          1254,
+          987
+        ],
+        "mean": 25.5,
+        "std": 21.4,
+        "edge_ratio": 0.0217,
+        "png_kb": 31.8
+      },
+      "path": "C:\\Users\\hr173\\AppData\\Local\\Temp\\v2cap_imagegrab.png"
+    }
+  },
+  "errors": [],
+  "probe_demo": {
+    "available": true,
+    "client_rect": [
+      133,
+      120,
+      1387,
+      1107
+    ]
+  },
+  "probe_2048": {
+    "available": true,
+    "client_rect": [
+      133,
+      120,
+      1387,
+      1107
+    ],
+    "reason": null
+  }
+}
