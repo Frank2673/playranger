@@ -1,0 +1,62 @@
+{
+  "version": "0.1",
+  "targetId": "grid-fixture",
+  "targetKind": "tool-self-test",
+  "engine": "phaser",
+  "sources": [
+    "apps/grid-game/src/scene.ts"
+  ],
+  "publicDir": "public",
+  "buildOutputDir": "dist",
+  "anchorWindowLines": 12,
+  "objects": [
+    {
+      "objectId": "player",
+      "requires": "asset",
+      "kind": "sprite",
+      "anchors": ["this.player = this.add.image"],
+      "assetPath": "public/assets/ranger.svg",
+      "note": "应当接到 ranger.svg；实测确实接到了。"
+    },
+    {
+      "objectId": "chest",
+      "requires": "asset",
+      "kind": "sprite",
+      "anchors": ["of state.chests"],
+      "assetPath": "public/assets/chest.svg",
+      "note": "应当接到 chest.svg；实测确实接到了。"
+    },
+    {
+      "objectId": "exit",
+      "requires": "asset",
+      "kind": "sprite",
+      "anchors": ["state.exitPosition"],
+      "note": "出口：契约要求美术。实际是 fillRoundedRect 画的方块 —— 这是本仓库里真实的 C8 根因 #1。"
+    },
+    {
+      "objectId": "key",
+      "requires": "asset",
+      "kind": "sprite",
+      "anchors": ["state.keyPosition"],
+      "note": "钥匙：契约要求美术。实际是 strokeCircle + lineBetween 画的线条。"
+    },
+    {
+      "objectId": "wall",
+      "requires": "asset",
+      "kind": "sprite",
+      "anchors": ["state.walls.some"],
+      "note": "墙：契约要求美术。实际是两次 fillRoundedRect + 一次 strokeRect。"
+    },
+    {
+      "objectId": "tile",
+      "requires": "primitive-by-design",
+      "anchors": ["(x + y) % 2"],
+      "note": "棋盘格底纹是设计意图，不是缺美术。契约这么写，门就是绿的 —— 工具不裁决美术风格。"
+    }
+  ],
+  "grounding": {
+    "nameLevelIds": ["chest"],
+    "screenLevel": false,
+    "engineLevel": false
+  }
+}

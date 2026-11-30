@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "taskId": "visual-1795982786442",
+  "target": "grid-lab-browser:008df2cd-bd3c-4666-90fc-33fa5c175b04",
+  "startedAt": "2026-11-29T20:06:30.399Z",
+  "endedAt": "2026-11-29T20:06:31.672Z",
+  "elapsedMs": 1273,
+  "status": "INCONCLUSIVE",
+  "reason": "BLOCKED_ROUTE: visual fixture reports an obstructed route; no input dispatched",
+  "actions": 0,
+  "modelCalls": 0,
+  "provider": {
+    "mode": "baseline",
+    "model": "grid-lab-rule-baseline"
+  },
+  "checks": [
+    {
+      "id": "initial-coins",
+      "status": "pass",
+      "frameIds": [
+        "frame-000001"
+      ],
+      "detail": "visible initial coins=0 and hasKey=false"
+    },
+    {
+      "id": "key-at-zero-coins",
+      "status": "not-reached",
+      "frameIds": [],
+      "detail": "no visible false -> true key acquisition while coins remained 0"
+    },
+    {
+      "id": "first-reward",
+      "status": "not-reached",
+      "frameIds": [],
+      "detail": "first reward cannot be evaluated without key preconditions"
+    },
+    {
+      "id": "repeat-reward",
+      "status": "not-reached",
+      "frameIds": [],
+      "detail": "second reward cannot be evaluated without a passing first reward"
+    }
+  ],
+  "anomalies": [],
+  "branches": {
+    "branches": [
+      {
+        "id": "blocked-route:no-key:coins-0",
+        "visits": 1,
+        "outcome": "skipped",
+        "frameIds": [
+          "frame-000001"
+        ]
+      }
+    ]
+  },
+  "evidence": {},
+  "metrics": {
+    "perceptionHz": 0.7855459544383347,
+    "p95ActionLatencyMs": 0,
+    "loopProbability": 0,
+    "anomalyRecall": null
+  },
+  "limitations": [
+    "Observation is screenshot-only; no DOM, accessibility tree, storage, canvas objects, page scripts, game API, memory, SDK, or structured bridge is read.",
+    "OCR and scene recognition are calibrated for the local Grid Lab fixture at 1440x1050 and DPR 1; other games require a new visual profile.",
+    "Physical gamepad, native Windows execution, real VLA inference/training, and VM orchestration are not verified by this run."
+  ]
+}

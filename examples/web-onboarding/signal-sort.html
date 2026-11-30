@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Sort</title>
+<style>
+  :root { color-scheme: light; --ink:#15282e; --paper:#f0f7f4; --blue:#1b4c78; --red:#9a392a; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px 16px; color:var(--ink); background:var(--paper); font:1rem/1.5 Georgia, serif; }
+  main { max-width:520px; margin:auto; }
+  header { border-bottom:2px solid var(--ink); margin-bottom:16px; }
+  h1 { margin:0; font-size:2rem; }
+  output { display:block; min-height:3rem; }
+  dl { display:flex; justify-content:space-between; }
+  dd { margin:0; font-size:1.3rem; font-weight:bold; }
+  .controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  button { min-height:44px; padding:8px; border:1px solid var(--ink); border-radius:4px; font:inherit; background:#fff; color:var(--ink); }
+  button[aria-pressed=true] { outline:3px solid var(--ink); outline-offset:2px; }
+  #blue { background:var(--blue); color:white; }
+  #red { background:var(--red); color:white; }
+  body.visual-mode { width:1440px; height:1050px; padding:0; overflow:hidden; background:#f0f7f4; }
+  body.visual-mode > main { display:none; }
+  #visual { position:relative; width:1440px; height:1050px; overflow:hidden; background:#f0f7f4; color:#15282e; font-family:Georgia,serif; }
+  #visual-title { position:absolute; left:120px; top:48px; margin:0; font-size:44px; line-height:1; }
+  #visual-swatch { position:absolute; left:120px; top:180px; width:360px; height:260px; padding:8px; background:#15282e; }
+  #visual-signal { width:344px; height:244px; background:#1b4c78; }
+  .visual-panel { position:absolute; height:170px; background:#fff; border:2px solid #d7e2dd; }
+  #visual-round { left:680px; top:160px; width:180px; }
+  #visual-score { left:980px; top:160px; width:180px; }
+  .visual-label { position:absolute; top:174px; width:180px; margin:0; text-align:center; font:700 20px/1.2 Georgia,serif; }
+  #visual-round-label { left:680px; }
+  #visual-score-label { left:980px; }
+  .pixel-digits { position:absolute; width:180px; height:110px; }
+  #visual-round-digits { left:730px; top:210px; }
+  #visual-score-digits { left:1030px; top:210px; }
+  .pixel { position:absolute; width:10px; height:10px; background:#15282e; }
+  #visual-status { position:absolute; left:720px; top:430px; width:240px; height:70px; background:#c99432; }
+  #visual-status-label { position:absolute; left:680px; top:510px; width:320px; margin:0; text-align:center; font-size:18px; }
+  .visual-lamp { position:absolute; top:600px; width:50px; height:50px; background:#d7e2dd; }
+  #visual-blue-lamp { left:235px; }
+  #visual-red-lamp { left:595px; }
+  .visual-control { position:absolute; top:680px; width:280px; height:80px; border:2px solid #15282e; border-radius:4px; background:#fff; color:#15282e; font:700 24px/1 Georgia,serif; }
+  #visual-blue { left:220px; }
+  #visual-red { left:580px; }
+  #visual-submit { left:940px; }
+  #visual-blue[aria-pressed=true] { background:#1b4c78; color:#fff; }
+  #visual-red[aria-pressed=true] { background:#9a392a; color:#fff; }
+  #visual-tick-panel { position:absolute; left:80px; top:480px; width:220px; height:120px; background:#fff; border:2px solid #d7e2dd; }
+  #visual-tick-label { position:absolute; left:80px; top:494px; width:220px; margin:0; text-align:center; font-size:18px; }
+  #visual-tick-digits { left:120px; top:520px; }
+  #visual-restart { left:580px; top:820px; }
+</style>
+<div id="visual" hidden>
+  <h1 id="visual-title">Signal Sort</h1>
+  <div id="visual-swatch"><div id="visual-signal" data-value="blue"></div></div>
+  <div id="visual-round" class="visual-panel" data-value="1"></div>
+  <div id="visual-score" class="visual-panel" data-value="0"></div>
+  <p id="visual-round-label" class="visual-label">Round</p>
+  <p id="visual-score-label" class="visual-label">Score</p>
+  <div id="visual-round-digits" class="pixel-digits"></div>
+  <div id="visual-score-digits" class="pixel-digits"></div>
+  <div id="visual-status" data-resolved="false" data-terminal="false"></div>
+  <p id="visual-status-label">Choose the matching signal</p>
+  <div id="visual-blue-lamp" class="visual-lamp"></div>
+  <div id="visual-red-lamp" class="visual-lamp"></div>
+  <div id="visual-tick-panel"></div>
+  <p id="visual-tick-label">Action tick</p>
+  <div id="visual-tick-digits" class="pixel-digits"></div>
+  <button id="visual-blue" class="visual-control" type="button" aria-pressed="false">Select blue</button>
+  <button id="visual-red" class="visual-control" type="button" aria-pressed="false">Select red</button>
+  <button id="visual-submit" class="visual-control" type="button">Submit</button>
+  <button id="visual-restart" class="visual-control" type="button">Restart</button>
+</div>
+<main>
+  <header><h1>Signal Sort</h1><p>Round signal: <strong>Blue</strong></p></header>
+  <dl><dt>Round score</dt><dd id="score">0</dd></dl>
+  <output id="status" aria-live="polite"></output>
+  <div class="controls">
+    <button id="blue" type="button" aria-pressed="false">Select blue</button>
+    <button id="red" type="button" aria-pressed="false">Select red</button>
+    <button id="submit" type="button">Submit</button>
+    <button id="restart" type="button">Restart round</button>
+  </div>
+</main>
+<script>
+  "use strict";
+  const visualMode = new URLSearchParams(window.location.search).get("visual") === "1";
+  if (visualMode) {
+    const query = new URLSearchParams(window.location.search);
+    const parsedSeed = Number(query.get("seed"));
+    const seed = Number.isSafeInteger(parsedSeed) && parsedSeed >= 1 && parsedSeed <= 9999 ? parsedSeed : 7;
+    const repeatedReward = query.get("scenario") === ["duplicate", "submit"].join("-");
+    const glyphs = {
+      "0": ["01110","10001","10011","10101","11001","10001","01110"],
+      "1": ["00100","01100","00100","00100","00100","00100","01110"],
+      "2": ["01110","10001","00001","00010","00100","01000","11111"],
+      "3": ["11110","00001","00001","01110","00001","00001","11110"],
+      "4": ["00010","00110","01010","10010","11111","00010","00010"],
+      "5": ["11111","10000","10000","11110","00001","00001","11110"],
+      "6": ["01110","10000","10000","11110","10001","10001","01110"],
+      "7": ["11111","00001","00010","00100","01000","01000","01000"],
+      "8": ["01110","10001","10001","01110","10001","10001","01110"],
+      "9": ["01110","10001","10001","01111","00001","00001","01110"],
+    };
+    let state = seed >>> 0;
+    const random = () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let value = state;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+    const sequence = Array.from({ length: 3 }, () => random() < .5 ? "blue" : "red");
+    let round = 1;
+    let tick = 0;
+    let choice = "";
+    let score = 0;
+    let resolved = false;
+    let terminal = false;
+    const element = id => document.getElementById(id);
+
+    function drawDigits(id, value) {
+      const target = element(id);
+      target.replaceChildren();
+      [...String(value)].forEach((char, index) => {
+        const glyph = glyphs[char];
+        if (!glyph) return;
+        glyph.forEach((row, gy) => [...row].forEach((bit, gx) => {
+          if (bit !== "1") return;
+          const pixel = document.createElement("span");
+          pixel.className = "pixel";
+          pixel.style.left = `${index * 70 + gx * 10}px`;
+          pixel.style.top = `${gy * 10}px`;
+          target.append(pixel);
+        }));
+      });
+    }
+
+    function render() {
+      const signal = sequence[round - 1];
+      element("visual").hidden = false;
+      document.body.classList.add("visual-mode");
+      element("visual-signal").dataset.value = signal;
+      element("visual-signal").style.background = signal === "blue" ? "#1b4c78" : "#9a392a";
+      element("visual-round").dataset.value = String(round);
+      element("visual-score").dataset.value = String(score);
+      element("visual-status").dataset.resolved = String(resolved);
+      element("visual-status").dataset.terminal = String(terminal);
+      element("visual-status").style.background = resolved ? "#2c7a4b" : "#c99432";
+      element("visual-status-label").textContent = terminal ? "Run complete" : resolved ? "Signal matched" : "Choose the matching signal";
+      element("visual-blue-lamp").style.background = choice === "blue" ? "#1b4c78" : "#d7e2dd";
+      element("visual-red-lamp").style.background = choice === "red" ? "#9a392a" : "#d7e2dd";
+      element("visual-blue").setAttribute("aria-pressed", String(choice === "blue"));
+      element("visual-red").setAttribute("aria-pressed", String(choice === "red"));
+      drawDigits("visual-round-digits", round);
+      drawDigits("visual-score-digits", score);
+      drawDigits("visual-tick-digits", tick);
+    }
+
+    function select(value) {
+      if (terminal) return;
+      choice = value;
+      tick++;
+      render();
+    }
+
+    function submit() {
+      if (terminal) return;
+      tick++;
+      const signal = sequence[round - 1];
+      if (choice === signal && !resolved) {
+        score++;
+        resolved = true;
+      } else if (choice === signal && resolved) {
+        if (round < 3) {
+          if (repeatedReward) score++;
+          round++;
+          choice = "";
+          resolved = false;
+        } else {
+          if (repeatedReward) score++;
+          terminal = true;
+        }
+      }
+      render();
+    }
+
+    element("visual-blue").addEventListener("click", () => select("blue"));
+    element("visual-red").addEventListener("click", () => select("red"));
+    element("visual-submit").addEventListener("click", submit);
+    element("visual-restart").addEventListener("click", () => {
+      round = 1; tick = 0; choice = ""; score = 0; resolved = false; terminal = false; render();
+    });
+    render();
+  } else {
+    // Only this demo template uses build markers. The generated HTML is self-contained.
+    const buildId = "__STARTER_BUILD_ID__";
+    const fixed = "__STARTER_FIXED__" === "yes";
+    const paths = new Set(["match-signal", "repeat-submit", "restart-round"]);
+    const actions = ["select-blue", "select-red", "submit", "restart"];
+    let pathId = "match-signal";
+    let tick = 0;
+    let choice = "";
+    let score = 0;
+    let resolved = false;
+
+    function render() {
+      document.getElementById("score").textContent = String(score);
+      document.getElementById("status").textContent = resolved ? "Blue matched"
+        : choice ? `Selected ${choice}` : "No signal selected";
+      document.getElementById("blue").setAttribute("aria-pressed", String(choice === "blue"));
+      document.getElementById("red").setAttribute("aria-pressed", String(choice === "red"));
+    }
+
+    function observe() {
+      return {
+        version: "pilot-0.1", projectId: "signal-sort", buildId, observationId: `step-${tick}`,
+        checkpointId: pathId, paused: true, rng: { kind: "not_applicable", seed: null }, terminal: false,
+        facts: { score, resolved, choice },
+        legalActions: actions.map(id => ({ id, label: id })),
+      };
+    }
+
+    function act({ actionId, expectedObservationId }) {
+      if (!actions.includes(actionId) || expectedObservationId !== observe().observationId) throw new Error("Invalid action");
+      if (actionId === "restart") { choice = ""; score = 0; resolved = false; }
+      if (actionId === "select-blue" || actionId === "select-red") choice = actionId.slice(7);
+      if (actionId === "submit" && choice === "blue" && (!fixed || !resolved)) {
+        score++;
+        resolved = true;
+      }
+      tick++;
+      render();
+      return observe();
+    }
+
+    window.__playrangerPilot = Object.freeze({
+      observe,
+      act,
+      reset(id) {
+        if (!paths.has(id)) throw new Error("Invalid path");
+        pathId = id;
+        tick = 0;
+        choice = "";
+        score = 0;
+        resolved = false;
+        render();
+        return observe();
+      },
+    });
+
+    for (const [button, actionId] of [["blue","select-blue"], ["red","select-red"], ["submit","submit"], ["restart","restart"]]) {
+      document.getElementById(button).addEventListener("click", () => act({ actionId, expectedObservationId: observe().observationId }));
+    }
+    render();
+  }
+</script>
+</html>

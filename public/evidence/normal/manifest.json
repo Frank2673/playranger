@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0",
+  "files": [
+    {
+      "path": "actions.jsonl",
+      "bytes": 2877,
+      "sha256": "2f75f5af5b7b48409a2b199d4f071f4fc796ed1352ef9fd7607cc5ff497d0a81"
+    },
+    {
+      "path": "frames/frame-000001.png",
+      "bytes": 62005,
+      "sha256": "c77e84a7fe4377f903ec85e7d1d321a1022e2ec8f4d28a1122c1569900e12b4a"
+    },
+    {
+      "path": "frames/frame-000002.png",
+      "bytes": 64106,
+      "sha256": "bcf8a2222671e3f346b215c0349e907450a2e57b4507dee88d9d73225c2ef965"
+    },
+    {
+      "path": "frames/frame-000003.png",
+      "bytes": 71155,
+      "sha256": "efa9950fa09841550071ee72b3d8b1ca3f89caf913e12c7c1ff67cbc921f89ea"
+    },
+    {
+      "path": "frames/frame-000004.png",
+      "bytes": 76665,
+      "sha256": "abe23630e81ff65dc39d7e8f0a9b5b0f6e05dba06af7569204a4360e24d84fd0"
+    },
+    {
+      "path": "frames/frame-000005.png",
+      "bytes": 81513,
+      "sha256": "1b767967e57ac32083a232103419af293bc8eb49ba63338f6a8e3f1d9a0cc7bc"
+    },
+    {
+      "path": "frames/frame-000006.png",
+      "bytes": 85470,
+      "sha256": "483185cfe6bbd92c37010fdce51d00bffa6bfbe48e5b109f60da24ed51114acc"
+    },
+    {
+      "path": "frames/frame-000007.png",
+      "bytes": 85083,
+      "sha256": "30e41ebb8a0bd5de0960f2e88b154fc72ea31844255244931d885e7d68e516e8"
+    },
+    {
+      "path": "frames/frame-000008.png",
+      "bytes": 84939,
+      "sha256": "eb01fd135b4e25813665ffbf937afe62bcfcc8c214a1bad23839d2e3fff0c5f7"
+    },
+    {
+      "path": "frames/frame-000009.png",
+      "bytes": 82847,
+      "sha256": "d61bd1c7f29fb456450832a8edf787abbd9eb86caeddb54938c9a3656c0d88f8"
+    },
+    {
+      "path": "frames/frame-000010.png",
+      "bytes": 82760,
+      "sha256": "b7d6e436b9835d426656ed88f9ae5958df6aa7d897ade6d01e83ea7811caf08e"
+    },
+    {
+      "path": "frames/frame-000011.png",
+      "bytes": 81411,
+      "sha256": "eeab2b85a08d78cea7c6a0f2205f70a7002b0ca4f86da95ba2b5a67b47755a24"
+    },
+    {
+      "path": "report.json",
+      "bytes": 2693,
+      "sha256": "d8b44895e4fa6b1eea0fa725687ac7457ad038d18cb5d396099831db259ac55e"
+    },
+    {
+      "path": "report.md",
+      "bytes": 1907,
+      "sha256": "09f78cdd706c933d275f94871e246d6152b8546da8f649192db9586199886718"
+    }
+  ],
+  "frames": [
+    {
+      "path": "frames/frame-000001.png",
+      "frameId": "frame-000001",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982757371,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "c77e84a7fe4377f903ec85e7d1d321a1022e2ec8f4d28a1122c1569900e12b4a"
+    },
+    {
+      "path": "frames/frame-000002.png",
+      "frameId": "frame-000002",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982758117,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "bcf8a2222671e3f346b215c0349e907450a2e57b4507dee88d9d73225c2ef965"
+    },
+    {
+      "path": "frames/frame-000003.png",
+      "frameId": "frame-000003",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982758675,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "efa9950fa09841550071ee72b3d8b1ca3f89caf913e12c7c1ff67cbc921f89ea"
+    },
+    {
+      "path": "frames/frame-000004.png",
+      "frameId": "frame-000004",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982759197,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "abe23630e81ff65dc39d7e8f0a9b5b0f6e05dba06af7569204a4360e24d84fd0"
+    },
+    {
+      "path": "frames/frame-000005.png",
+      "frameId": "frame-000005",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982759601,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "1b767967e57ac32083a232103419af293bc8eb49ba63338f6a8e3f1d9a0cc7bc"
+    },
+    {
+      "path": "frames/frame-000006.png",
+      "frameId": "frame-000006",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982760087,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "483185cfe6bbd92c37010fdce51d00bffa6bfbe48e5b109f60da24ed51114acc"
+    },
+    {
+      "path": "frames/frame-000007.png",
+      "frameId": "frame-000007",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982760501,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "30e41ebb8a0bd5de0960f2e88b154fc72ea31844255244931d885e7d68e516e8"
+    },
+    {
+      "path": "frames/frame-000008.png",
+      "frameId": "frame-000008",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982760937,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "eb01fd135b4e25813665ffbf937afe62bcfcc8c214a1bad23839d2e3fff0c5f7"
+    },
+    {
+      "path": "frames/frame-000009.png",
+      "frameId": "frame-000009",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982761501,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "d61bd1c7f29fb456450832a8edf787abbd9eb86caeddb54938c9a3656c0d88f8"
+    },
+    {
+      "path": "frames/frame-000010.png",
+      "frameId": "frame-000010",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982762005,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "b7d6e436b9835d426656ed88f9ae5958df6aa7d897ade6d01e83ea7811caf08e"
+    },
+    {
+      "path": "frames/frame-000011.png",
+      "frameId": "frame-000011",
+      "binding": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+      "capturedAtMs": 1795982762389,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "eeab2b85a08d78cea7c6a0f2205f70a7002b0ca4f86da95ba2b5a67b47755a24"
+    }
+  ],
+  "actionCount": 10,
+  "frameCount": 11,
+  "framesTruncated": false,
+  "droppedFrameCount": 0,
+  "droppedFrames": []
+}

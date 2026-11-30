@@ -1,0 +1,410 @@
+{
+  "checkedAt": "2026-11-29T16:37:42.404Z",
+  "authenticated": true,
+  "network": [
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/images",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/repo/files",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/studios/Ash2673/playranger-agent",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/p__studioDetail__index.chunk.css",
+      "status": 200,
+      "contentType": "text/css"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/p__studioDetail__index.async.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/p__studioDetail__Detail__index.chunk.css",
+      "status": 200,
+      "contentType": "text/css"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/p__studioDetail__Detail__index.async.js",
+      "status": 200,
+      "contentType": "application/javascript"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/images",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/status",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/comments/summary",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/models",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/datasets",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/collections/relationship",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/token",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/quickstart",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/free_instance",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/sdk-version/gradio",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/webembed",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/images",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/fork_studios",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/envs",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/deploy/check-changed",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/commit/check-changed",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/assets/console-EQb_EaVD.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/assets/style-BAO2xpGY.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/assets/style-1Dsv0Iru.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/assets/console-DIK6DhVQ.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/api/agent/capabilities",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/api/agent/visual-inputs",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://log.mmstat.com/v.gif",
+      "status": 200,
+      "contentType": "image/gif"
+    },
+    {
+      "url": "https://www.google-analytics.com/g/collect",
+      "status": 204,
+      "contentType": "text/plain"
+    },
+    {
+      "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/",
+      "status": 200,
+      "contentType": "text/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://analysis.chatglm.cn/bdms/p.gif",
+      "status": 200,
+      "contentType": "image/gif"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/api/agent/sessions",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/status",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/api/agent/sessions",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/api/agent/sessions",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/api/agent/sessions",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/demo.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/assets/demo-console.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/playranger-demo.mp4",
+      "status": 200,
+      "contentType": "video/mp4"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/assets/demo-companion.png",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/status",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/Ash2673/playranger-agent/status",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "url": "https://ash2673-playranger-agent.ms.show/playranger-demo.mp4",
+      "status": 200,
+      "contentType": "video/mp4"
+    }
+  ],
+  "console": [
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/?random=1795970279924&cv=11&fst=1795970279924&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/?random=1795970279924&cv=11&fst=1795970279924&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/?random=1795970279924&cv=11&fst=1795970279924&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/?random=1795970279924&cv=11&fst=1795970279924&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://www.google.com/rmkt/collect/16672271323/?random=1795970279924&cv=11&fst=1795970279924&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://www.google.com/rmkt/collect/16672271323/?random=1795970279924&cv=11&fst=1795970279924&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://www.google.com/rmkt/collect/16672271323/?random=1795970279924&cv=11&fst=1795970279924&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://www.google.com/rmkt/collect/16672271323/?random=1795970279924&cv=11&fst=1795970279924&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=548103085.1795965040&dt=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&tid=AW-16672271323&en=page_view&dl=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&scrsrc=www.googletagmanager.com&rnd=1824357232.1795970280&navt=r&npa=0&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&tft=1795970279933&tfd=2591&tids=AW-16672271323&fmt=8."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=548103085.1795965040&dt=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&tid=AW-16672271323&en=page_view&dl=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&scrsrc=www.googletagmanager.com&rnd=1824357232.1795970280&navt=r&npa=0&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&tft=1795970279933&tfd=2591&tids=AW-16672271323&fmt=8."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=548103085.1795965040&dt=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&tid=AW-16672271323&en=page_view&dl=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&scrsrc=www.googletagmanager.com&rnd=1824357232.1795970280&navt=r&npa=0&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&tft=1795970279933&tfd=2591&tids=AW-16672271323&fmt=8."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=548103085.1795965040&dt=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&tid=AW-16672271323&en=page_view&dl=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&scrsrc=www.googletagmanager.com&rnd=1824357232.1795970280&navt=r&npa=0&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&tft=1795970279933&tfd=2591&tids=AW-16672271323&fmt=8."
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'ambient-light-sensor'."
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'battery'."
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'document-domain'."
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'layout-animations'."
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'legacy-image-formats'."
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'oversized-images'."
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'vr'."
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'wake-lock'."
+    },
+    {
+      "type": "warning",
+      "text": "Allow attribute will take precedence over 'allowfullscreen'."
+    },
+    {
+      "type": "warning",
+      "text": "Tracking Prevention blocked access to storage for https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/?random=1795970279924&cv=11&fst=1795970279924&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938468~119860443~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1600&u_h=1000&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2FAsh2673%2Fplayranger-agent%3Fmode%3Dfull&rcb=9&frm=0&tiba=playranger-agent%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=548103085.1795965040&uaa=x86&uab=64&uafvl=Chromium%3B158.0.8127.89%7CNot.A%252FBrand%3B24.0.0.0%7CMicrosoft%2520Edge%3B158.0.4370.45&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4."
+    },
+    {
+      "type": "error",
+      "text": "Permissions policy violation: unload is not allowed in this document."
+    }
+  ],
+  "pageErrors": [],
+  "top": {
+    "url": "https://www.modelscope.cn/studios/Ash2673/playranger-agent",
+    "title": "PlayRanger AI Game Testing Agent · 创空间",
+    "frames": [
+      {
+        "url": "https://www.modelscope.cn/studios/Ash2673/playranger-agent",
+        "name": ""
+      },
+      {
+        "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html",
+        "name": ""
+      },
+      {
+        "url": "https://ash2673-playranger-agent.ms.show/",
+        "name": ""
+      }
+    ],
+    "iframes": [
+      {
+        "src": "https://ash2673-playranger-agent.ms.show/",
+        "title": "iframe"
+      },
+      {
+        "src": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html",
+        "title": null
+      }
+    ]
+  },
+  "app": {
+    "url": "https://ash2673-playranger-agent.ms.show/",
+    "title": "PlayRaanger · 任务控制台",
+    "bodyText": "PlayRaanger\nLOCAL CONTROL\n播放演示视频\n大白 3D\n夹具工作台\n工具 / 本地执行\n任务控制台\n文本模型未配置\n被测对象\nGrid Lab · 测试夹具\nMaze · 同契约测试夹具\n构建\n预置奖励缺陷\n正常对照\n路径受阻\n决策来源\n规则基线 · 非 AI\n真实模型 · 服务端配置\n启动任务\n运行队列\n尚无运行任务\n实时执行记录\n取消任务\n查看测试报告\n下载已校验证据\n测试过程与问题定位\n实际画面审查\nVLM 未配置\n本地截图包\n未选择\n用户契约文件\n审查画面\n被测对象：工具自有夹具；不控制 Regex Realm\n真实模型未验证 · 不自动改源码 · 静态构建无任务 API",
+    "links": [
+      {
+        "text": "播放演示视频",
+        "href": "/demo.html"
+      },
+      {
+        "text": "大白 3D",
+        "href": "/companion.html"
+      },
+      {
+        "text": "夹具工作台",
+        "href": "/index.html"
+      }
+    ]
+  },
+  "demo": {
+    "url": "https://ash2673-playranger-agent.ms.show/demo.html",
+    "title": "PlayRanger · 比赛演示",
+    "videoCount": 1,
+    "bodyText": "PlayRanger\n任务控制台\n大白 3D 桌宠\n\nAI+∞ DEVELOPER CREATION CONTEST · STUDIO\n\n真实录屏：从试玩到缺陷证据\n\n这段 18.8 秒视频记录了 PlayRanger 的任务控制台与真实会话事件，以及由会话状态驱动的 3D 大白。视频为原始录屏剪辑，无配音、无模拟模型结果。\n\n18.80 秒\n1280×720 · 25fps · H.264\n真实运行录屏\nSHA-256：2cc0793b…e38379\n控制台证据\n真实会话完成 4 个动作并确认 1 条奖励违规，提供结构化状态、事件记录、报告与证据下载。\n会话驱动的大白 3D\n3D 场景正常初始化，无 fallback 遮罩；桌宠状态来自最新真实会话，而不是预设表演。\n体验说明：模型未配置时服务明确返回 503 与 mockFallback:false，不使用假 AI 回退。自动试玩测试的是工具自有 Grid Lab 夹具，不声称控制外部游戏。",
+    "video": {
+      "currentSrc": "https://ash2673-playranger-agent.ms.show/playranger-demo.mp4",
+      "duration": 18.8,
+      "videoWidth": 1280,
+      "videoHeight": 720,
+      "readyState": 4,
+      "networkState": 1,
+      "error": null
+    },
+    "playback": {
+      "paused": false,
+      "currentTime": 1.2034,
+      "ended": false
+    }
+  },
+  "mp4": {
+    "status": 200,
+    "contentType": "video/mp4",
+    "contentLength": "1302495",
+    "byteLength": 1302495,
+    "sha256Hex": "2cc0793b2cb5b1b66b13838bb91f0c875eff4ca986247c7b1ab9249188e38379"
+  }
+}

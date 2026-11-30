@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "phase": "first-real-interactions",
+  "startedAt": "2026-11-29T16:31:19.950Z",
+  "browser": {
+    "type": "chromium",
+    "version": "159.0.8154.6",
+    "headless": true,
+    "executablePath": "C:/Users/hr173/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe"
+  },
+  "driver": "research Playwright script; not PlayRanger automatic play",
+  "targets": [
+    {
+      "id": "sentinel",
+      "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+      "click": "#btnLogic",
+      "startedAt": "2026-11-29T16:31:20.182Z",
+      "console": [
+        {
+          "type": "log",
+          "text": "Mon Nov 30 2026 00:31:21 GMT+0800 (中国标准时间)"
+        },
+        {
+          "type": "debug",
+          "text": "Error"
+        },
+        {
+          "type": "clear",
+          "text": "{iter: undefined}"
+        },
+        {
+          "type": "endGroup",
+          "text": "Array Iterator"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'ambient-light-sensor'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'battery'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'document-domain'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'layout-animations'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'legacy-image-formats'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'oversized-images'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'vr'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'wake-lock'."
+        },
+        {
+          "type": "warning",
+          "text": "Allow attribute will take precedence over 'allowfullscreen'."
+        },
+        {
+          "type": "endGroup",
+          "text": "Error"
+        },
+        {
+          "type": "endGroup",
+          "text": "Error"
+        },
+        {
+          "type": "error",
+          "text": "Permissions policy violation: unload is not allowed in this document."
+        },
+        {
+          "type": "log",
+          "text": "Mon Nov 30 2026 00:31:33 GMT+0800 (中国标准时间)"
+        },
+        {
+          "type": "endGroup",
+          "text": "Error"
+        },
+        {
+          "type": "endGroup",
+          "text": "Error"
+        }
+      ],
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html?t=1795969892862&__theme=light&backend_url=/",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "httpErrors": [
+        {
+          "url": "https://www.modelscope.cn/api/v1/users/login/info",
+          "status": 401
+        }
+      ],
+      "actions": [],
+      "navigationStatus": 200,
+      "finalUrl": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+      "error": {
+        "name": "Error",
+        "message": "GAME_FRAME_NOT_FOUND"
+      },
+      "finishedAt": "2026-11-29T16:31:34.797Z"
+    },
+    {
+      "id": "star-ataxx",
+      "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+      "click": "#ovBtn",
+      "startedAt": "2026-11-29T16:31:35.018Z",
+      "console": [
+        {
+          "type": "log",
+          "text": "Mon Nov 30 2026 00:32:04 GMT+0800 (中国标准时间)"
+        },
+        {
+          "type": "debug",
+          "text": "Error"
+        },
+        {
+          "type": "clear",
+          "text": "{iter: undefined}"
+        },
+        {
+          "type": "endGroup",
+          "text": "Array Iterator"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'ambient-light-sensor'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'battery'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'document-domain'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'layout-animations'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'legacy-image-formats'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'oversized-images'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'vr'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'wake-lock'."
+        },
+        {
+          "type": "warning",
+          "text": "Allow attribute will take precedence over 'allowfullscreen'."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+        }
+      ],
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://log.mmstat.com/v.gif?logtype=1&title=ai-game-five%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&pre=&scr=1280x720&_p_url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fstar-ataxx.html&spm-cnt=0.0.0.0.329d7487DFMJWB&aplus&sidx=aplusSidex&p=1&o=win10&b=chrome159&s=1280x720&w=webkit&ism=pc&cache=b5dacdf&lver=8.15.25&jsver=aplus_std&pver=0.7.12&tag=0&stag=-2&lstag=-1&_slog=0",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://www.google.com/rmkt/collect/16672271323/?random=1795969934482&cv=11&fst=1795969934482&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~117227715~119381662~120213116~120385423~120469145~120469153~121246026~121246034&u_w=1280&u_h=720&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fstar-ataxx.html&rcb=14&frm=0&tiba=%E5%88%9B%E7%A9%BA%E9%97%B4%E8%AF%A6%E6%83%85%E9%A1%B5%20%C2%B7%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=956815086.1795969934&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+          "error": "net::ERR_CONNECTION_RESET"
+        },
+        {
+          "url": "https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=1&auid=956815086.1795969934&dt=%E5%88%9B%E7%A9%BA%E9%97%B4%E8%AF%A6%E6%83%85%E9%A1%B5%20%C2%B7%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&tid=AW-16672271323&en=page_view&dl=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fstar-ataxx.html&scrsrc=www.googletagmanager.com&rnd=537078763.1795969934&navt=n&npa=0&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~117227715~119381662~120213116~120385423~120469145~120469153~121246026~121246034&tft=1795969934501&tfd=39474&tids=AW-16672271323&fmt=8",
+          "error": "net::ERR_CONNECTION_RESET"
+        },
+        {
+          "url": "https://www.google.com/rmkt/collect/16672271323/?random=1795969934482&cv=11&fst=1795969934482&fmt=3&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938468~117227715~119381662~120213116~120385423~120469145~120469153~121246026~121246034&u_w=1280&u_h=720&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fstar-ataxx.html&rcb=14&frm=0&tiba=%E5%88%9B%E7%A9%BA%E9%97%B4%E8%AF%A6%E6%83%85%E9%A1%B5%20%C2%B7%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=956815086.1795969934&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+          "error": "net::ERR_CONNECTION_RESET"
+        },
+        {
+          "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html?t=1795969946070&__theme=light&backend_url=/",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "httpErrors": [
+        {
+          "url": "https://www.modelscope.cn/api/v1/users/login/info",
+          "status": 401
+        }
+      ],
+      "actions": [],
+      "navigationStatus": 200,
+      "finalUrl": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fstar-ataxx.html",
+      "error": {
+        "name": "Error",
+        "message": "GAME_FRAME_NOT_FOUND"
+      },
+      "finishedAt": "2026-11-29T16:32:28.028Z"
+    },
+    {
+      "id": "shadow-lantern",
+      "url": "https://guanggan-yanling.ms.show/",
+      "click": "#btn-start",
+      "startedAt": "2026-11-29T16:32:28.217Z",
+      "console": [
+        {
+          "type": "log",
+          "text": "Mon Nov 30 2026 00:32:56 GMT+0800 (中国标准时间)"
+        },
+        {
+          "type": "debug",
+          "text": "Error"
+        },
+        {
+          "type": "clear",
+          "text": "{iter: undefined}"
+        },
+        {
+          "type": "endGroup",
+          "text": "Array Iterator"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "type": "endGroup",
+          "text": "Error"
+        },
+        {
+          "type": "endGroup",
+          "text": "Error"
+        },
+        {
+          "type": "error",
+          "text": "Permissions policy violation: unload is not allowed in this document."
+        },
+        {
+          "type": "log",
+          "text": "Mon Nov 30 2026 00:33:02 GMT+0800 (中国标准时间)"
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'ambient-light-sensor'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'battery'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'document-domain'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'layout-animations'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'legacy-image-formats'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'oversized-images'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'vr'."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'wake-lock'."
+        },
+        {
+          "type": "warning",
+          "text": "Allow attribute will take precedence over 'allowfullscreen'."
+        }
+      ],
+      "pageErrors": [],
+      "requestFailures": [],
+      "httpErrors": [
+        {
+          "url": "https://www.modelscope.cn/api/v1/users/login/info",
+          "status": 401
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "action": "capture-before",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/shadow-lantern-03-before.png",
+          "state": {
+            "url": "https://guanggan-yanling.ms.show/?t=1795969981873&__theme=light&backend_url=/",
+            "title": "影灯谜 · 民国雨夜灯会推理",
+            "readyState": "interactive",
+            "bodyText": "影灯谜\n\n民国廿三年 · 上元雨夜\n\n设置\n\n上元灯会 · 雨夜失窃\n\n影灯谜\n\n上元夜，雨打灯棚。走马灯「影中缘」骤然失踪，灯铺上下乱作一团。守夜人，你提灯查案，唯一的证人是灯灵阿影：她受咒所缚，谎话与真话纠缠，等你一一拆穿。\n\n「守夜人，你来了。我是这盏灯里的灵体阿影。窃灯的是谁，我心里明白，却说不出口——咒锁着我的喉咙。你寻着真凭实据来，锁便松一分。」\n\n提灯入局\n\n搜证 → 询问 → 对质 → 指认 · 每局真相随机",
+            "state": {
+              "yanlingStateType": "object",
+              "yanlingState": {
+                "phase": "intro",
+                "seed": 966942711,
+                "culpritId": "tang",
+                "clueIds": [],
+                "brokenLies": [],
+                "trust": 30,
+                "askCount": 0
+              }
+            },
+            "statusNodes": {},
+            "snippets": []
+          }
+        },
+        {
+          "index": 1,
+          "action": "click #btn-start",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/shadow-lantern-04-after.png",
+          "state": {
+            "url": "https://guanggan-yanling.ms.show/?t=1795969981873&__theme=light&backend_url=/",
+            "title": "影灯谜 · 民国雨夜灯会推理",
+            "readyState": "interactive",
+            "bodyText": "影灯谜\n\n民国廿三年 · 上元雨夜\n\n设置\n指认窃者\n地点 · 搜证\n灯铺大堂\n大堂空落落的，唯余灯架孤零零立着。烛泪未干，雨气裹着灯油味漫了一地。\n搜查此处\n后巷\n后巷狭窄，青石板被雨水泡得发亮。檐水如注，巷尾直通河埠，泥地里印痕杂乱。\n搜查此处\n戏台后台\n戏箱半开，枪架森然。粉墨气味混着雨水腥气，一幕之隔便是锣鼓场。\n搜查此处\n账房\n案头账册摞得齐整，算盘珠停在账尾。窗纸透出昏黄灯影，茶盏搁在手边。\n搜查此处\n物证栏\n\n尚无物证。点击左侧地点搜查。\n\n阿影 · 灯灵\n\n雨夜灯会，「影中缘」失窃。搜证、询问、对质，而后指认。\n\n阿影\n\n守夜人，你来了。我是这盏灯里的灵体阿影。窃灯的是谁，我心里明白，却说不出口——咒锁着我的喉咙。你寻着真凭实据来，锁便松一分。\n\n时辰\n人影\n宝灯\n后巷\n夜雨\n响动\n气味\n沈墨\n韩霜\n小唐\n动机\n咒缚\n真相\n求助\n问\n手账\n30 /100\n戒备\n\n灯芯愈高，阿影愈肯吐露深层真相。\n\n嫌疑人\n沈墨\n账房先生\n韩霜\n戏班武生\n小唐\n灯铺学徒\n已破谎言 0 / 3\n\n尚未戳穿任何谎言。出示关键物证试试。\n\n证词记录\n\n阿影的话会记在这里。",
+            "state": {
+              "yanlingStateType": "object",
+              "yanlingState": {
+                "phase": "play",
+                "seed": 966942711,
+                "culpritId": "tang",
+                "clueIds": [],
+                "brokenLies": [],
+                "trust": 30,
+                "askCount": 0
+              }
+            },
+            "statusNodes": {},
+            "snippets": []
+          },
+          "visibleStateChanged": true
+        }
+      ],
+      "navigationStatus": 200,
+      "finalUrl": "https://www.modelscope.cn/studios/guanggan/yanling?mode=full",
+      "gameFrameUrl": "https://guanggan-yanling.ms.show/?t=1795969981873&__theme=light&backend_url=/",
+      "finishedAt": "2026-11-29T16:33:06.117Z"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": "0.1",
+  "expansion": 0.35,
+  "items": [
+    { "key": "l7.overheat", "text": "热量 60-85 甜点窗 ×1.3；满格过热锁定 3 秒", "maxChars": 29 },
+    { "key": "l8.extract", "text": "撤离读条中受伤会清零并引来增援", "maxChars": 20 },
+    { "key": "menu.start", "text": "开始游戏", "maxChars": 8 },
+    { "key": "menu.mech", "text": "锈土拾光", "maxChars": 8, "rtl": true }
+  ]
+}

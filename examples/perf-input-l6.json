@@ -1,0 +1,8 @@
+{
+  "version": "0.1",
+  "label": "l6-1794249005413 / ANGLE D3D11 / 1280x720",
+  "aggregates": { "p50Ms": 6, "p95Ms": 7, "maxMs": 7, "samples": 240, "stalls": 0 },
+  "memory": [],
+  "segments": [{ "name": "L6", "p95Ms": 7 }],
+  "budget": { "p95Ms": 33.3, "stallMs": 100, "maxStalls": 0, "memorySlopeMbPerMin": null, "minSamples": 120 }
+}

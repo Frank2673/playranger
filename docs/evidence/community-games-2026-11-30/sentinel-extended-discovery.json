@@ -1,0 +1,1370 @@
+{
+  "requestedUrl": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+  "startedAt": "2026-11-29T16:25:16.761Z",
+  "console": [
+    {
+      "type": "log",
+      "text": "Mon Nov 30 2026 00:25:18 GMT+0800 (中国标准时间)",
+      "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+    },
+    {
+      "type": "debug",
+      "text": "Error",
+      "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+    },
+    {
+      "type": "clear",
+      "text": "{iter: undefined}",
+      "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Array Iterator",
+      "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_CONNECTION_RESET",
+      "location": "https://www.google.com/rmkt/collect/16672271323/"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_CONNECTION_RESET",
+      "location": "https://www.google.com/ccm/collect"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": "https://www.modelscope.cn/api/v1/users/login/info"
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'ambient-light-sensor'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'battery'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'document-domain'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'layout-animations'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'legacy-image-formats'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'oversized-images'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'vr'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "warning",
+      "text": "Unrecognized feature: 'wake-lock'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "warning",
+      "text": "Allow attribute will take precedence over 'allowfullscreen'.",
+      "location": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+      "location": "https://www.google.com/rmkt/collect/16672271323/"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+      "location": "https://www.google.com/ccm/collect"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "error",
+      "text": "Permissions policy violation: unload is not allowed in this document.",
+      "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+    },
+    {
+      "type": "log",
+      "text": "Mon Nov 30 2026 00:25:43 GMT+0800 (中国标准时间)",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    },
+    {
+      "type": "endGroup",
+      "text": "Error",
+      "location": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js"
+    }
+  ],
+  "pageErrors": [],
+  "responses": [
+    {
+      "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+      "status": 302,
+      "type": "document"
+    },
+    {
+      "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five",
+      "status": 200,
+      "type": "document"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://g.alicdn.com/vip/havana-login/0.3.2/js/mini-login-embedder-min.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/alilog/mlog/aplus_v2.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://lang.alicdn.com/mcms/modelscope-fe/0.0.271/modelscope-fe.json",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/alilog/",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://log.mmstat.com/eg.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://www.google-analytics.com/g/collect",
+      "status": 204,
+      "type": "fetch"
+    },
+    {
+      "url": "https://stats.g.doubleclick.net/g/collect",
+      "status": 204,
+      "type": "ping"
+    },
+    {
+      "url": "https://ad.doubleclick.net/ccm/s/collect",
+      "status": 204,
+      "type": "fetch"
+    },
+    {
+      "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/wrappers__CheckProxyRoute__index.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-fe/modelscope-demo-schema-builder/0.0.2/index.json",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://log.mmstat.com/v.gif",
+      "status": 200,
+      "type": "image"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/43215.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/45014.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/86399.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html",
+      "status": 200,
+      "type": "document"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75630.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/33071.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/97723.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://xux-web-config.oss-accelerate.aliyuncs.com/aes-config/NsdHRD/qnrForm.json",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24968.chunk.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/22627.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/54399.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://xux-web-config.oss-accelerate.aliyuncs.com/aes-config/NsdHRD/qnrForm.json",
+      "status": 200,
+      "type": "fetch"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/13044.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81224.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75191.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/6299.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75206.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/83.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63346.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/76282.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/50263.chunk.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/31661.chunk.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/layouts__index.chunk.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53106.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/97979.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/16140.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/90366.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/87310.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/96065.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81774.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://at.alicdn.com/t/c/font_3466851_vyj8hof2tva.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24677.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/85823.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63613.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/42230.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/3633.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/33279.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://at.alicdn.com/t/a/font_5122478_qy44jmi96aq.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/7279.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/62626.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/84875.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/40779.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81378.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/12389.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75642.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/96669.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/29179.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/1942.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/77090.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/34210.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/59928.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/86559.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/76150.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/6159.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/23193.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/69179.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53000.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/12698.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/16414.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/20004.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/68018.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/61921.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/77018.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/60637.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/layouts__index.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/73419.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/99329.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/38632.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/51146.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24968.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/30600.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/72794.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53375.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63138.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/74774.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/51599.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/15329.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/50263.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/31661.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63384.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://at.alicdn.com/t/a/font_4508348_ao4gpor921g.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://at.alicdn.com/t/a/font_4923299_ff1vsn4irn8.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/wrappers__CheckInternationalDisable__index.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/users/login/info",
+      "status": 401,
+      "type": "xhr"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/19.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/23857.chunk.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/78263.chunk.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/p__studioDetail__index.chunk.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://at.alicdn.com/t/c/font_3466851_mbra07fwzxs.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/muse/predict/unauth/defaultTemplateV2",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/console/config/list/business/global-config",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/41103.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/61806.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/79433.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/36647.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/10883.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/3767.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/23857.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/18971.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/79920.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/20509.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/p__studioDetail__index.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81462.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/78263.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/p__studioDetail__Detail__index.chunk.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/45076.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/65687.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/p__studioDetail__Detail__index.async.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/static/emptyStateEdit.e8f5fed9.gif",
+      "status": 200,
+      "type": "image"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/images",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/console/config/list/business/OAuth",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://img.alicdn.com/imgextra/i3/O1CN01HZrBLl1xTPAZqtHJK_!!6000000006444-2-tps-400-356.png",
+      "status": 200,
+      "type": "image"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/comments/summary",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studios/token",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/datasets",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/collections/relationship",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/quickstart",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/models",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+      "status": 200,
+      "type": "document"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/fork_studios",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://o.alicdn.com/baxia/baxia-entry-gray/index.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sail-web/maas/2.13.188/favicon/128.ico",
+      "status": 200,
+      "type": "other"
+    },
+    {
+      "url": "https://g.alicdn.com/AWSC/AWSC/awsc.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/secdev/sufei_data/3.9.14/index.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/sd/baxia/2.5.37/baxiaCommon.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://g.alicdn.com/AWSC/et/1.83.41/et_f.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://fourier.taobao.com/ts",
+      "status": 200,
+      "type": "image"
+    },
+    {
+      "url": "https://fourier.taobao.com/rp",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "url": "https://fourier.alibaba.com/ts",
+      "status": 200,
+      "type": "image"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    },
+    {
+      "url": "https://gm.mmstat.com/aes.1.1",
+      "status": 200,
+      "type": "ping"
+    },
+    {
+      "url": "https://www.modelscope.cn/api/v1/studio/wang928596708/ai-game-five/status",
+      "status": 200,
+      "type": "xhr"
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://www.google.com/rmkt/collect/16672271323/",
+      "error": "net::ERR_CONNECTION_RESET"
+    },
+    {
+      "url": "https://www.google.com/ccm/collect",
+      "error": "net::ERR_CONNECTION_RESET"
+    },
+    {
+      "url": "https://www.google.com/rmkt/collect/16672271323/",
+      "error": "net::ERR_CONNECTION_TIMED_OUT"
+    },
+    {
+      "url": "https://www.google.com/ccm/collect",
+      "error": "net::ERR_CONNECTION_TIMED_OUT"
+    }
+  ],
+  "checkpoints": [
+    {
+      "atMs": 0,
+      "snapshot": {
+        "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+        "readyState": "interactive",
+        "title": "ai-game-five - ModelScope 魔搭社区",
+        "bodyText": "",
+        "rootHtml": "<div class=\"css-l6sb4f antd5-app\"><div class=\"ms-dynamic-loading\"><div class=\"antd5-spin antd5-spin-lg antd5-spin-spinning css-l6sb4f\" aria-live=\"polite\" aria-busy=\"true\"><span class=\"antd5-spin-dot-holder\"><span class=\"antd5-spin-dot antd5-spin-dot-spin\"><i class=\"antd5-spin-dot-item\"></i><i class=\"antd5-spin-dot-item\"></i><i class=\"antd5-spin-dot-item\"></i><i class=\"antd5-spin-dot-item\"></i></span></span></div></div></div>",
+        "iframes": [
+          {
+            "src": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fsentinel.html%22%2C%22navigationTime%22%3A1795969516792%7D",
+            "id": "",
+            "className": "",
+            "width": 0,
+            "height": 0
+          }
+        ],
+        "buttons": []
+      }
+    },
+    {
+      "atMs": 10000,
+      "snapshot": {
+        "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+        "readyState": "interactive",
+        "title": "AI 造游戏 · 五款参赛作品 · 创空间",
+        "bodyText": "",
+        "rootHtml": "<div class=\"css-l6sb4f antd5-app\"><div class=\"antd5-layout acss-1ym8svg ms-page-studiosDetail css-l6sb4f\"><div class=\"acss-mshk0a\"><div class=\"acss-eluzu8\" style=\"transform: translateY(200px);\"><div class=\"acss-ygvmt9 acss-m90f83\"><div class=\"acss-1ky4osv\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAdwSURBVHic7Z0/bBvXHce/v/fuKFFKZV5FB0VtIMzQLYC5JUsBukiHNEPsqV0CS0u79I+8GSiaWOiSzXY6t5KQJUECuBmabAnHBCgQpsjUFghTtEArkjhK0R/y7t77deDd+cgjqSN5+mfeByAsPh7f3X39e//vfUk4ZWzbLiglK0xcJqIbAApgLgEo+K80aANoE6HNjBoD3xBTTUpVtSyrndI5hkKnkemubZelFndAqDCjfBrnmIA6AzvQunr1qlVNO/NUBWw299dA/CaAUngCIggpIYSAEAJE1PdKA2YGMwMAtFJgAEqp3t9+eu9aUNOMDw2hH6YVmTPfgW3bJU+LNQLuBMIREcxcDtIX7jzRWsPzPCjPg9Y6SG4z8CgNIWcScDDiDMOAmcudu2ijUErBdRwopYKkNpjuFosr29PmOZWAtm2XtBaPGb367aILN4jWGo7jQHleL4GoKkmtW5ZVnzSviQWMRh0RIZfLwTDNSbO5ECil0O10gnqyDdbrxaL150nymEjARmvvPgFvAoBpmjBzudQagvOCmeE6DlzX7b0HNq+uXrmf9PuJ777V+vYBQ28AQG5hAeYljbpRuK4L13H8aKTt4urKepLvJRKw2drfAniNiLCYz1+aum5StNboHB9PJOKJSsyLeAAghMBiPu9XS7zWan374MTvjPuw0dq7Py/iBURFZOiNngajGVmEm037Fkg8nifxomitcXx01HvDtD6qrzhUQNu2S0qLLwAUnsYGIymu68LpdgGgLoW+OayfODSsFMstAAXTNOdWPARdtd79l7QWj4cdExOw2dxfA3MlGM/OO0Ffl4Fys7m/Nvh5XxG2bbugtPgaQGExn4eU8kwv9qLiuS66I4pyXwR6WmwAKEjDyMSLYJgmDMMAgJKnRV8UhgLatl0g4DcAkMuKboygOvOn7UJCAcPouwBzeBcRIUQYhdG6MFRKEF5DROmMOKE2vdkoIBCw0bArzCgLIbK6bwzBkgSA0q5tlxFGoBAVAJC9EM0YQxCFUos7CAQMKkYjE/BEwhJKqAAA+X0/m4iwtLx8zpd3OTg6PAQzQwptCaVkBQBEVvclJtBKKVkxmLhM0dCcgc8+Ibzzh2ST3C/dZLz+a05w5HjeeZvw2afJzvmTnzJe/dns5xRCQAFg4rIg4Dmc1iMKTylBP5mIbgii3tJkVoSTE1lIKwjm1B7wmRtCAZlLInhC6rIvT54l0QikZmuPAWD5mWcSZ/DPTge//Vd8Ed/86xVcef9aX9r154Gf39OxY5eWgXwKvabjQ+DoMJ7+wZ8If/u8PyiOftzA0cuN2LG//N738cOVlYnOe3hwAACYqud8oBT+6y9ER7GUwpWBtPwyY/XZac6SjPyI/4ilpXjagVLYHXLdB1rFD05INu0yI5mAM5IJOCOZgDMyVSv896+AR7+Laz/J8Ozjto23/vPvWPorBQv3rl2PpW/t/g/bjd1Y+r1r1/FKwUp0zr+8S/jovXh37fVfMV760WRDvKAVziJwRjIBZyQTcEYyAWckE3BGpmqFRzFsQvUHLzA2fp+8hRs1KTvpZOiwida0JlSRtcLpkQk4I5mAM5IJOCNnspLeio/ARk6o5pcxdP5wacTk66gJ1WFpp4Hhb1YuMPOpTOv/4yvCG7+I5ztq3HzjRcaNF5O3lB/8MfmyZlpEttC2hS9g377ajPH0C0hURybgVBBlETgV2t9vzIyaYOYv4W8syUgGP/n3G2o292+B+LE0DCwuLp7zpV0OOp1Ob7M2020hpaoiEpYZJxNoJaWqCsuy2kSoMXNWjBOgtQ7ai7plWe3eSIRRhb8FPmM8nu+zwMAOgqGcEnoHAFzHOd+ruwSERhVaVxEI+Kxl1QDUs2I8HqUUtNYgQi1wQXoymcC0iSwKxxJooxkfBml9g8hma+9rAKX80lK2W2mAyAbsthT6+cDxqE+loGLMojCO42vCwKOoXVSfgIbQ2wDqnufBG/IY2LyilAoaj7Yh9MPoZ30CWpZVD+pCJ/RQmW+YGd1Ox39DdwfNyoZOpLVae18wUDZNE7mFhbO50guK0+32XI2IqsXvrtwc/HxoSyGEvg2g7rpuaIk0j0Tuvy1JDTXhGSpgX1Hudueyb6i1ftKYsh7p7Dayr1IsrmwzsAkAnePjuRIxagHFwOY4R7cTFxMC07F5MeCZ1D8rMx+LMI35WOLlrKiIZi731BnyRFyKQBAPV1e/czfJ9xKHUnF1ZZ2BTWaG0+3C6Xafin5i9H7gGzAmFQ/TWYDat0BiC0CBiLCwuHhpfRY8140OGOpg2pzUkHZqE1rFcgvModdC7pKZ0LqOE06OElATQt8+ExPaKL4h7YNgw6KUMvSPvogMCjdt1EVJw4i74Gmx4bseFeBvSJaGAcMwzj0qtdahf3Skzq4zsGMIvT1N1EVJ7aGSQEhBeC3qnx9YwUspQZGN3adhBR+8tNa914AVfBoRN8ipPJXTaNgVCFGJ2sOfF0SogVFVQu/4Sxfp5p92hoP0/RwG8BwRyv4u+dR/DsN/zqfNzF+e1c9h/B9QzJBTLFkSsgAAAABJRU5ErkJggg==\" alt=\"\" class=\"acss-lxfp5i\" draggable=\"false\"><span role=\"img\" class=\"anticon acss-1acepub\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" class=\"\"><use xlink:href=\"#icon-maaszhankai2\"></use></svg></span></div><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAACiCAYAAABWOH2sAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAIrSURBVHic7dw/axNxHMfxz7V1kCIVzSJ0CMVFm7EUlG5dHaSLu4PQyY4+Ah+LoIOLz0BQH4GDgzrYavxTtY3Y+uft4E9ybS/Jebn73vJ5QegRCu/7keR3yfA9yQIAszMttZfaCi+3Fe61FV4NLwJngVdtrHhN0lwb4U1JWWgR6AKHwE70im9JOhW6YmABeM9f/cgVb0rqpOOYFQOLwC5DH6LCDzjqU0R0i5N2m46uAIOC8Jcmo5eBfkEU4GtT0S6wMyIKsNdU9OWYKMCg7ugK8GZCFOBbndGtEW+kIt/rCC4WfE4nOZgmuADcObYjlXVYJdgF7uY2/Cp+lo2dA64Bj9L1dFq/TlwlgFlJS5KWJfUkXUnHc+mqMnPsb5XnYr+BmJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZNejIoARwQdKl9FhNwxmnc0MV4wYuJh3nn8vGTmgA85KuSroh6bqk8zUt+Hfp/wTmgQ3gaQ2zMOWGcApOYh14PEX4R6Vw7gRuAtsVwtUHrXLxDnDvP8PTj5blTuA2sF8yXN8wXYqvlRw1q3d8MMV7JeYW92sPp/jFCZOazYyIajg8Oeo1b24oVsM3XJHPjYZTvOijFjL43CnYZD42HtZwh8uLmTFP8fze3o8Mr+fC78LCKf7vkvo2OryRwtuhM6LpG81rSQehN6nI",
+        "iframes": [
+          {
+            "src": "https://wang928596708-ai-game-five.ms.show/sentinel.html?t=1795969524542&__theme=light&backend_url=/",
+            "id": "iFrameResizer0",
+            "className": "iframeResizer___U3wJg",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fsentinel.html%22%2C%22navigationTime%22%3A1795969516792%7D",
+            "id": "",
+            "className": "",
+            "width": 0,
+            "height": 0
+          }
+        ],
+        "buttons": []
+      }
+    },
+    {
+      "atMs": 20000,
+      "snapshot": {
+        "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+        "readyState": "complete",
+        "title": "AI 造游戏 · 五款参赛作品 · 创空间",
+        "bodyText": "",
+        "rootHtml": "<div class=\"css-l6sb4f antd5-app\"><div class=\"antd5-layout acss-1ym8svg ms-page-studiosDetail css-l6sb4f\"><div class=\"acss-mshk0a\"><div class=\"acss-eluzu8\" style=\"transform: translateY(200px);\"><div class=\"acss-ygvmt9 acss-m90f83\"><div class=\"acss-1ky4osv\"><img src=\"data:image/png;base64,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\" alt=\"\" class=\"acss-lxfp5i\" draggable=\"false\"><span role=\"img\" class=\"anticon acss-1acepub\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" class=\"\"><use xlink:href=\"#icon-maaszhankai2\"></use></svg></span></div><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAACiCAYAAABWOH2sAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAIrSURBVHic7dw/axNxHMfxz7V1kCIVzSJ0CMVFm7EUlG5dHaSLu4PQyY4+Ah+LoIOLz0BQH4GDgzrYavxTtY3Y+uft4E9ybS/Jebn73vJ5QegRCu/7keR3yfA9yQIAszMttZfaCi+3Fe61FV4NLwJngVdtrHhN0lwb4U1JWWgR6AKHwE70im9JOhW6YmABeM9f/cgVb0rqpOOYFQOLwC5DH6LCDzjqU0R0i5N2m46uAIOC8Jcmo5eBfkEU4GtT0S6wMyIKsNdU9OWYKMCg7ugK8GZCFOBbndGtEW+kIt/rCC4WfE4nOZgmuADcObYjlXVYJdgF7uY2/Cp+lo2dA64Bj9L1dFq/TlwlgFlJS5KWJfUkXUnHc+mqMnPsb5XnYr+BmJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZNejIoARwQdKl9FhNwxmnc0MV4wYuJh3nn8vGTmgA85KuSroh6bqk8zUt+Hfp/wTmgQ3gaQ2zMOWGcApOYh14PEX4R6Vw7gRuAtsVwtUHrXLxDnDvP8PTj5blTuA2sF8yXN8wXYqvlRw1q3d8MMV7JeYW92sPp/jFCZOazYyIajg8Oeo1b24oVsM3XJHPjYZTvOijFjL43CnYZD42HtZwh8uLmTFP8fze3o8Mr+fC78LCKf7vkvo2OryRwtuhM6LpG81rSQehN6nI",
+        "iframes": [
+          {
+            "src": "https://wang928596708-ai-game-five.ms.show/sentinel.html?t=1795969524542&__theme=light&backend_url=/",
+            "id": "iFrameResizer0",
+            "className": "iframeResizer___U3wJg",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fsentinel.html%22%2C%22navigationTime%22%3A1795969516792%7D",
+            "id": "",
+            "className": "",
+            "width": 0,
+            "height": 0
+          }
+        ],
+        "buttons": []
+      }
+    },
+    {
+      "atMs": 30000,
+      "snapshot": {
+        "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+        "readyState": "complete",
+        "title": "AI 造游戏 · 五款参赛作品 · 创空间",
+        "bodyText": "",
+        "rootHtml": "<div class=\"css-l6sb4f antd5-app\"><div class=\"antd5-layout acss-1ym8svg ms-page-studiosDetail css-l6sb4f\"><div class=\"acss-mshk0a\"><div class=\"acss-eluzu8\" style=\"transform: translateY(200px);\"><div class=\"acss-ygvmt9 acss-m90f83\"><div class=\"acss-1ky4osv\"><img src=\"data:image/png;base64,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\" alt=\"\" class=\"acss-lxfp5i\" draggable=\"false\"><span role=\"img\" class=\"anticon acss-1acepub\"><svg width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\" class=\"\"><use xlink:href=\"#icon-maaszhankai2\"></use></svg></span></div><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAACiCAYAAABWOH2sAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAIrSURBVHic7dw/axNxHMfxz7V1kCIVzSJ0CMVFm7EUlG5dHaSLu4PQyY4+Ah+LoIOLz0BQH4GDgzrYavxTtY3Y+uft4E9ybS/Jebn73vJ5QegRCu/7keR3yfA9yQIAszMttZfaCi+3Fe61FV4NLwJngVdtrHhN0lwb4U1JWWgR6AKHwE70im9JOhW6YmABeM9f/cgVb0rqpOOYFQOLwC5DH6LCDzjqU0R0i5N2m46uAIOC8Jcmo5eBfkEU4GtT0S6wMyIKsNdU9OWYKMCg7ugK8GZCFOBbndGtEW+kIt/rCC4WfE4nOZgmuADcObYjlXVYJdgF7uY2/Cp+lo2dA64Bj9L1dFq/TlwlgFlJS5KWJfUkXUnHc+mqMnPsb5XnYr+BmJmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZNejIoARwQdKl9FhNwxmnc0MV4wYuJh3nn8vGTmgA85KuSroh6bqk8zUt+Hfp/wTmgQ3gaQ2zMOWGcApOYh14PEX4R6Vw7gRuAtsVwtUHrXLxDnDvP8PTj5blTuA2sF8yXN8wXYqvlRw1q3d8MMV7JeYW92sPp/jFCZOazYyIajg8Oeo1b24oVsM3XJHPjYZTvOijFjL43CnYZD42HtZwh8uLmTFP8fze3o8Mr+fC78LCKf7vkvo2OryRwtuhM6LpG81rSQehN6nI",
+        "iframes": [
+          {
+            "src": "https://wang928596708-ai-game-five.ms.show/sentinel.html?t=1795969524542&__theme=light&backend_url=/",
+            "id": "iFrameResizer0",
+            "className": "iframeResizer___U3wJg",
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "src": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fsentinel.html%22%2C%22navigationTime%22%3A1795969516792%7D",
+            "id": "",
+            "className": "",
+            "width": 0,
+            "height": 0
+          }
+        ],
+        "buttons": []
+      }
+    }
+  ],
+  "screenshots": [
+    "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/sentinel-extended-01.png",
+    "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/sentinel-extended-02.png",
+    "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/sentinel-extended-03.png",
+    "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/sentinel-extended-04.png"
+  ],
+  "navigationStatus": 200,
+  "navigationError": null,
+  "finalUrl": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+  "frames": [
+    {
+      "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+      "title": "AI 造游戏 · 五款参赛作品 · 创空间",
+      "readyState": "complete",
+      "bodyText": "",
+      "keys": [
+        "WebKitMutationObserver",
+        "VisibilityStateEntry",
+        "ValidityState",
+        "ResizeObserverSize",
+        "ResizeObserverEntry",
+        "ResizeObserver",
+        "ReportingObserver",
+        "PopStateEvent",
+        "PerformanceObserverEntryList",
+        "PerformanceObserver",
+        "MutationObserver",
+        "IntersectionObserverEntry",
+        "IntersectionObserver",
+        "InteractionContentfulPaint",
+        "IDBTransaction",
+        "GamepadHapticActuator",
+        "GamepadEvent",
+        "GamepadButton",
+        "Gamepad",
+        "CustomStateSet",
+        "ContentVisibilityAutoStateChangeEvent",
+        "CSSLayerStatementRule",
+        "oncontentvisibilityautostatechange",
+        "onpopstate",
+        "XRDOMOverlayState",
+        "FileSystemObserver",
+        "PressureObserver",
+        "WakeLockSentinel",
+        "XRRenderState",
+        "ongamepadconnected",
+        "ongamepaddisconnected",
+        "onYouTubeIframeAPIReady"
+      ]
+    },
+    {
+      "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fsentinel.html%22%2C%22navigationTime%22%3A1795969516792%7D",
+      "title": "",
+      "readyState": "complete",
+      "bodyText": "!function(e){var t={};function r(n){if(t[n])return t[n].exports;var o=t[n]={i:n,l:!1,exports:{}};return e[n].call(o.exports,o,o.exports,r),o.l=!0,o.exports}r.m=e,r.c=t,r.d=function(e,t,n){r.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:n})},r.r=function(e){\"undefined\"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:\"Module\"}),Object.defineProperty(e,\"__esModule\",{value:!0})},r.t=function(e,t){if(1&t&&(e=r(e)),8&t)return e;if(4&t&&\"object\"==typeof e&&e&&e.__esModule)return e;var n=Object.create(null);if(r.r(n),Object.defineProperty(n,\"default\",{enumerable:!0,value:e}),2&t&&\"string\"!=typeof e)for(var o in e)r.d(n,o,function(t){return e[t]}.bind(null,o));return n},r.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return r.d(t,\"a\",t),t},r.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},r.p=\"\",r(r.s=4)}([function(e,t,r){\"use strict\";r.d(t,\"f\",(function(){return o})),r.d(t,\"d\",(function(){return a})),r.d(t,\"b\",(function(){return i})),r.d(t,\"e\",(function(){return c})),r.d(t,\"c\",(function(){return s})),r.d(t,\"a\",(function(){return n}));var n,o=\"__xdomain_storage_\",a=\"__xdomain_session_\",i=\"__xdomain_event\",c=\"__xdomain_sessions\",s=\"__xdomain_message\";!function(e){e[e.MOUNT=0]=\"MOUNT\",e[e.READY=1]=\"READY\",e[e.EVENT=2]=\"EVENT\",e[e.ON_EVENT=3]=\"ON_EVENT\",e[e.UPDATE_SESSION=4]=\"UPDATE_SESSION\",e[e.SET_STORAGE=5]=\"SET_STORAGE\",e[e.GET_STORAGE=6]=\"GET_STORAGE\",e[e.SET_STORAGE_RESPONSE=7]=\"SET_STORAGE_RESPONSE\",e[e.GET_STORAGE_RESPONSE=8]=\"GET_STORAGE_RESPONSE\"}(n||(n={}))},function(e,t,r){\"use strict\";r.d(t,\"b\",(function(){return n})),r.d(t,\"a\",(function(){return o})),r.d(t,\"c\",(function(){return a}));var n=function(){try{var e=window.localStorage;if(!e)return!1;var t=\"__storage_test__\";e.setItem(t,t);var r=t===e.getItem(t);return e.removeItem(t),r}catch(e){return!1}}();n||console.warn(\"XDomainStorage is not working due to absence of LocalStorage.\");var o=function(){return Promise.reject(\"XDomainStorage is not working due to absence of LocalStorage.\")},a=function(e){if(document.body)e();else{setTimeout((function e(){document.body||setTimeout(e,100)}),0)}}},function(e,t,r){\"use strict\";r.d(t,\"a\",(function(){return s}));var n=r(0);function o(e,t){var r=Object.keys(e);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(e);t&&(n=n.filter((function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable}))),r.push.apply(r,n)}return r}function a(e){for(var t=1;t<arguments.length;t++){var r=null!=arguments[t]?arguments[t]:{};t%2?o(Object(r),!0).forEach((function(t){c(e,t,r[t])})):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(r)):o(Object(r)).forEach((function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(r,t))}))}return e}function i(e,t){for(var r=0;r<t.length;r++){var n=t[r];n.enumerable=n.enumerable||!1,n.configurable=!0,\"value\"in n&&(n.writable=!0),Object.defineProperty(e,n.key,n)}}function c(e,t,r){return t in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}var s=function(){function e(t,r,o){var a=this;!function(e,t){if(!(e instanceof t))throw new TypeError(\"Cannot call a class as a function\")}(this,e),c(this,\"_self\",void 0),c(this,\"_target\",void 0),c(this,\"_ready\",void 0),c(this,\"_readyCallback\",void 0),c(this,\"_messageListener\",void 0),c(this,\"onmessage\",(function(){})),this._self=t,this._target=r,this._ready=o||!1,this._readyCallback=[],this._messageListener=function(e){try{var t=JSON.parse(e.data);t[n.c]&&(a._ready||(a._ready=!0,a._readyCallback.forEach((function(e){e()})),a._readyCallback=[]),delete t[n.c],a.onmessage(t))}catch(e){}},this._self.addEventListener(\"message\",this._messageListener)}var t,r,o;return t=e,(r=[{key:\"post\",value:function(e,t){var r=this,o=function(){try{r._target.postMessage(JSON.stringify(a(a({},e),{},c({},n.c,!0))),\"*\")}catch(e){}};this._ready||t?o():this._readyCallback.push(o)}},{key:\"destroy\",value:function(){this._self.removeEventListener(\"message\",this._messageListener)}}])&&i(t.prototype,r),o&&i(t,o),e}()},,function(e,t,r){\"use strict\";r.r(t);var n=r(2),o=r(0),a=r(1);function i(e,t){var r=Object.keys(e);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(e);t&&(n=n.filter((function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable}))),r.push.apply(r,n)}return r}function c(e,t,r){return t in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}var s,u,l=new n.a(window,window.parent,!0),f={};function d(e,t){var r=t;try{r=JSON.parse(e||\"\")}catch(e){}return r}function y(e){console.warn(\"[XDomainStorage]\",e)}function p(e){try{if(!a.b)return;if(!e)try{e=window.parent.location.href.replace(/#.*$/,\"\")}catch(t){e=u}if(u=e,f.emulateSession){var t=d(localStorage.getItem(o.e),{});t[s]={timestamp:+new Date,url:e},localStorage.setItem(o.e,JSON.stringify(t))}}catch(e){y(e)}}l.onmessage=function(e){try{if(!a.b)return;switch(e.type){case o.a.MOUNT:l.post({type:o.a.READY},!0);break;case o.a.UPDATE_SESSION:p(e.url);break;case o.a.SET_STORAGE:if(e.session){var t=\"\".concat(o.d).concat(e.key);if(void 0===e.value?sessionStorage.removeItem(t):sessionStorage.setItem(t,e.value),f.emulateSession&&s){var r=\"\".concat(o.d).concat(s),n=d(localStorage.getItem(r),{});void 0===e.value?delete n[e.key]:n[e.key]=e.value,localStorage.setItem(r,JSON.stringify(n))}}else{var i=\"\".concat(o.f).concat(e.key);void 0===e.value?localStorage.removeItem(i):localStorage.setItem(i,e.value)}l.post({type:o.a.SET_STORAGE_RESPONSE,id:e.id});break;case o.a.GET_STORAGE:var c=\"null\",u=sessionStorage.getItem(\"\".concat(o.d).concat(e.key));if(null!==u)c=u;else if(f.emulateSession&&s){var m=d(localStorage.getItem(\"\".concat(o.d).concat(s)),{});if(m.hasOwnProperty(e.key))c=m[e.key];else{var v=localStorage.getItem(\"\".concat(o.f).concat(e.key));null!==v&&(c=v)}}l.post({type:o.a.GET_STORAGE_RESPONSE,id:e.id,value:c});break;case o.a.EVENT:l.post({type:o.a.ON",
+      "keys": [
+        "WebKitMutationObserver",
+        "VisibilityStateEntry",
+        "ValidityState",
+        "ResizeObserverSize",
+        "ResizeObserverEntry",
+        "ResizeObserver",
+        "ReportingObserver",
+        "PopStateEvent",
+        "PerformanceObserverEntryList",
+        "PerformanceObserver",
+        "MutationObserver",
+        "IntersectionObserverEntry",
+        "IntersectionObserver",
+        "InteractionContentfulPaint",
+        "IDBTransaction",
+        "GamepadHapticActuator",
+        "GamepadEvent",
+        "GamepadButton",
+        "Gamepad",
+        "CustomStateSet",
+        "ContentVisibilityAutoStateChangeEvent",
+        "CSSLayerStatementRule",
+        "oncontentvisibilityautostatechange",
+        "onpopstate",
+        "XRDOMOverlayState",
+        "FileSystemObserver",
+        "PressureObserver",
+        "WakeLockSentinel",
+        "XRRenderState",
+        "ongamepadconnected",
+        "ongamepaddisconnected"
+      ]
+    },
+    {
+      "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html?t=1795969524542&__theme=light&backend_url=/",
+      "title": "试玩哨兵 · Playtest Sentinel",
+      "readyState": "complete",
+      "bodyText": "🔊\n试玩哨兵\nPLAYTEST SENTINEL · 自动试玩与测试 Agent\n自动试玩与测试 Agent 的运行台：对单文件 HTML 游戏执行逻辑断言（headless harness 流式日志）与渲染活性检测（真实帧哈希对比），并归档已发现/已修复的真实缺陷案例。\n被测游戏通过 window.__xx 结构化状态/动作接口接入；本页面静态部署即可运行，无需后端。\n合成方块\n回声搭档\n地牢掘进\n星域棋\n赛博咖啡馆\n▶ 跑逻辑断言\n▶ 渲染活性检测\n🎲 未见种子泛化\n⚡ 全部游戏一键全检\n⬇ 导出 CI 工件\n待命：选择游戏后点击「跑逻辑断言」「渲染活性检测」或「全部游戏一键全检」。\n逻辑断言（harness 流式日志）\n选择游戏后点击「跑逻辑断言」…\n渲染活性 / 缺陷案例\n点击「渲染活性检测」：开始后对比两个时刻的画面哈希，哈希变化 = rAF 渲染循环活着。\n真实缺陷 #1（已修复）首帧渲染崩溃杀死 rAF 主循环\n初始状态：页面加载完成、开始遮罩显示、未点击开始。\n复现序列（修复前）：打开 star-ataxx.html / dig-deep.html → 点击「开始」→ 任意输入 → 画面冻结、截图帧哈希不变。\n根因：render() 首帧访问未初始化的 board/grid 抛异常，异常位于 rAF 回调内，循环第一帧永久死亡；逻辑 hook 绕过渲染故逻辑测试全绿。\n修复：渲染入口状态守卫；并把「帧哈希变化」列为回归必检项（即本页面右侧检测）。\n真实缺陷 #2（已修复）回声搭档门闩语义错误\n复现序列：loadLevel(1) → 玩家与影子各踩同字母板之一 → 门错误开启。\n根因：latch 用 Set 语义（踩任一块即开），正确语义为同字母全部板同时被踩；另有机能板大小写未归一。\n修复：按字母计数 + toLowerCase 归一；harness-echo 以固定动作序列 SEQ1–SEQ8 验证两章八关可解。\n接入约定：游戏暴露 state() / 动作 hook / reset()；复制 harness 模板改断言、复制 CDP 回归脚本改按键表即可复用本工作流。五款被测游戏与全部 harness 源码随作品开源：ModelScope 创空间仓库 ai-game-five。",
+      "keys": [
+        "WebKitMutationObserver",
+        "VisibilityStateEntry",
+        "ValidityState",
+        "ResizeObserverSize",
+        "ResizeObserverEntry",
+        "ResizeObserver",
+        "ReportingObserver",
+        "PopStateEvent",
+        "PerformanceObserverEntryList",
+        "PerformanceObserver",
+        "MutationObserver",
+        "IntersectionObserverEntry",
+        "IntersectionObserver",
+        "InteractionContentfulPaint",
+        "IDBTransaction",
+        "GamepadHapticActuator",
+        "GamepadEvent",
+        "GamepadButton",
+        "Gamepad",
+        "CustomStateSet",
+        "ContentVisibilityAutoStateChangeEvent",
+        "CSSLayerStatementRule",
+        "oncontentvisibilityautostatechange",
+        "onpopstate",
+        "XRDOMOverlayState",
+        "FileSystemObserver",
+        "PressureObserver",
+        "WakeLockSentinel",
+        "XRRenderState",
+        "ongamepadconnected",
+        "ongamepaddisconnected",
+        "__sentinel"
+      ]
+    },
+    {
+      "url": "about:blank",
+      "title": "",
+      "readyState": "complete",
+      "bodyText": "",
+      "keys": [
+        "WebKitMutationObserver",
+        "VisibilityStateEntry",
+        "ValidityState",
+        "ResizeObserverSize",
+        "ResizeObserverEntry",
+        "ResizeObserver",
+        "ReportingObserver",
+        "PopStateEvent",
+        "PerformanceObserverEntryList",
+        "PerformanceObserver",
+        "MutationObserver",
+        "IntersectionObserverEntry",
+        "IntersectionObserver",
+        "InteractionContentfulPaint",
+        "IDBTransaction",
+        "GamepadHapticActuator",
+        "GamepadEvent",
+        "GamepadButton",
+        "Gamepad",
+        "CustomStateSet",
+        "ContentVisibilityAutoStateChangeEvent",
+        "CSSLayerStatementRule",
+        "oncontentvisibilityautostatechange",
+        "onpopstate",
+        "XRDOMOverlayState",
+        "FileSystemObserver",
+        "PressureObserver",
+        "WakeLockSentinel",
+        "XRRenderState",
+        "ongamepadconnected",
+        "ongamepaddisconnected"
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-29T16:26:21.283Z"
+}

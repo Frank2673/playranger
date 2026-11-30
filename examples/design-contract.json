@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "gameId": "replace-with-your-game",
+  "target": "real-game",
+  "intentStatus": "needs-user-confirmation",
+  "desiredExperience": "待用户确认：使用真实游戏环境及获准素材，不要自动改成方块、体素或占位几何生态。正向美术方向、参考图和本次具体问题仍需用户填写。",
+  "forbiddenChanges": [
+    "不得用测试用网格场景替换真实角色、地图、材质或玩法",
+    "不得擅自新增美术风格或重做正常模块",
+    "不得通过修改验收规则消除失败"
+  ],
+  "preserve": [
+    "保持已确认的角色轮廓、地图构图和材质风格",
+    "保持原本正常的输入、碰撞、奖励和存档行为"
+  ],
+  "references": [],
+  "changeBudget": {
+    "allowedFiles": ["replace-with-authorized-project-file.ts"],
+    "maxFiles": 1,
+    "maxChangedLines": 80,
+    "protectedFiles": ["replace-with-frozen-acceptance.test.ts"],
+    "requiredChecks": ["original-defect", "input", "collision", "reward", "save", "visual-preservation"]
+  }
+}

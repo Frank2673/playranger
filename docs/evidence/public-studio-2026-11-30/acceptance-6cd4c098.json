@@ -1,0 +1,1579 @@
+{
+  "checkedAt": "2026-11-30T15:00:43+0800",
+  "base": "https://ash2673-playranger-agent.ms.show",
+  "pages": {
+    "console": {
+      "url": "https://ash2673-playranger-agent.ms.show/console.html",
+      "title": "PlayRaanger · 任务控制台",
+      "readyState": "complete",
+      "bodyText": "PlayRaanger\nLOCAL CONTROL\n纯视觉 Agent 证据\n播放演示视频\n大白 3D\n夹具工作台\n工具 / 本地执行\n任务控制台\n文本模型未配置\n被测对象\nGrid Lab · 测试夹具\nMaze · 同契约测试夹具\n构建\n预置奖励缺陷\n正常对照\n路径受阻\n决策来源\n规则基线 · 非 AI\n真实模型 · 服务端配置\n启动任务\n运行队列\n尚无运行任务\n实时执行记录\n取消任务\n查看测试报告\n下载已校验证据\n测试过程与问题定位\n实际画面审查\nVLM 未配置\n本地截图包\n未选择\n用户契约文件\n审查画面\n被测对象：工具自有夹具；不控制 Regex Realm\n真实模型未验证 · 不自动改源码 · 静态构建无任务 API",
+      "navigationStatus": 200,
+      "resources": [
+        {
+          "path": "/assets/console-DULmHLgk.js",
+          "status": 200,
+          "duration": 320
+        },
+        {
+          "path": "/assets/style-DmXVBm-m.js",
+          "status": 200,
+          "duration": 373
+        },
+        {
+          "path": "/assets/style-s3OZBzUF.css",
+          "status": 200,
+          "duration": 608
+        },
+        {
+          "path": "/assets/console-DIK6DhVQ.css",
+          "status": 200,
+          "duration": 655
+        },
+        {
+          "path": "/api/agent/capabilities",
+          "status": 200,
+          "duration": 207
+        },
+        {
+          "path": "/api/agent/visual-inputs",
+          "status": 200,
+          "duration": 289
+        },
+        {
+          "path": "/api/agent/sessions",
+          "status": 200,
+          "duration": 282
+        }
+      ],
+      "badResources": [],
+      "errors": [],
+      "images": [],
+      "links": [
+        {
+          "text": "纯视觉 Agent 证据",
+          "path": "/visual-agent.html",
+          "download": false
+        },
+        {
+          "text": "播放演示视频",
+          "path": "/demo.html",
+          "download": false
+        },
+        {
+          "text": "大白 3D",
+          "path": "/companion.html",
+          "download": false
+        },
+        {
+          "text": "夹具工作台",
+          "path": "/index.html",
+          "download": false
+        }
+      ],
+      "canvases": 0,
+      "threeOk": false,
+      "fallbackDisplay": null,
+      "buttons": [
+        {
+          "text": "启动任务",
+          "disabled": false
+        },
+        {
+          "text": "",
+          "disabled": false
+        },
+        {
+          "text": "取消任务",
+          "disabled": true
+        },
+        {
+          "text": "查看测试报告",
+          "disabled": true
+        },
+        {
+          "text": "下载已校验证据",
+          "disabled": true
+        },
+        {
+          "text": "审查画面",
+          "disabled": false
+        }
+      ]
+    },
+    "visual": {
+      "url": "https://ash2673-playranger-agent.ms.show/visual-agent.html",
+      "title": "PlayRanger · 纯视觉 Agent 验收",
+      "readyState": "complete",
+      "bodyText": "PlayRanger\n任务控制台\n演示视频\n大白 3D\n\nSCREENSHOT-ONLY · VERIFIED FIXTURE RUNS\n\n纯视觉 Agent：真实浏览器验收\n\nAgent 从截屏读取画面，在本地 Grid Lab 夹具中完成“拿钥匙 → 交互宝箱 → 验证奖励只发一次”。以下三组结果来自 2026-11-30 的真实浏览器运行，不是预设页面或模拟模型输出。\n\n证据边界：本轮使用校准后的 OCR / 固定场景识别与规则规划器，modelCalls = 0。它验证了纯截屏感知、安全输入、状态记忆、分层计划和证据落盘；不声称本轮调用真实 VLM，也不声称控制外部商业游戏。\nPASS · EXIT 0\n正常对照\n\n两次交互后金币保持 15，确认宝箱奖励只发一次。\n\n10 动作\n11 帧\n6.35s\n报告\nJSON\n哈希清单\nFAIL · EXIT 1\n重复奖励缺陷\n\n第二次交互使金币 15 → 30，以 REWARD_REPEATED 正确判失败。\n\n10 动作\n11 帧\n5.25s\n报告\nJSON\n哈希清单\nINCONCLUSIVE · EXIT 2\n路径受阻\n\n首帧识别到路线受阻，未派发任何输入，以 BLOCKED_ROUTE 中止，不伪称完成。\n\n0 动作\n1 帧\n1.27s\n报告\nJSON\n哈希清单\n已验证\n\n本地 Grid Lab 纯截屏闭环、重复奖励识别、受阻路线拒行；报告、动作日志、帧和 SHA-256 清单均可下载。\n\n部分验证\n\n真实 VLM 已另有单次视觉审查记录，但未参与以上三组截图闭环；不同游戏需要重新校准视觉配置。\n\n未验证\n\nDGX Spark 真机性能、真实 VLA 训练/推理增益、实体手柄、外部游戏与 Windows 原生自动试玩。\n\n感知不读取 DOM、无障碍树、存储、Canvas 对象、游戏脚本 / API、内存或结构化桥。运行仅限授权内部测试；输入低频、可审计、可立即停止。",
+      "navigationStatus": 200,
+      "resources": [
+        {
+          "path": "/evidence/normal/frames/frame-000011.png",
+          "status": 200,
+          "duration": 1220
+        },
+        {
+          "path": "/evidence/duplicate-reward/frames/frame-000011.png",
+          "status": 200,
+          "duration": 865
+        },
+        {
+          "path": "/evidence/blocked-route/frames/frame-000001.png",
+          "status": 200,
+          "duration": 1220
+        }
+      ],
+      "badResources": [],
+      "errors": [],
+      "images": [
+        {
+          "src": "/evidence/normal/frames/frame-000011.png",
+          "complete": true,
+          "naturalWidth": 1440,
+          "naturalHeight": 1050
+        },
+        {
+          "src": "/evidence/duplicate-reward/frames/frame-000011.png",
+          "complete": true,
+          "naturalWidth": 1440,
+          "naturalHeight": 1050
+        },
+        {
+          "src": "/evidence/blocked-route/frames/frame-000001.png",
+          "complete": true,
+          "naturalWidth": 1440,
+          "naturalHeight": 1050
+        }
+      ],
+      "links": [
+        {
+          "text": "任务控制台",
+          "path": "/console.html",
+          "download": false
+        },
+        {
+          "text": "演示视频",
+          "path": "/demo.html",
+          "download": false
+        },
+        {
+          "text": "大白 3D",
+          "path": "/companion.html",
+          "download": false
+        },
+        {
+          "text": "报告",
+          "path": "/evidence/normal/report.md",
+          "download": false
+        },
+        {
+          "text": "JSON",
+          "path": "/evidence/normal/report.json",
+          "download": true
+        },
+        {
+          "text": "哈希清单",
+          "path": "/evidence/normal/manifest.json",
+          "download": true
+        },
+        {
+          "text": "报告",
+          "path": "/evidence/duplicate-reward/report.md",
+          "download": false
+        },
+        {
+          "text": "JSON",
+          "path": "/evidence/duplicate-reward/report.json",
+          "download": true
+        },
+        {
+          "text": "哈希清单",
+          "path": "/evidence/duplicate-reward/manifest.json",
+          "download": true
+        },
+        {
+          "text": "报告",
+          "path": "/evidence/blocked-route/report.md",
+          "download": false
+        },
+        {
+          "text": "JSON",
+          "path": "/evidence/blocked-route/report.json",
+          "download": true
+        },
+        {
+          "text": "哈希清单",
+          "path": "/evidence/blocked-route/manifest.json",
+          "download": true
+        }
+      ],
+      "canvases": 0,
+      "threeOk": false,
+      "fallbackDisplay": null,
+      "buttons": []
+    },
+    "demo": {
+      "url": "https://ash2673-playranger-agent.ms.show/demo.html",
+      "title": "PlayRanger · 比赛演示",
+      "readyState": "complete",
+      "bodyText": "PlayRanger\n任务控制台\n大白 3D 桌宠\n\nAI+∞ DEVELOPER CREATION CONTEST · STUDIO\n\n真实录屏：从试玩到缺陷证据\n\n这段 18.8 秒视频记录了 PlayRanger 的任务控制台与真实会话事件，以及由会话状态驱动的 3D 大白。视频为原始录屏剪辑，无配音、无模拟模型结果。\n\n18.80 秒\n1280×720 · 25fps · H.264\n真实运行录屏\nSHA-256：2cc0793b…e38379\n控制台证据\n真实会话完成 4 个动作并确认 1 条奖励违规，提供结构化状态、事件记录、报告与证据下载。\n会话驱动的大白 3D\n3D 场景正常初始化，无 fallback 遮罩；桌宠状态来自最新真实会话，而不是预设表演。\n体验说明：模型未配置时服务明确返回 503 与 mockFallback:false，不使用假 AI 回退。自动试玩测试的是工具自有 Grid Lab 夹具，不声称控制外部游戏。",
+      "navigationStatus": 200,
+      "resources": [
+        {
+          "path": "/assets/demo-companion.png",
+          "status": 200,
+          "duration": 1313
+        },
+        {
+          "path": "/assets/demo-console.png",
+          "status": 200,
+          "duration": 1365
+        }
+      ],
+      "badResources": [],
+      "errors": [],
+      "images": [
+        {
+          "src": "/assets/demo-console.png",
+          "complete": true,
+          "naturalWidth": 1280,
+          "naturalHeight": 720
+        },
+        {
+          "src": "/assets/demo-companion.png",
+          "complete": true,
+          "naturalWidth": 1280,
+          "naturalHeight": 720
+        }
+      ],
+      "links": [
+        {
+          "text": "任务控制台",
+          "path": "/",
+          "download": false
+        },
+        {
+          "text": "大白 3D 桌宠",
+          "path": "/companion.html",
+          "download": false
+        }
+      ],
+      "canvases": 0,
+      "threeOk": false,
+      "fallbackDisplay": null,
+      "buttons": [],
+      "video": {
+        "duration": 18.8,
+        "videoWidth": 1280,
+        "videoHeight": 720,
+        "readyState": 4,
+        "error": null,
+        "playback": {
+          "paused": false,
+          "currentTime": 1.2031,
+          "ended": false
+        },
+        "mp4": {
+          "status": 200,
+          "type": "video/mp4",
+          "bytes": 1302495,
+          "sha256": "2cc0793b2cb5b1b66b13838bb91f0c875eff4ca986247c7b1ab9249188e38379",
+          "localSha256": "2cc0793b2cb5b1b66b13838bb91f0c875eff4ca986247c7b1ab9249188e38379",
+          "matchesLocal": true
+        }
+      }
+    },
+    "companion": {
+      "url": "https://ash2673-playranger-agent.ms.show/companion.html",
+      "title": "PlayRanger · 大白 3D 桌宠",
+      "readyState": "complete",
+      "bodyText": "PlayRanger · 大白 3D\n\n白色机器人吉祥物「大白」· 程序化精细建模 · 状态色随真实运行事件 · 拖拽旋转 / 滚轮缩放\n\n大白巡航中 · 拖拽接管视角 · 状态色：绿=检查通过 · 蓝=重规划 · 橙=策略更新 · 红=确认违规 · 灰=未执行/证据不足\n大白 DABAI\n确认违规 1\n会话 session-",
+      "navigationStatus": 200,
+      "resources": [
+        {
+          "path": "/assets/mascot.png",
+          "status": 200,
+          "duration": 3927
+        },
+        {
+          "path": "/api/agent/history/sessions",
+          "status": 200,
+          "duration": 1270
+        },
+        {
+          "path": "/vendor/OrbitControls.mjs",
+          "status": 200,
+          "duration": 1516
+        },
+        {
+          "path": "/vendor/three.module.mjs",
+          "status": 200,
+          "duration": 2915
+        },
+        {
+          "path": "/vendor/three.core.mjs",
+          "status": 200,
+          "duration": 2285
+        },
+        {
+          "path": "/api/agent/history/sessions",
+          "status": 200,
+          "duration": 657
+        },
+        {
+          "path": "/api/agent/history/sessions",
+          "status": 200,
+          "duration": 192
+        }
+      ],
+      "badResources": [],
+      "errors": [],
+      "images": [
+        {
+          "src": "/assets/mascot.png",
+          "complete": true,
+          "naturalWidth": 1078,
+          "naturalHeight": 1416
+        },
+        {
+          "src": "/assets/mascot.png",
+          "complete": true,
+          "naturalWidth": 1078,
+          "naturalHeight": 1416
+        }
+      ],
+      "links": [],
+      "canvases": 1,
+      "threeOk": true,
+      "fallbackDisplay": "none",
+      "buttons": [],
+      "webgl": {
+        "canvas": true,
+        "width": 3184,
+        "height": 1640,
+        "context": "webgl",
+        "threeOk": true,
+        "fallback": "none",
+        "petText": "确认违规 1",
+        "petSub": "会话 session-"
+      }
+    }
+  },
+  "api": {
+    "capabilities": {
+      "status": 200,
+      "type": "application/json; charset=utf-8",
+      "body": {
+        "tool": "PlayRaanger",
+        "targetKinds": [
+          "test-fixture"
+        ],
+        "externalGameControl": false,
+        "textConfigured": false,
+        "visionConfigured": false,
+        "mockFallback": false,
+        "realModelVerified": false,
+        "sourceEditing": false,
+        "engineAdapters": [],
+        "secondGameCategory": "not-implemented",
+        "sessionResume": {
+          "singleRound": true,
+          "multiRound": "conflict-rejected"
+        }
+      }
+    },
+    "started": {
+      "status": 202,
+      "type": "application/json; charset=utf-8",
+      "body": {
+        "id": "session-db97de9d-d4b4-4d3a-85cc-4ff132bac5b1",
+        "gameId": "grid-fixture",
+        "targetKind": "test-fixture",
+        "requestedProvider": "baseline",
+        "state": "running",
+        "outcome": null,
+        "actions": 0,
+        "violations": 0,
+        "modelCalls": 0,
+        "caseId": null,
+        "caseIds": [],
+        "rounds": 1,
+        "recoveries": 0,
+        "errorCode": null,
+        "events": [
+          {
+            "sequence": 1,
+            "type": "started",
+            "at": "2026-11-30T07:00:47.797Z",
+            "detail": "grid-fixture / baseline / rule-explorer-v1 (not AI)"
+          },
+          {
+            "sequence": 2,
+            "type": "round",
+            "at": "2026-11-30T07:00:47.798Z",
+            "detail": "attempt-1 / round 1 / independent initial state"
+          }
+        ],
+        "attempts": 1,
+        "startedAt": "2026-11-30T07:00:47.796Z",
+        "lastResumedAt": null,
+        "durable": false
+      }
+    },
+    "session": {
+      "status": 200,
+      "body": {
+        "id": "session-db97de9d-d4b4-4d3a-85cc-4ff132bac5b1",
+        "gameId": "grid-fixture",
+        "targetKind": "test-fixture",
+        "requestedProvider": "baseline",
+        "state": "completed",
+        "outcome": "DEFECT_CONFIRMED",
+        "actions": 4,
+        "violations": 1,
+        "modelCalls": 0,
+        "caseId": "case-502971cd-9dab-4aa5-82d7-2e929de474ce",
+        "caseIds": [
+          "case-502971cd-9dab-4aa5-82d7-2e929de474ce"
+        ],
+        "rounds": 1,
+        "recoveries": 0,
+        "errorCode": null,
+        "events": [
+          {
+            "sequence": 1,
+            "type": "started",
+            "at": "2026-11-30T07:00:47.797Z",
+            "detail": "grid-fixture / baseline / rule-explorer-v1 (not AI)"
+          },
+          {
+            "sequence": 2,
+            "type": "round",
+            "at": "2026-11-30T07:00:47.798Z",
+            "detail": "attempt-1 / round 1 / independent initial state"
+          },
+          {
+            "sequence": 3,
+            "type": "submitted",
+            "at": "2026-11-30T07:00:47.801Z",
+            "detail": "action-1: move_east"
+          },
+          {
+            "sequence": 4,
+            "type": "step",
+            "at": "2026-11-30T07:00:47.802Z",
+            "detail": "move_east / 0 violations"
+          },
+          {
+            "sequence": 5,
+            "type": "submitted",
+            "at": "2026-11-30T07:00:47.803Z",
+            "detail": "action-2: move_east"
+          },
+          {
+            "sequence": 6,
+            "type": "step",
+            "at": "2026-11-30T07:00:47.804Z",
+            "detail": "move_east / 0 violations"
+          },
+          {
+            "sequence": 7,
+            "type": "submitted",
+            "at": "2026-11-30T07:00:47.805Z",
+            "detail": "action-3: interact"
+          },
+          {
+            "sequence": 8,
+            "type": "step",
+            "at": "2026-11-30T07:00:47.807Z",
+            "detail": "interact / 0 violations"
+          },
+          {
+            "sequence": 9,
+            "type": "submitted",
+            "at": "2026-11-30T07:00:47.808Z",
+            "detail": "action-4: interact"
+          },
+          {
+            "sequence": 10,
+            "type": "step",
+            "at": "2026-11-30T07:00:47.808Z",
+            "detail": "interact / 1 violations"
+          },
+          {
+            "sequence": 11,
+            "type": "finished",
+            "at": "2026-11-30T07:00:47.816Z",
+            "detail": "attempt-1 / DEFECT_CONFIRMED / case persisted"
+          }
+        ],
+        "attempts": 1,
+        "startedAt": "2026-11-30T07:00:47.796Z",
+        "lastResumedAt": null,
+        "durable": true
+      }
+    },
+    "case": {
+      "status": 200,
+      "body": {
+        "result": {
+          "status": "DEFECT_CONFIRMED",
+          "initial": {
+            "protocolVersion": "0.1",
+            "rng": {
+              "kind": "not_applicable",
+              "seed": null
+            },
+            "state": {
+              "version": "0.1",
+              "episodeId": "episode-01",
+              "tick": 0,
+              "scenario": "duplicate-reward",
+              "player": {
+                "x": 1,
+                "y": 3
+              },
+              "coins": 0,
+              "chests": [
+                {
+                  "id": "chest-a",
+                  "position": {
+                    "x": 3,
+                    "y": 2
+                  },
+                  "opened": false,
+                  "reward": 10
+                },
+                {
+                  "id": "chest-b",
+                  "position": {
+                    "x": 6,
+                    "y": 4
+                  },
+                  "opened": false,
+                  "reward": 15
+                }
+              ],
+              "hasKey": false,
+              "keyPosition": {
+                "x": 6,
+                "y": 2
+              },
+              "exitPosition": {
+                "x": 7,
+                "y": 3
+              },
+              "walls": [
+                {
+                  "x": 4,
+                  "y": 1
+                },
+                {
+                  "x": 4,
+                  "y": 2
+                },
+                {
+                  "x": 4,
+                  "y": 4
+                },
+                {
+                  "x": 4,
+                  "y": 5
+                }
+              ],
+              "terminated": false
+            },
+            "receipts": []
+          },
+          "steps": [
+            {
+              "action": {
+                "command": "move_east",
+                "targetId": null,
+                "durationTicks": 1,
+                "actionId": "action-1",
+                "expectedStateId": "episode-01:0"
+              },
+              "before": {
+                "version": "0.1",
+                "episodeId": "episode-01",
+                "tick": 0,
+                "scenario": "duplicate-reward",
+                "player": {
+                  "x": 1,
+                  "y": 3
+                },
+                "coins": 0,
+                "chests": [
+                  {
+                    "id": "chest-a",
+                    "position": {
+                      "x": 3,
+                      "y": 2
+                    },
+                    "opened": false,
+                    "reward": 10
+                  },
+                  {
+                    "id": "chest-b",
+                    "position": {
+                      "x": 6,
+                      "y": 4
+                    },
+                    "opened": false,
+                    "reward": 15
+                  }
+                ],
+                "hasKey": false,
+                "keyPosition": {
+                  "x": 6,
+                  "y": 2
+                },
+                "exitPosition": {
+                  "x": 7,
+                  "y": 3
+                },
+                "walls": [
+                  {
+                    "x": 4,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 4
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "terminated": false
+              },
+              "after": {
+                "version": "0.1",
+                "episodeId": "episode-01",
+                "tick": 1,
+                "scenario": "duplicate-reward",
+                "player": {
+                  "x": 2,
+                  "y": 3
+                },
+                "coins": 0,
+                "chests": [
+                  {
+                    "id": "chest-a",
+                    "position": {
+                      "x": 3,
+                      "y": 2
+                    },
+                    "opened": false,
+                    "reward": 10
+                  },
+                  {
+                    "id": "chest-b",
+                    "position": {
+                      "x": 6,
+                      "y": 4
+                    },
+                    "opened": false,
+                    "reward": 15
+                  }
+                ],
+                "hasKey": false,
+                "keyPosition": {
+                  "x": 6,
+                  "y": 2
+                },
+                "exitPosition": {
+                  "x": 7,
+                  "y": 3
+                },
+                "walls": [
+                  {
+                    "x": 4,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 4
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "terminated": false
+              },
+              "transition": {
+                "action": {
+                  "command": "move_east",
+                  "targetId": null,
+                  "durationTicks": 1,
+                  "actionId": "action-1",
+                  "expectedStateId": "episode-01:0"
+                },
+                "accepted": true,
+                "reason": null,
+                "fromStateId": "episode-01:0",
+                "toStateId": "episode-01:1",
+                "events": [
+                  {
+                    "type": "moved"
+                  }
+                ]
+              },
+              "assertions": [
+                {
+                  "ruleId": "tick.advances",
+                  "passed": true,
+                  "expected": 1,
+                  "actual": 1,
+                  "actionId": "action-1",
+                  "message": "逻辑步必须恰好推进 1：预期 1，实际 1"
+                },
+                {
+                  "ruleId": "coins.monotonic",
+                  "passed": true,
+                  "expected": 0,
+                  "actual": 0,
+                  "actionId": "action-1",
+                  "message": "金币不得减少"
+                },
+                {
+                  "ruleId": "move.position-matches-command",
+                  "passed": true,
+                  "expected": 1,
+                  "actual": 1,
+                  "actionId": "action-1",
+                  "message": "moved 事件必须对应一个方向的位移"
+                }
+              ],
+              "reason": "规则基线：选择可见、可通行且较少访问的相邻格。"
+            },
+            {
+              "action": {
+                "command": "move_east",
+                "targetId": null,
+                "durationTicks": 1,
+                "actionId": "action-2",
+                "expectedStateId": "episode-01:1"
+              },
+              "before": {
+                "version": "0.1",
+                "episodeId": "episode-01",
+                "tick": 1,
+                "scenario": "duplicate-reward",
+                "player": {
+                  "x": 2,
+                  "y": 3
+                },
+                "coins": 0,
+                "chests": [
+                  {
+                    "id": "chest-a",
+                    "position": {
+                      "x": 3,
+                      "y": 2
+                    },
+                    "opened": false,
+                    "reward": 10
+                  },
+                  {
+                    "id": "chest-b",
+                    "position": {
+                      "x": 6,
+                      "y": 4
+                    },
+                    "opened": false,
+                    "reward": 15
+                  }
+                ],
+                "hasKey": false,
+                "keyPosition": {
+                  "x": 6,
+                  "y": 2
+                },
+                "exitPosition": {
+                  "x": 7,
+                  "y": 3
+                },
+                "walls": [
+                  {
+                    "x": 4,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 4
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "terminated": false
+              },
+              "after": {
+                "version": "0.1",
+                "episodeId": "episode-01",
+                "tick": 2,
+                "scenario": "duplicate-reward",
+                "player": {
+                  "x": 3,
+                  "y": 3
+                },
+                "coins": 0,
+                "chests": [
+                  {
+                    "id": "chest-a",
+                    "position": {
+                      "x": 3,
+                      "y": 2
+                    },
+                    "opened": false,
+                    "reward": 10
+                  },
+                  {
+                    "id": "chest-b",
+                    "position": {
+                      "x": 6,
+                      "y": 4
+                    },
+                    "opened": false,
+                    "reward": 15
+                  }
+                ],
+                "hasKey": false,
+                "keyPosition": {
+                  "x": 6,
+                  "y": 2
+                },
+                "exitPosition": {
+                  "x": 7,
+                  "y": 3
+                },
+                "walls": [
+                  {
+                    "x": 4,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 4
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "terminated": false
+              },
+              "transition": {
+                "action": {
+                  "command": "move_east",
+                  "targetId": null,
+                  "durationTicks": 1,
+                  "actionId": "action-2",
+                  "expectedStateId": "episode-01:1"
+                },
+                "accepted": true,
+                "reason": null,
+                "fromStateId": "episode-01:1",
+                "toStateId": "episode-01:2",
+                "events": [
+                  {
+                    "type": "moved"
+                  }
+                ]
+              },
+              "assertions": [
+                {
+                  "ruleId": "tick.advances",
+                  "passed": true,
+                  "expected": 2,
+                  "actual": 2,
+                  "actionId": "action-2",
+                  "message": "逻辑步必须恰好推进 1：预期 2，实际 2"
+                },
+                {
+                  "ruleId": "coins.monotonic",
+                  "passed": true,
+                  "expected": 0,
+                  "actual": 0,
+                  "actionId": "action-2",
+                  "message": "金币不得减少"
+                },
+                {
+                  "ruleId": "move.position-matches-command",
+                  "passed": true,
+                  "expected": 1,
+                  "actual": 1,
+                  "actionId": "action-2",
+                  "message": "moved 事件必须对应一个方向的位移"
+                }
+              ],
+              "reason": "规则基线：选择可见、可通行且较少访问的相邻格。"
+            },
+            {
+              "action": {
+                "command": "interact",
+                "targetId": "chest-a",
+                "durationTicks": 1,
+                "actionId": "action-3",
+                "expectedStateId": "episode-01:2"
+              },
+              "before": {
+                "version": "0.1",
+                "episodeId": "episode-01",
+                "tick": 2,
+                "scenario": "duplicate-reward",
+                "player": {
+                  "x": 3,
+                  "y": 3
+                },
+                "coins": 0,
+                "chests": [
+                  {
+                    "id": "chest-a",
+                    "position": {
+                      "x": 3,
+                      "y": 2
+                    },
+                    "opened": false,
+                    "reward": 10
+                  },
+                  {
+                    "id": "chest-b",
+                    "position": {
+                      "x": 6,
+                      "y": 4
+                    },
+                    "opened": false,
+                    "reward": 15
+                  }
+                ],
+                "hasKey": false,
+                "keyPosition": {
+                  "x": 6,
+                  "y": 2
+                },
+                "exitPosition": {
+                  "x": 7,
+                  "y": 3
+                },
+                "walls": [
+                  {
+                    "x": 4,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 4
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "terminated": false
+              },
+              "after": {
+                "version": "0.1",
+                "episodeId": "episode-01",
+                "tick": 3,
+                "scenario": "duplicate-reward",
+                "player": {
+                  "x": 3,
+                  "y": 3
+                },
+                "coins": 10,
+                "chests": [
+                  {
+                    "id": "chest-a",
+                    "position": {
+                      "x": 3,
+                      "y": 2
+                    },
+                    "opened": true,
+                    "reward": 10
+                  },
+                  {
+                    "id": "chest-b",
+                    "position": {
+                      "x": 6,
+                      "y": 4
+                    },
+                    "opened": false,
+                    "reward": 15
+                  }
+                ],
+                "hasKey": false,
+                "keyPosition": {
+                  "x": 6,
+                  "y": 2
+                },
+                "exitPosition": {
+                  "x": 7,
+                  "y": 3
+                },
+                "walls": [
+                  {
+                    "x": 4,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 4
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "terminated": false
+              },
+              "transition": {
+                "action": {
+                  "command": "interact",
+                  "targetId": "chest-a",
+                  "durationTicks": 1,
+                  "actionId": "action-3",
+                  "expectedStateId": "episode-01:2"
+                },
+                "accepted": true,
+                "reason": null,
+                "fromStateId": "episode-01:2",
+                "toStateId": "episode-01:3",
+                "events": [
+                  {
+                    "type": "reward",
+                    "targetId": "chest-a",
+                    "amount": 10
+                  }
+                ]
+              },
+              "assertions": [
+                {
+                  "ruleId": "chest.reward.first",
+                  "passed": true,
+                  "expected": 10,
+                  "actual": 10,
+                  "actionId": "action-3",
+                  "message": "奖励符合规则"
+                },
+                {
+                  "ruleId": "chest.opened-marked",
+                  "passed": true,
+                  "expected": 1,
+                  "actual": 1,
+                  "actionId": "action-3",
+                  "message": "交互后宝箱必须标记为已开启"
+                },
+                {
+                  "ruleId": "tick.advances",
+                  "passed": true,
+                  "expected": 3,
+                  "actual": 3,
+                  "actionId": "action-3",
+                  "message": "逻辑步必须恰好推进 1：预期 3，实际 3"
+                },
+                {
+                  "ruleId": "coins.monotonic",
+                  "passed": true,
+                  "expected": 0,
+                  "actual": 10,
+                  "actionId": "action-3",
+                  "message": "金币不得减少"
+                },
+                {
+                  "ruleId": "action.position-unchanged",
+                  "passed": true,
+                  "expected": 1,
+                  "actual": 1,
+                  "actionId": "action-3",
+                  "message": "非移动命令不得改变位置"
+                }
+              ],
+              "reason": "规则基线：验证合法交互及重复交互的奖励约束。"
+            },
+            {
+              "action": {
+                "command": "interact",
+                "targetId": "chest-a",
+                "durationTicks": 1,
+                "actionId": "action-4",
+                "expectedStateId": "episode-01:3"
+              },
+              "before": {
+                "version": "0.1",
+                "episodeId": "episode-01",
+                "tick": 3,
+                "scenario": "duplicate-reward",
+                "player": {
+                  "x": 3,
+                  "y": 3
+                },
+                "coins": 10,
+                "chests": [
+                  {
+                    "id": "chest-a",
+                    "position": {
+                      "x": 3,
+                      "y": 2
+                    },
+                    "opened": true,
+                    "reward": 10
+                  },
+                  {
+                    "id": "chest-b",
+                    "position": {
+                      "x": 6,
+                      "y": 4
+                    },
+                    "opened": false,
+                    "reward": 15
+                  }
+                ],
+                "hasKey": false,
+                "keyPosition": {
+                  "x": 6,
+                  "y": 2
+                },
+                "exitPosition": {
+                  "x": 7,
+                  "y": 3
+                },
+                "walls": [
+                  {
+                    "x": 4,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 4
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "terminated": false
+              },
+              "after": {
+                "version": "0.1",
+                "episodeId": "episode-01",
+                "tick": 4,
+                "scenario": "duplicate-reward",
+                "player": {
+                  "x": 3,
+                  "y": 3
+                },
+                "coins": 20,
+                "chests": [
+                  {
+                    "id": "chest-a",
+                    "position": {
+                      "x": 3,
+                      "y": 2
+                    },
+                    "opened": true,
+                    "reward": 10
+                  },
+                  {
+                    "id": "chest-b",
+                    "position": {
+                      "x": 6,
+                      "y": 4
+                    },
+                    "opened": false,
+                    "reward": 15
+                  }
+                ],
+                "hasKey": false,
+                "keyPosition": {
+                  "x": 6,
+                  "y": 2
+                },
+                "exitPosition": {
+                  "x": 7,
+                  "y": 3
+                },
+                "walls": [
+                  {
+                    "x": 4,
+                    "y": 1
+                  },
+                  {
+                    "x": 4,
+                    "y": 2
+                  },
+                  {
+                    "x": 4,
+                    "y": 4
+                  },
+                  {
+                    "x": 4,
+                    "y": 5
+                  }
+                ],
+                "terminated": false
+              },
+              "transition": {
+                "action": {
+                  "command": "interact",
+                  "targetId": "chest-a",
+                  "durationTicks": 1,
+                  "actionId": "action-4",
+                  "expectedStateId": "episode-01:3"
+                },
+                "accepted": true,
+                "reason": null,
+                "fromStateId": "episode-01:3",
+                "toStateId": "episode-01:4",
+                "events": [
+                  {
+                    "type": "reward",
+                    "targetId": "chest-a",
+                    "amount": 10
+                  }
+                ]
+              },
+              "assertions": [
+                {
+                  "ruleId": "chest.reward.once",
+                  "passed": false,
+                  "expected": 0,
+                  "actual": 10,
+                  "actionId": "action-4",
+                  "message": "奖励异常：预期 +0，实际 +10"
+                },
+                {
+                  "ruleId": "chest.opened-marked",
+                  "passed": true,
+                  "expected": 1,
+                  "actual": 1,
+                  "actionId": "action-4",
+                  "message": "交互后宝箱必须标记为已开启"
+                },
+                {
+                  "ruleId": "tick.advances",
+                  "passed": true,
+                  "expected": 4,
+                  "actual": 4,
+                  "actionId": "action-4",
+                  "message": "逻辑步必须恰好推进 1：预期 4，实际 4"
+                },
+                {
+                  "ruleId": "coins.monotonic",
+                  "passed": true,
+                  "expected": 10,
+                  "actual": 20,
+                  "actionId": "action-4",
+                  "message": "金币不得减少"
+                },
+                {
+                  "ruleId": "action.position-unchanged",
+                  "passed": true,
+                  "expected": 1,
+                  "actual": 1,
+                  "actionId": "action-4",
+                  "message": "非移动命令不得改变位置"
+                }
+              ],
+              "reason": "规则基线：验证合法交互及重复交互的奖励约束。"
+            }
+          ],
+          "provider": {
+            "mode": "baseline",
+            "model": "rule-explorer-v1 (not AI)"
+          },
+          "recoveries": [],
+          "modelCalls": 0,
+          "error": null
+        },
+        "report": "# PlayRanger 测试报告\n\n## 结论\n\n- 状态：**DEFECT_CONFIRMED**\n- 违规规则：`chest.reward.once`\n- 执行源：baseline / rule-explorer-v1 (not AI)\n\n## 证据\n\n| 项 | 值 |\n|---|---|\n| 动作 | 4（接受 4） |\n| 断言 | 16 |\n| 违规 | 1 |\n| 模型调用 | 0 |\n| 随机性 | not_applicable；种子 null（不适用） |\n\n文件：`initial_state.json`、`rng.json`、`actions.jsonl`、`result.json`、`manifest.json`；\n0.2 起另含 `build_info.json`。\n\n## 实际测试过程（结构化状态，不是视觉观察）\n\n初始位置：(1, 3)；初始金币：0；宝箱数量：2。\n1. move_east：位置 (1,3) → (2,3)；金币 0 → 0；接受 true；事件 moved。\n2. move_east：位置 (2,3) → (3,3)；金币 0 → 0；接受 true；事件 moved。\n3. interact / chest-a：位置 (3,3) → (3,3)；金币 0 → 10；接受 true；事件 reward。\n4. interact / chest-a：位置 (3,3) → (3,3)；金币 10 → 20；接受 true；事件 reward。\n\n## 问题定位与修复边界\n\n- 第 4 步 / action-4 / chest.reward.once：预期 0，实际 10。奖励异常：预期 +0，实际 +10\n候选改法 A：检查重复领取的幂等守卫，仅调整奖励结算组件；不改角色、地图和关卡。\n候选改法 B：检查交互入口是否重复派发，并验证下游结算仍有幂等保护；范围可能涉及入口与结算两个组件。\n对公开夹具优先验证 A；真实项目仍需源码定位，不能仅凭轨迹认定根因。本报告未执行修改，实际文件和行数未知。\n验收至少包括首次领取、重复领取、不同宝箱和原完整路径；隔离补丁通过后仍需人工审批。\n\n## 限制\n\n- duplicate-reward 为公开披露的预置缺陷，不是在生产游戏中自然发现。\n- 规则基线不是 AI；本地/远程模型调用以 provider 字段为准。\n- 当前为离散回合模型，未验证物理、网络或原生游戏。\n- 修复演示使用受限安全模板；不支持执行任意模型生成代码。\n- 本报告由证据包自身生成；哈希证明文件未被改动，不证明日志内容真实。\n\n## 未知（未验证）\n\n- 物理、网络、原生输入与帧时序未验证。\n- 视觉、美术风格与手感未验证。\n- 未使用真实模型 / VLM：本报告不含其效果结论。\n- 未做跨机器复跑：确定性结论仅在同一构建、同一 Node 版本下成立。\n\n## 完整动作\n\n```json\n[\n  {\n    \"command\": \"move_east\",\n    \"targetId\": null,\n    \"durationTicks\": 1,\n    \"actionId\": \"action-1\",\n    \"expectedStateId\": \"episode-01:0\"\n  },\n  {\n    \"command\": \"move_east\",\n    \"targetId\": null,\n    \"durationTicks\": 1,\n    \"actionId\": \"action-2\",\n    \"expectedStateId\": \"episode-01:1\"\n  },\n  {\n    \"command\": \"interact\",\n    \"targetId\": \"chest-a\",\n    \"durationTicks\": 1,\n    \"actionId\": \"action-3\",\n    \"expectedStateId\": \"episode-01:2\"\n  },\n  {\n    \"command\": \"interact\",\n    \"targetId\": \"chest-a\",\n    \"durationTicks\": 1,\n    \"actionId\": \"action-4\",\n    \"expectedStateId\": \"episode-01:3\"\n  }\n]\n```\n"
+      }
+    },
+    "modelRefusal": {
+      "status": 503,
+      "type": "application/json; charset=utf-8",
+      "body": {
+        "error": "MODEL_NOT_CONFIGURED",
+        "mockFallback": false
+      }
+    }
+  },
+  "visualEvidence": {
+    "normal": [
+      {
+        "path": "evidence/normal/report.json",
+        "status": 200,
+        "bytes": 2693,
+        "type": "application/json; charset=utf-8"
+      },
+      {
+        "path": "evidence/normal/manifest.json",
+        "status": 200,
+        "bytes": 5933,
+        "type": "application/json; charset=utf-8"
+      },
+      {
+        "path": "evidence/normal/actions.jsonl",
+        "status": 200,
+        "bytes": 2877,
+        "type": "application/x-ndjson; charset=utf-8"
+      },
+      {
+        "path": "evidence/normal/report.md",
+        "status": 200,
+        "bytes": 1907,
+        "type": "text/markdown; charset=utf-8"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000001.png",
+        "status": 200,
+        "bytes": 62005,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000002.png",
+        "status": 200,
+        "bytes": 64106,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000003.png",
+        "status": 200,
+        "bytes": 71155,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000004.png",
+        "status": 200,
+        "bytes": 76665,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000005.png",
+        "status": 200,
+        "bytes": 81513,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000006.png",
+        "status": 200,
+        "bytes": 85470,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000007.png",
+        "status": 200,
+        "bytes": 85083,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000008.png",
+        "status": 200,
+        "bytes": 84939,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000009.png",
+        "status": 200,
+        "bytes": 82847,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000010.png",
+        "status": 200,
+        "bytes": 82760,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/normal/frames/frame-000011.png",
+        "status": 200,
+        "bytes": 81411,
+        "type": "image/png"
+      }
+    ],
+    "duplicate-reward": [
+      {
+        "path": "evidence/duplicate-reward/report.json",
+        "status": 200,
+        "bytes": 2848,
+        "type": "application/json; charset=utf-8"
+      },
+      {
+        "path": "evidence/duplicate-reward/manifest.json",
+        "status": 200,
+        "bytes": 5933,
+        "type": "application/json; charset=utf-8"
+      },
+      {
+        "path": "evidence/duplicate-reward/actions.jsonl",
+        "status": 200,
+        "bytes": 2877,
+        "type": "application/x-ndjson; charset=utf-8"
+      },
+      {
+        "path": "evidence/duplicate-reward/report.md",
+        "status": 200,
+        "bytes": 1963,
+        "type": "text/markdown; charset=utf-8"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000001.png",
+        "status": 200,
+        "bytes": 62601,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000002.png",
+        "status": 200,
+        "bytes": 66891,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000003.png",
+        "status": 200,
+        "bytes": 71722,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000004.png",
+        "status": 200,
+        "bytes": 77242,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000005.png",
+        "status": 200,
+        "bytes": 82385,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000006.png",
+        "status": 200,
+        "bytes": 85678,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000007.png",
+        "status": 200,
+        "bytes": 85680,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000008.png",
+        "status": 200,
+        "bytes": 85567,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000009.png",
+        "status": 200,
+        "bytes": 85711,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000010.png",
+        "status": 200,
+        "bytes": 82904,
+        "type": "image/png"
+      },
+      {
+        "path": "evidence/duplicate-reward/frames/frame-000011.png",
+        "status": 200,
+        "bytes": 82515,
+        "type": "image/png"
+      }
+    ],
+    "blocked-route": [
+      {
+        "path": "evidence/blocked-route/report.json",
+        "status": 200,
+        "bytes": 2055,
+        "type": "application/json; charset=utf-8"
+      },
+      {
+        "path": "evidence/blocked-route/manifest.json",
+        "status": 200,
+        "bytes": 1098,
+        "type": "application/json; charset=utf-8"
+      },
+      {
+        "path": "evidence/blocked-route/actions.jsonl",
+        "status": 200,
+        "bytes": 0,
+        "type": "application/x-ndjson; charset=utf-8"
+      },
+      {
+        "path": "evidence/blocked-route/report.md",
+        "status": 200,
+        "bytes": 1659,
+        "type": "text/markdown; charset=utf-8"
+      },
+      {
+        "path": "evidence/blocked-route/frames/frame-000001.png",
+        "status": 200,
+        "bytes": 62293,
+        "type": "image/png"
+      }
+    ]
+  },
+  "summary": {
+    "allPagesLoaded": true,
+    "pageErrors": {
+      "console": [],
+      "visual": [],
+      "demo": [],
+      "companion": []
+    },
+    "badResources": {
+      "console": [],
+      "visual": [],
+      "demo": [],
+      "companion": []
+    },
+    "capabilitiesStatus": 200,
+    "baselineTerminalState": "completed",
+    "baselineOutcome": "DEFECT_CONFIRMED",
+    "caseStatus": 200,
+    "modelRefusalStatus": 503,
+    "modelRefusalError": "MODEL_NOT_CONFIGURED",
+    "modelRefusalMockFallback": false,
+    "visualEvidenceAll200": true,
+    "videoPlaybackAdvanced": true,
+    "videoMatchesLocal": true,
+    "companionWebgl": "webgl",
+    "companionFallbackHidden": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "0.1",
+  "targetId": "playranger",
+  "provenance": "人工划定：产品代码 = packages/*/src、apps/grid-game/src 与 fixtures（duplicate-reward 缺陷夹具被 model.ts 真实 import）；测试 = tests 下的 *.test.ts；契约 = examples 下两份 JSON。assets 与 docs 不进图。",
+  "sources": ["packages", "apps/grid-game/src", "fixtures"],
+  "tests": ["tests"],
+  "contracts": ["examples/asset-contract-grid-game.json", "examples/patrol-self-test.json"],
+  "alwaysRun": ["tests/imports.test.ts"]
+}

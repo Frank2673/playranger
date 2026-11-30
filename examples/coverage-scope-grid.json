@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "targetId": "grid-fixture",
+  "provenance": "人工核对 apps/grid-game/src/game/model.ts：createInitialState 建 9×7 网格（x 0..8，y 0..6），默认场景墙体为 (4,1)(4,2)(4,4)(4,5) 四格；blocked-route 场景会多一格 (4,3)，本范围不含它，因此分母偏大、覆盖率偏低（宁低估不高估）。动作表取自 legalActions 与 applyCommand；可交互对象取自 createInitialState 的两只宝箱。",
+  "space": {
+    "kind": "grid",
+    "width": 9,
+    "height": 7,
+    "unreachable": [
+      { "x": 4, "y": 1 },
+      { "x": 4, "y": 2 },
+      { "x": 4, "y": 4 },
+      { "x": 4, "y": 5 }
+    ]
+  },
+  "actionTypes": ["move_north", "move_south", "move_east", "move_west", "interact", "wait"],
+  "interactables": ["chest-a", "chest-b"]
+}

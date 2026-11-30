@@ -1,0 +1,57 @@
+{
+  "name": "playranger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "playranger": "bin/playranger.mjs",
+    "playranger-cli": "bin/playranger.mjs"
+  },
+  "files": [
+    "bin",
+    "packages",
+    "apps/grid-game/src",
+    "fixtures",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "tsconfig.json"
+  ],
+  "workspaces": ["apps/grid-game", "packages/protocol", "packages/sdk-web", "packages/runner"],
+  "engines": {"node": ">=24.0.0"},
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4317",
+    "control": "tsx packages/runner/src/control-server.ts",
+    "batch": "tsx packages/runner/src/testing-main.ts batch",
+    "pilot": "tsx packages/runner/src/testing-main.ts pilot",
+    "onboarding": "tsx packages/runner/src/onboarding-main.ts",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:browser": "vitest run --config vitest.browser.config.ts",
+    "check": "tsx packages/runner/src/check.ts",
+    "perf": "tsx packages/runner/src/perf.ts",
+    "docs:check": "tsx packages/runner/src/docs-check.ts",
+    "freeze": "tsx packages/runner/src/freeze.ts",
+    "submit": "tsx packages/runner/src/submission.ts",
+    "verify:cycle": "tsx scripts/verify-cycle.ts",
+    "demo": "tsx packages/runner/src/cli.ts demo",
+    "list": "tsx packages/runner/src/cli.ts list",
+    "cli": "tsx packages/runner/src/cli.ts"
+  },
+  "dependencies": {
+    "lucide": "1.70.0",
+    "phaser": "3.90.0",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3",
+    "vite": "8.3.6",
+    "vitest": "5.1.0"
+  }
+}

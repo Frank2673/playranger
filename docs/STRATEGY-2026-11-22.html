@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayRaanger · Agent 对标与试点决策</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #182629; --muted: #526369; --paper: #f5f8f7; --white: #fff;
+    --line: #cbd7d5; --teal: #00675a; --blue: #244c85; --rust: #963e21;
+    --teal-bg: #e0f2eb; --blue-bg: #e7effa; --rust-bg: #fae9de;
+    font: 16px/1.6 "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--paper); }
+  a { color: var(--teal); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  h1, h2, h3, p, figure, dl, dd { margin: 0; }
+  h1, h2 { font-family: Georgia, "Microsoft YaHei UI", "PingFang SC", serif; line-height: 1.27; }
+  h1 { font-size: 40px; }
+  h2 { font-size: 28px; margin-bottom: 10px; }
+  h3 { font-size: 18px; margin-bottom: 8px; }
+  small, .muted, figcaption { color: var(--muted); }
+  .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+  .mast { background: var(--ink); color: #f4faf8; }
+  .mast .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 10px; font-size: 14px; }
+  .intro { padding-block: 25px 22px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(115deg, #f3faf6, #eef5f8 72%, #f6f8f7); }
+  .intro p { margin-top: 10px; max-width: 64ch; }
+  nav { display: flex; gap: 7px 22px; flex-wrap: wrap; margin-top: 15px; font-size: 14px; }
+  section { padding-block: 23px; border-bottom: 1px solid var(--line); }
+  .section-head { margin-bottom: 14px; }
+  .scroll { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .matrix { min-width: 765px; table-layout: fixed; }
+  th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { background: #e7efed; }
+  tbody tr:last-child > * { border-bottom: none; }
+  tbody th { white-space: nowrap; }
+  .matrix td:nth-child(2), .matrix td:nth-child(3) { background: #f4faf7; }
+  .matrix td:nth-child(4), .matrix td:nth-child(5) { background: #f2f6fc; }
+  .matrix td:last-child { background: #faf1eb; }
+  .note { font-size: 14px; margin-top: 10px; color: var(--muted); }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; align-items: start; }
+  figure { min-width: 0; }
+  .chart { margin: 10px 0 8px; padding-block: 5px; border-block: 1px solid var(--line); }
+  .metric { display: grid; grid-template-columns: 100px minmax(0, 1fr) 76px; gap: 10px; align-items: center; min-height: 38px; font-size: 14px; }
+  .metric b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .track { display: block; background: #e1e9e7; block-size: 13px; }
+  .bar { display: block; height: 100%; width: var(--v); background: var(--teal); }
+  #prototype .bar { background: var(--blue); }
+  figcaption { font-size: 14px; }
+  .flow { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .flow li { background: var(--white); border-top: 3px solid var(--teal); padding: 10px; min-height: 75px; }
+  .flow b { display: block; }
+  .flow small { display: block; }
+  .targets { margin-top: 14px; }
+  button, input { font: inherit; }
+  fieldset { margin: 0 0 13px; padding: 0; border: 0; }
+  legend { font-weight: bold; padding: 0 0 7px; }
+  .segments { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 4px; cursor: pointer; min-height: 40px; padding: 5px 12px; }
+  button[aria-pressed="true"] { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  label { display: block; font-size: 14px; }
+  input { display: block; width: 100%; padding: 7px; background: var(--white); color: var(--ink); border: 1px solid #859b95; border-radius: 4px; font-variant-numeric: tabular-nums; }
+  input:invalid { border-color: var(--rust); }
+  .results { min-height: 238px; padding: 12px 0; border-block: 1px solid var(--line); }
+  .results div { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; gap: 8px; padding: 5px 0; }
+  .results dd { text-align: right; color: var(--teal); font-weight: bold; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .results .loss { color: var(--rust); }
+  .stock { font-size: 14px; color: var(--blue); }
+  footer { padding-block: 18px 32px; }
+  footer nav { margin-top: 6px; }
+  @media (max-width: 740px) {
+    .wrap { width: calc(100% - 32px); }
+    h1 { font-size: 30px; }
+    h2 { font-size: 24px; }
+    .split { grid-template-columns: 1fr; gap: 19px; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .matrix th:first-child { position: sticky; left: 0; z-index: 1; background: #e7efed; }
+  }
+  @media print {
+    .wrap { width: 100%; }
+    .scroll { overflow: visible; }
+    .matrix { min-width: 0; }
+    .mast, thead th, .track, .bar { print-color-adjust: exact; }
+    section, figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mast"><div class="wrap"><strong>PlayRaanger</strong><span>产品决策 · 2026-11-22</span></div></div>
+  <div class="intro">
+    <div class="wrap">
+      <h1>游戏试玩与回归 Agent</h1>
+      <p>首发交付：一个授权构建环境、三条高风险路径、可复跑的缺陷证据和好坏版本对照。</p>
+      <nav aria-label="看板目录">
+        <a href="#landscape">01 能力对比</a><a href="#evidence">02 市场与实测</a>
+        <a href="#workflow">03 交付与验收</a><a href="#economics">04 收支推演</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="landscape">
+    <div class="section-head">
+      <h2>01 全链路能力矩阵</h2>
+      <p class="muted">前四列为公开可见工作流，不是性能排名；最后一列为计划。<a href="STRATEGY-2026-11-22-MARKET.md#5-来源登记">查看来源 S1–S4</a></p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Agent 能力对比表">
+      <table class="matrix">
+        <thead><tr><th scope="col">环节</th><th scope="col">扣子 · 国内</th><th scope="col">Qoder CN · 国内</th><th scope="col">ChatGPT Work</th><th scope="col">Devin</th><th scope="col">PlayRaanger · 计划</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">01 入口</th><td>项目、对话</td><td>工作区、CLI</td><td>任务、计划触发</td><td>会话、工单</td><td>构建、用例、授权</td></tr>
+          <tr><th scope="row">02 上下文</th><td>文件、团队素材</td><td>项目知识、工具</td><td>工作应用、项目文件</td><td>仓库、知识、Playbook</td><td>规则、版本、状态投影</td></tr>
+          <tr><th scope="row">03 决策</th><td>技能与任务编排</td><td>任务计划、轮次</td><td>长程任务、工具选用</td><td>可干预的研发会话</td><td>确定性基线、预算探索</td></tr>
+          <tr><th scope="row">04 执行</th><td>桌面与云设备</td><td>CLI、云端执行</td><td>云浏览器、桌面</td><td>开发环境、预览</td><td>客户机、真实输入</td></tr>
+          <tr><th scope="row">05 反馈</th><td>状态、跨端接续</td><td>事件、审批</td><td>改方向、暂停确认</td><td>状态、测试录像</td><td>首个分歧、失败仍留档</td></tr>
+          <tr><th scope="row">06 交付</th><td>项目文件、报告</td><td>改动、测试结果</td><td>文档、表格、报告</td><td>变更、测试及录像</td><td>坏版失败、好版通过</td></tr>
+          <tr><th scope="row">07 复用</th><td>项目资产</td><td>知识、自动化</td><td>项目、部分计划触发</td><td>Playbook、排程</td><td>签字晋升回归库</td></tr>
+          <tr><th scope="row">08 权限</th><td>授权文件与工具</td><td>工具和运行策略</td><td>工作区及用户授权</td><td>仓库、环境权限</td><td>默认不出站、用量封顶</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">闭源规划算法、模型路由、成本与隔离实现未公开；不将未知标成没有。</p>
+    <div class="scroll targets" tabindex="0" role="region" aria-label="游戏工具对照表">
+      <table>
+        <thead><tr><th scope="col">替代工具</th><th scope="col">优势</th><th scope="col">对照试验</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Airtest / Poco</th><td>定位、脚本/录制、设备重放</td><td>跑同一路径，比较首个可复跑缺陷的人时</td></tr>
+          <tr><th scope="row">nunu.ai</th><td>状态 SDK、Bug Review、自托管运行器</td><td>同一异常盲审报告，比较独立重放与补问</td></tr>
+          <tr><th scope="row">modl 游戏测试</th><td>无需深接入的试玩；视频、日志、性能</td><td>区分首次有证据耗时和规则判定深度</td></tr>
+          <tr><th scope="row">GameDriver</th><td>多设备与多引擎、代运营</td><td>比较本地单项目接入和回归交接</td></tr>
+          <tr><th scope="row">AltTester</th><td>引擎对象、录制、CLI/CI</td><td>比较脚本维护与设计变更选集</td></tr>
+          <tr><th scope="row">PlaytestCloud</th><td>真人体验、录像与访谈</td><td>互补，不用自动完成率衡量好不好玩</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="evidence">
+    <h2>02 市场背景与历史证据</h2>
+    <div class="split">
+      <figure id="market">
+        <h3>中国游戏市场实际销售收入</h3>
+        <p class="muted">亿元人民币 · 零起点 · 比例尺 0–4,000</p>
+        <div class="chart">
+          <div class="metric"><span>2023 年</span><span class="track" aria-hidden="true"><span class="bar" style="--v:75.741%"></span></span><b>3,029.64</b></div>
+          <div class="metric"><span>2024 年</span><span class="track" aria-hidden="true"><span class="bar" style="--v:81.446%"></span></span><b>3,257.83</b></div>
+          <div class="metric"><span>2025 年</span><span class="track" aria-hidden="true"><span class="bar" style="--v:87.697%"></span></span><b>3,507.89</b></div>
+        </div>
+        <figcaption>行业报告（S11）。2026 上半年 1,884.50 亿元，同比 +12.17%，不并入全年柱图。行业收入不是 QA 工具市场规模。<a href="STRATEGY-2026-11-22-MARKET.md#5-来源登记">来源与口径</a></figcaption>
+      </figure>
+      <figure id="prototype">
+        <h3>本项目历史缺陷阶段计数</h3>
+        <p class="muted">2026-11-12 仓内账本 · 零起点 · 比例尺 0–30</p>
+        <div class="chart">
+          <div class="metric"><span>发现</span><span class="track" aria-hidden="true"><span class="bar" style="--v:96.667%"></span></span><b>29</b></div>
+          <div class="metric"><span>重放一致</span><span class="track" aria-hidden="true"><span class="bar" style="--v:60%"></span></span><b>18</b></div>
+          <div class="metric"><span>最小化</span><span class="track" aria-hidden="true"><span class="bar" style="--v:3.333%"></span></span><b>1</b></div>
+          <div class="metric"><span>固化</span><span class="track" aria-hidden="true"><span class="bar" style="--v:3.333%"></span></span><b>1</b></div>
+        </div>
+        <figcaption>465 个本地运行，256 个无法归属；模型调用 0。各阶段不当客户漏斗，不算转化率。<a href="VALUE-REPORT.md">仓内证据</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="workflow">
+    <h2>03 团队交付链</h2>
+    <ol class="flow">
+      <li><b>01 构建</b><small>客户授权 · 路径与规则签字</small></li>
+      <li><b>02 试玩</b><small>固定套件 · 受限探索</small></li>
+      <li><b>03 复现</b><small>同签名重放 · 缩减操作</small></li>
+      <li><b>04 验修</b><small>坏版失败 · 修复版通过</small></li>
+      <li><b>05 回归</b><small>QA 签字 · 后续构建复用</small></li>
+    </ol>
+    <div class="scroll targets" tabindex="0" role="region" aria-label="试点效果门槛">
+      <table>
+        <thead><tr><th scope="col">试点指标</th><th scope="col">继续门槛</th><th scope="col">客户实测</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">交接主动人时</th><td>同口径配对中位下降 ≥30%</td><td>未采集</td></tr>
+          <tr><th scope="row">独立复跑成功率</th><td>≥85%；待复跑为分母</td><td>未采集</td></tr>
+          <tr><th scope="row">缺陷报告精度</th><td>≥90%；有人工裁决为分母</td><td>未采集</td></tr>
+          <tr><th scope="row">客户接入主动人时</th><td>≤4 小时 / 项目</td><td>未采集</td></tr>
+          <tr><th scope="row">供应方续期维护</th><td>基准 ≤2 小时 / 项目 / 月</td><td>未采集</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">门槛是验收目标。试点小样本只用于决策，不当统计显著性或通用收益承诺。</p>
+  </section>
+  <section id="economics">
+    <div class="section-head">
+      <h2>04 项目订阅收支推演</h2>
+      <p class="muted">人民币 · 未税 · 情景假设，非实际收款。试点费不计入月订阅收入。</p>
+    </div>
+    <div class="split">
+      <form id="calculator">
+        <fieldset>
+          <legend>成本情景</legend>
+          <div class="segments">
+            <button type="button" data-case="lean" aria-pressed="false">低接触</button>
+            <button type="button" data-case="base" aria-pressed="true">基准</button>
+            <button type="button" data-case="heavy" aria-pressed="false">重支持</button>
+          </div>
+        </fieldset>
+        <div class="inputs">
+          <label>订阅价 / 项目 / 月<input id="price" name="price" type="number" min="0" max="1000000" step="1" value="2999" required></label>
+          <label>支持时长 / 项目 / 月（小时）<input id="hours" name="hours" type="number" min="0" max="1000" step="0.5" value="2" required></label>
+          <label>已付款活跃项目（个）<input id="projects" name="projects" type="number" min="0" max="10000" step="1" value="9" required></label>
+          <label>每月固定开销<input id="fixed" name="fixed" type="number" min="0" max="10000000" step="1" value="18000" required></label>
+        </div>
+        <p id="assumptions" class="note">执行 200 + 推理 120 + 存储 40 + 运营 100；支持 ¥160/小时，支付费 0.6%。</p>
+        <noscript><p class="note">未启用 JavaScript；右侧为基准快照。</p></noscript>
+      </form>
+      <div>
+        <h3>月度结果</h3>
+        <p id="validation" class="note" role="status"></p>
+        <dl class="results" aria-live="polite">
+          <div><dt>单项目直接成本</dt><dd id="cost">¥797.99</dd></div>
+          <div><dt>单项目月贡献</dt><dd id="contribution">¥2,201.01</dd></div>
+          <div><dt>单项目贡献率</dt><dd id="margin">73.4%</dd></div>
+          <div><dt>覆盖固定支出所需项目</dt><dd id="break-even">9</dd></div>
+          <div><dt>当前月订阅收入</dt><dd id="mrr">¥26,991.00</dd></div>
+          <div><dt>贡献减固定开销</dt><dd id="net">¥1,809.05</dd></div>
+        </dl>
+        <p class="note">目标项目数 = 固定开销 ÷ 单项目贡献，向上取整；直接成本不可覆盖时显示不可达。结果不是净利润。</p>
+      </div>
+    </div>
+    <figure class="targets">
+      <h3>前三月收款与固定支出后的缺口</h3>
+      <p class="stock">固定基准情景，不随上方输入变化 · 条长代表金额绝对值 · 比例尺 0–25,000 元</p>
+      <div class="chart">
+        <div class="metric"><span>M1 收款</span><span class="track" aria-hidden="true"><span class="bar" style="--v:27.2%"></span></span><b>6,800</b></div>
+        <div class="metric"><span>M1 资金缺口</span><span class="track" aria-hidden="true"><span class="bar" style="--v:63.324%;background:var(--rust)"></span></span><b>-15,831</b></div>
+        <div class="metric"><span>M2 收款</span><span class="track" aria-hidden="true"><span class="bar" style="--v:66.396%"></span></span><b>16,599</b></div>
+        <div class="metric"><span>M2 资金缺口</span><span class="track" aria-hidden="true"><span class="bar" style="--v:45.844%;background:var(--rust)"></span></span><b>-11,461</b></div>
+        <div class="metric"><span>M3 收款</span><span class="track" aria-hidden="true"><span class="bar" style="--v:90.388%"></span></span><b>22,597</b></div>
+        <div class="metric"><span>M3 资金缺口</span><span class="track" aria-hidden="true"><span class="bar" style="--v:28.236%;background:var(--rust)"></span></span><b>-7,059</b></div>
+      </div>
+      <figcaption>三个月收款 45,996 元，扣对应直接成本和固定支出后的累计缺口约 34,350 元。<a href="STRATEGY-2026-11-22-BUSINESS.md">完整成本与现金假设</a></figcaption>
+    </figure>
+  </section>
+</main>
+<footer class="wrap">
+  <strong>执行文档</strong>
+  <nav aria-label="执行文档">
+    <a href="STRATEGY-2026-11-22-MARKET.md">竞品与来源</a>
+    <a href="STRATEGY-2026-11-22-TECH.md">工程实现与验收</a>
+    <a href="STRATEGY-2026-11-22-BUSINESS.md">定价与现金流</a>
+  </nav>
+</footer>
+<script>
+  const presets = {
+    lean: { execution: 150, inference: 60, storage: 20, operations: 80, hours: 1 },
+    base: { execution: 200, inference: 120, storage: 40, operations: 100, hours: 2 },
+    heavy: { execution: 350, inference: 400, storage: 80, operations: 140, hours: 6 },
+  };
+  const get = (id) => document.getElementById(id);
+  const inputs = ["price", "hours", "projects", "fixed"].map(get);
+  const results = ["cost", "contribution", "margin", "break-even", "mrr", "net"];
+  const buttons = [...document.querySelectorAll("[data-case]")];
+  const yuan = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" });
+  const count = new Intl.NumberFormat("zh-CN");
+  let selected = "base";
+
+  function update() {
+    if (inputs.some((input) => !input.validity.valid)) {
+      results.forEach((id) => { get(id).textContent = "—"; });
+      get("validation").textContent = "请输入各项允许范围内的数值。";
+      return;
+    }
+    get("validation").textContent = "";
+    const [price, hours, projects, fixed] = inputs.map((input) => input.valueAsNumber);
+    const { execution, inference, storage, operations } = presets[selected];
+    const cost = (execution + inference + storage + operations + hours * 160) * 100 + price * 0.6;
+    const contribution = price * 100 - cost;
+    const net = contribution * projects - fixed * 100;
+    get("cost").textContent = yuan.format(cost / 100);
+    get("contribution").textContent = yuan.format(contribution / 100);
+    get("margin").textContent = price > 0 ? `${(contribution / price).toFixed(1)}%` : "不适用";
+    get("break-even").textContent = fixed === 0 ? "0" : contribution > 0 ? count.format(Math.ceil(fixed * 100 / contribution)) : "不可达";
+    get("mrr").textContent = yuan.format(price * projects);
+    get("net").textContent = yuan.format(net / 100);
+    get("net").classList.toggle("loss", net < 0);
+    get("contribution").classList.toggle("loss", contribution < 0);
+    get("assumptions").textContent = `执行 ${execution} + 推理 ${inference} + 存储 ${storage} + 运营 ${operations}；支持 ¥160/小时，支付费 0.6%。`;
+  }
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    selected = button.dataset.case;
+    get("hours").value = presets[selected].hours;
+    buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    update();
+  }));
+  get("calculator").addEventListener("input", update);
+  get("calculator").addEventListener("submit", (event) => event.preventDefault());
+  update();
+</script>
+</body>
+</html>

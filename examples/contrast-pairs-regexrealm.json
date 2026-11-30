@@ -1,0 +1,9 @@
+{
+  "version": "0.1",
+  "pairs": [
+    { "name": "panel_vs_bg", "fg": "#202E3E", "bg": "#070A10", "kind": "surface" },
+    { "name": "mech_dark_vs_ground", "fg": "#2E3947", "bg": "#14181F", "kind": "surface" },
+    { "name": "white_on_gold", "fg": "#EAF1FA", "bg": "#FFD91A", "kind": "text" },
+    { "name": "ink_on_panel", "fg": "#EAF1FA", "bg": "#070A10", "kind": "text" }
+  ]
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PlayRanger · 大白 3D 桌宠</title>
+<style>
+  html,body{margin:0;height:100%;background:#05081a;color:#e9efff;font-family:"Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+  #hud{position:fixed;top:16px;left:20px;z-index:5;pointer-events:none}
+  #hud h1{margin:0;font-size:20px;letter-spacing:.02em}
+  #hud h1 b{color:#2dd4a7}
+  #hud p{margin:4px 0 0;font-size:12px;color:#8b98c9}
+  #tip{position:fixed;bottom:14px;left:20px;font-size:12px;color:#8b98c9;z-index:5}
+  #fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;z-index:9;background:#05081a}
+  #fallback img{max-height:70vh;border-radius:16px;border:1px solid #202c5c}
+  canvas{display:block}
+  #pet{position:fixed;right:18px;bottom:18px;z-index:6;display:flex;align-items:center;gap:10px;
+       padding:10px 14px 10px 10px;border-radius:16px;background:rgba(12,19,48,.82);
+       border:1px solid #202c5c;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.4);
+       cursor:grab;user-select:none;transition:transform .2s}
+  #pet:active{cursor:grabbing}
+  #pet img{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid #2a3a72;animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  #pet .meta{display:flex;flex-direction:column;gap:3px}
+  #pet .name{font-size:12px;color:#8b98c9;letter-spacing:.04em}
+  #pet .state{font-size:14px;font-weight:700;font-family:Consolas,monospace;display:flex;align-items:center;gap:6px}
+  #pet .dot{width:9px;height:9px;border-radius:50%;background:#8b98c9;box-shadow:0 0 8px currentColor}
+  #pet .sub{font-size:10px;color:#5a6a9a}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three.module.mjs"
+} }
+</script>
+</head>
+<body>
+<div id="hud"><h1>Play<b>Ranger</b> · 大白 3D</h1><p>白色机器人吉祥物「大白」· 程序化精细建模 · 状态色随真实运行事件 · 拖拽旋转 / 滚轮缩放</p></div>
+<div id="tip">大白巡航中 · 拖拽接管视角 · 状态色：绿=检查通过 · 蓝=重规划 · 橙=策略更新 · 红=确认违规 · 灰=未执行/证据不足</div>
+<div id="fallback"><div><img src="assets/mascot.png" alt="大白形象" /><p>3D 渲染不可用，显示大白原图。</p></div></div>
+<div id="pet" title="大白 · 拖拽移动 · 状态随真实测试会话事件反应（不模拟虚假思考）">
+  <img src="assets/mascot.png" alt="大白 桌宠" />
+  <div class="meta">
+    <span class="name">大白 DABAI</span>
+    <span class="state"><span class="dot" id="petDot"></span><span id="petText">待配置</span></span>
+    <span class="sub" id="petSub">轮询 /api/agent 最新会话</span>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from '/vendor/OrbitControls.mjs';
+
+const WHITE=0xf2f4f8, DARK=0x2a3040, GREEN=0x2dd4a7, CYAN=0x71e7ff, ORANGE=0xffb020, PINK=0xffb3c0, BLACK=0x101318;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x05081a); scene.fog=new THREE.Fog(0x05081a,14,30);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100); camera.position.set(4.2,3.0,6.4);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; document.body.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,1.2,0); controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=1.2; controls.minDistance=3; controls.maxDistance=14;
+
+scene.add(new THREE.AmbientLight(0x8899bb,.7));
+const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(5,8,6); key.castShadow=true; scene.add(key);
+const g1=new THREE.PointLight(GREEN,12,20); g1.position.set(-4,3,-3); scene.add(g1);
+const g2=new THREE.PointLight(CYAN,12,20); g2.position.set(4,2,4); scene.add(g2);
+
+const mat=(c,r=.35,m=.1,e)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e||0x000000,emissiveIntensity:e?1.4:0});
+const M=(geo,mt,x=0,y=0,z=0,parent=robot)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o;};
+
+const robot=new THREE.Group(); scene.add(robot);
+M(new THREE.CapsuleGeometry(.62,.85,8,24),mat(WHITE,.3,.05),0,1.05,0);
+for(const s of[-1,1]){ M(new THREE.SphereGeometry(.14,20,20),mat(BLACK,.15,.2),s*.24,1.42,.52); M(new THREE.SphereGeometry(.045,12,12),mat(0xffffff,.1,0),s*.24+.05,1.47,.63); }
+for(const s of[-1,1]){ const b=M(new THREE.SphereGeometry(.09,16,16),mat(PINK,.6,0),s*.42,1.2,.46); b.scale.set(1,.6,.5); }
+const smile=M(new THREE.TorusGeometry(.12,.02,8,24,Math.PI),mat(BLACK,.4,0),0,1.2,.56); smile.rotation.set(0,0,Math.PI);
+const band=M(new THREE.TorusGeometry(.66,.05,12,40,Math.PI),mat(DARK,.4,.6),0,1.5,0); band.rotation.set(Math.PI/2,0,0); band.position.y=1.62;
+for(const s of[-1,1]){ const cup=M(new THREE.CylinderGeometry(.16,.16,.1,24),mat(DARK,.4,.6),s*.64,1.42,0); cup.rotation.z=Math.PI/2; const ring=M(new THREE.TorusGeometry(.15,.03,10,28),mat(GREEN,.3,.2,GREEN),s*.70,1.42,0); ring.rotation.y=Math.PI/2; }
+for(const s of[-1,1]){ const a=M(new THREE.CapsuleGeometry(.11,.5,6,16),mat(WHITE,.3,.05),s*.55,.95,.35); a.rotation.set(.9,0,s*-.5); }
+const pad=M(new THREE.BoxGeometry(.56,.16,.26),mat(0xd8dde6,.4,.3),0,.82,.72);
+M(new THREE.CylinderGeometry(.03,.03,.08,12),mat(DARK,.4,.4),-.16,.92,.72); M(new THREE.CylinderGeometry(.03,.03,.08,12),mat(DARK,.4,.4),.16,.92,.72);
+for(const s of[-1,1]) M(new THREE.SphereGeometry(.035,12,12),mat(s<0?GREEN:ORANGE,.3,.2),s*.1,.9,.85);
+for(const s of[-1,1]){ const f=M(new THREE.CapsuleGeometry(.16,.2,6,16),mat(WHITE,.3,.05),s*.3,.18,.1); f.rotation.x=Math.PI/2; }
+
+const cab=new THREE.Group(); cab.position.set(1.7,0,.2); cab.rotation.y=-.5; scene.add(cab);
+M(new THREE.BoxGeometry(.9,1.5,.7),mat(0x8a8f98,.5,.5),0,.75,0,cab);
+M(new THREE.BoxGeometry(.95,.12,.75),mat(ORANGE,.4,.4),0,1.52,0,cab);
+const scr=M(new THREE.PlaneGeometry(.7,.5),new THREE.MeshBasicMaterial({map:passTexture()}),0,1.15,.36,cab);
+M(new THREE.CylinderGeometry(.03,.03,.25,12),mat(DARK,.4,.5),-.2,.95,.4,cab); M(new THREE.SphereGeometry(.06,16,16),mat(ORANGE,.3,.3),-.2,1.1,.4,cab);
+for(let i=0;i<3;i++) M(new THREE.CylinderGeometry(.05,.05,.04,16),mat([GREEN,CYAN,ORANGE][i],.3,.3),.05+i*.14,.92,.4,cab);
+const spk=M(new THREE.TorusGeometry(.22,.04,12,32),mat(CYAN,.3,.3,CYAN),0,.45,.36,cab);
+
+function passTexture(){ const c=document.createElement('canvas'); c.width=256;c.height=160; const x=c.getContext('2d'); x.fillStyle='#0a1220'; x.fillRect(0,0,256,160); x.fillStyle='#2dd4a7'; x.font='bold 44px Consolas,monospace'; x.fillText('PASS',18,52); x.fillStyle='#e74c5e'; for(let i=0;i<6;i++)x.fillRect(20+i*18,96,12,12); x.fillStyle='#f1c40f'; x.fillRect(150,80,12,12); x.fillStyle='#3498db'; x.fillRect(60,120,40,10); return new THREE.CanvasTexture(c); }
+for(let i=0;i<6;i++){ const a=i/6*Math.PI*2; const g=new THREE.Group(); g.position.set(Math.cos(a)*3.1,2.2+Math.sin(i*2.1)*.5,Math.sin(a)*3.1); g.lookAt(0,1.4,0); scene.add(g);
+  M(new THREE.BoxGeometry(1.0,.7,.06),mat(DARK,.4,.5),0,0,0,g); M(new THREE.PlaneGeometry(.9,.6),new THREE.MeshBasicMaterial({map:passTexture()}),0,0,.04,g);
+  M(new THREE.CylinderGeometry(.03,.03,.8,10),mat(DARK,.4,.5),0,-.7,0,g); }
+const holo=new THREE.Group(); holo.position.set(0,3.3,0); scene.add(holo);
+M(new THREE.TorusGeometry(.3,.04,12,40),mat(CYAN,.2,.3,CYAN),-.5,0,0,holo); M(new THREE.CylinderGeometry(.04,.04,.4,10),mat(CYAN,.2,.3,CYAN),-.28,-.28,0,holo).rotation.z=Math.PI/4;
+const chk=new THREE.Group(); chk.position.set(.5,0,0); holo.add(chk); M(new THREE.BoxGeometry(.3,.07,.07),mat(GREEN,.2,.3,GREEN),-.1,-.1,0,chk).rotation.z=Math.PI/4; M(new THREE.BoxGeometry(.55,.07,.07),mat(GREEN,.2,.3,GREEN),.15,0,0,chk).rotation.z=-Math.PI/4;
+
+const ground=M(new THREE.CircleGeometry(9,48),mat(0x0a0f22,.9,0),0,0,0,scene); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true;
+const grid=new THREE.GridHelper(18,36,0x202c5c,0x141d44); grid.position.y=.01; scene.add(grid);
+
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+let t=0; renderer.setAnimationLoop(()=>{ t+=.016; holo.position.y=3.3+Math.sin(t*1.4)*.12; holo.rotation.y=t*.6; controls.update(); renderer.render(scene,camera); });
+window.__three_ok=true;
+document.getElementById('fallback').style.display='none';
+</script>
+<script>
+setTimeout(()=>{ if(!window.__three_ok && !document.querySelector('canvas')) document.getElementById('fallback').style.display='grid'; },4000);
+
+// 桌宠：拖拽移动 + 轮询最新会话状态（只读，不改任何测试数据）
+(function(){
+  const pet=document.getElementById('pet'), dot=document.getElementById('petDot'),
+        text=document.getElementById('petText'), sub=document.getElementById('petSub');
+  let drag=null;
+  pet.addEventListener('pointerdown',e=>{drag={x:e.clientX-pet.offsetLeft,y:e.clientY-pet.offsetTop};pet.setPointerCapture(e.pointerId);});
+  pet.addEventListener('pointermove',e=>{if(drag){pet.style.left=(e.clientX-drag.x)+'px';pet.style.top=(e.clientY-drag.y)+'px';pet.style.right='auto';pet.style.bottom='auto';}});
+  pet.addEventListener('pointerup',()=>{drag=null;});
+  const set=(label,color,subtext)=>{text.textContent=label;dot.style.background=color;dot.style.color=color;sub.textContent=subtext;};
+  async function poll(){
+    try{
+      const r=await fetch('/api/agent/history/sessions?limit=1',{headers:{Accept:'application/json'}});
+      if(!r.ok){set('待配置','#8b98c9','会话接口不可用');return;}
+      const j=await r.json();
+      const list=j.entries||j.sessions||j.items||(Array.isArray(j)?j:[]);
+      const e=list[0];
+      if(!e){set('待配置','#8b98c9','尚无会话运行');return;}
+      const st=String(e.state||e.status||'');
+      const viol=Number(e.violations||0);
+      const rec=Number(e.recoveries||0);
+      const sid='会话 '+String(e.id||'').slice(0,8);
+      if(st==='running')set(rec>0?'策略更新':'重规划中',rec>0?'#ffb020':'#60a5fa',sid);
+      else if(st==='failed'||viol>0)set('确认违规 '+viol,'#ef4444',sid);
+      else if(st==='completed'||st==='passed')set('检查通过','#2dd4a7',sid);
+      else set('未执行/证据不足','#8b98c9',sid);
+    }catch(_){set('待配置','#8b98c9','轮询失败');}
+  }
+  poll(); setInterval(poll,3000);
+})();
+</script>
+</body>
+</html>

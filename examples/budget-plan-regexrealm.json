@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "targetId": "regexrealm-webgl",
+  "budgetMb": 15,
+  "items": [
+    { "kind": "texture", "name": "ground_a", "width": 2048, "height": 2048, "format": "bc1" },
+    { "kind": "texture", "name": "ground_b", "width": 2048, "height": 2048, "format": "bc1" },
+    { "kind": "texture", "name": "ground_c", "width": 2048, "height": 2048, "format": "bc1" },
+    { "kind": "texture", "name": "ground_d", "width": 2048, "height": 2048, "format": "bc1" },
+    { "kind": "mesh", "name": "mech_mk1", "vertices": 12000, "attributesBytes": 32, "indices": 36000, "indexBytes": 4 }
+  ]
+}

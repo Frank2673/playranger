@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "targetId": "playraanger-workbench",
+  "targetKind": "tool-self-test",
+  "buildLabel": "local-development",
+  "url": "http://127.0.0.1:4317/",
+  "viewport": {"width": 1280, "height": 900},
+  "readySelector": "#run",
+  "timeoutMs": 30000,
+  "actions": [
+    {"type": "assert-visible", "selector": "#world canvas"},
+    {"type": "click", "selector": "#run"},
+    {"type": "wait", "ms": 2000},
+    {"type": "assert-text", "selector": "#violation-count", "equals": "01"},
+    {"type": "click", "selector": "#replay"},
+    {"type": "assert-visible", "selector": "#notice"}
+  ]
+}

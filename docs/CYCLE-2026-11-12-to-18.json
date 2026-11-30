@@ -1,0 +1,101 @@
+{
+  "version": "0.1",
+  "project": "PlayRaanger",
+  "timezone": "Asia/Shanghai",
+  "createdOn": "2026-11-12",
+  "startDate": "2026-11-12",
+  "endDate": "2026-11-18",
+  "deliveryDeadline": "2026-11-26",
+  "status": "in_progress",
+  "capacity": {"developers": 1, "hoursPerDay": 5, "calendarDays": 7, "coreHours": 28, "bufferHours": 7, "actualHours": null},
+  "boundaries": {
+    "contestTool": "PlayRaanger",
+    "testFixtures": ["grid-fixture", "grid-maze"],
+    "separateOptionalGame": "Regex Realm",
+    "externalSourceEditsAllowed": false,
+    "automaticOutreachAllowed": false,
+    "paymentOrModelEffectClaimed": false
+  },
+  "days": [
+    {
+      "id": "D1", "date": "2026-11-12", "coreHours": 4, "bufferHours": 1, "actualHours": null,
+      "status": "completed", "dependsOn": [],
+      "tasks": [
+        {"id": "D1-baseline", "status": "completed", "acceptance": "current-typecheck-passed; pre-existing-fix-not-claimed"},
+        {"id": "D1-repair-identity", "status": "completed", "acceptance": "new-repair-gets-validated-source-buildinfo; old-unknown-preserved"},
+        {"id": "D1-focused-tests", "status": "completed", "acceptance": "5-files-68-tests-passed"},
+        {"id": "D1-full-gate", "status": "completed", "acceptance": "typecheck-test-build-promoted-with-archived-evidence"}
+      ],
+      "evidence": ["tests/import-return.test.ts", "tests/repair.test.ts", "tests/identity.test.ts", "tests/artifact-v2.test.ts", "runs/check-20261112-010519/meta.json"]
+    },
+    {
+      "id": "D2", "date": "2026-11-13", "coreHours": 4, "bufferHours": 1, "actualHours": null,
+      "status": "completed", "completedOn": "2026-11-16", "dependsOn": ["D1"],
+      "tasks": [
+        {"id": "D2-loop", "status": "completed", "acceptance": "one-baseline-case-replay-repair-all-source-labeled"},
+        {"id": "D2-replays", "status": "completed", "acceptance": "10-attempts-counted-with-divergences; not-10-unique-defects"},
+        {"id": "D2-dashboard", "status": "completed", "acceptance": "project-filter-new-repair-included-old-unknown-not-guessed"}
+      ],
+      "evidence": ["runs/cycle-proof-6b3ef0ea-767c-4574-863d-28eb60200ae6/verification.json", "runs/dashboard-1794760808207/ledger.json", "tests/dashboard.test.ts"]
+    },
+    {
+      "id": "D3", "date": "2026-11-14", "coreHours": 4, "bufferHours": 1, "actualHours": null,
+      "status": "planned", "dependsOn": ["D2"],
+      "tasks": [
+        {"id": "D3-resources", "status": "planned", "acceptance": "normal-404-wrong-MIME-empty-body-evidence"},
+        {"id": "D3-baseline", "status": "planned", "acceptance": "same-project-scope-diff-rejects-incompatible"},
+        {"id": "D3-report", "status": "planned", "acceptance": "two-minimal-options-with-scope-preserve-verification"}
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D4", "date": "2026-11-15", "coreHours": 4, "bufferHours": 1, "actualHours": null,
+      "status": "planned", "dependsOn": ["D1"],
+      "externalDependency": "authorized-real-text-and-vision-service-and-budget",
+      "tasks": [
+        {"id": "D4-preflight", "status": "planned", "acceptance": "real-served-model-and-schema-smoke-or-explicit-blocked"},
+        {"id": "D4-observe", "status": "planned", "acceptance": "real-call-and-frame-audit; no-test-double-substitution"},
+        {"id": "D4-fallback", "status": "planned", "acceptance": "if-service-absent-only-prepare-docs; real-model-gate-remains-blocked"}
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D5", "date": "2026-11-16", "coreHours": 4, "bufferHours": 1, "actualHours": null,
+      "status": "planned", "dependsOn": ["D2", "D3"],
+      "externalDependency": "user-led-outreach-and-customer-authorization",
+      "tasks": [
+        {"id": "D5-scope", "status": "planned", "acceptance": "one-project-three-initial-paths-and-explicit-non-goals"},
+        {"id": "D5-interview", "status": "planned", "acceptance": "actual-anonymized-experience-or-not-conducted"},
+        {"id": "D5-pilot", "status": "planned", "acceptance": "authorized-real-task-or-commercial-validation-blocked"}
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D6", "date": "2026-11-17", "coreHours": 4, "bufferHours": 1, "actualHours": null,
+      "status": "planned", "dependsOn": ["D2", "D3"],
+      "tasks": [
+        {"id": "D6-readability", "status": "planned", "acceptance": "project-build-step-evidence-review-without-cross-project-counts"},
+        {"id": "D6-cost", "status": "planned", "acceptance": "measured-compute-storage-support-separated-from-assumptions"},
+        {"id": "D6-offer", "status": "planned", "acceptance": "pilot-draft-user-review-only; no-sent-or-paid-claim"}
+      ],
+      "evidence": []
+    },
+    {
+      "id": "D7", "date": "2026-11-18", "coreHours": 4, "bufferHours": 1, "actualHours": null,
+      "status": "planned", "dependsOn": ["D1", "D2", "D3", "D6"],
+      "tasks": [
+        {"id": "D7-gates", "status": "planned", "acceptance": "full-code-doc-browser-results-separated"},
+        {"id": "D7-install", "status": "planned", "acceptance": "clean-install-and-authorized-sample-only"},
+        {"id": "D7-close", "status": "planned", "acceptance": "completed-blocked-deferred-and-creation-note-with-evidence"}
+      ],
+      "evidence": []
+    }
+  ],
+  "externalGates": [
+    {"id": "real-model", "reviewDate": "2026-11-16", "status": "blocked", "reason": "text-and-vision-env-not-configured-on-2026-11-16", "owner": "user-authorized-service-operator"},
+    {"id": "customer-pilot", "reviewDate": "2026-11-16", "status": "blocked", "reason": "no-customer-authorization-or-payment-evidence", "owner": "user"},
+    {"id": "official-submission-time", "reviewDate": "2026-11-25", "status": "blocked", "reason": "exact-time-not-verified-in-this-cycle", "owner": "user"}
+  ],
+  "outOfScope": ["multi-tenant-cloud", "payment-integration", "native-desktop-pet", "model-training", "all-engine-support", "automatic-real-game-art-replacement"],
+  "automationCreated": false
+}
