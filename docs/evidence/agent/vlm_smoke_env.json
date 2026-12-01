@@ -1,0 +1,27 @@
+{
+  "image": "E:\\AI造游戏大赛\\playranger\\output\\ms_playtest\\shots\\c_001.png",
+  "via": "create_brain().vlm",
+  "result": {
+    "scene": "puzzle",
+    "ui": [
+      "关卡名称",
+      "任务目标",
+      "目标图标",
+      "游戏网格",
+      "蛇",
+      "障碍物",
+      "食物",
+      "进度指示器",
+      "状态信息"
+    ],
+    "text": [
+      "ORCHARD",
+      "Collect three apples",
+      "00 / 03",
+      "Move 0",
+      "Ready",
+      "Keep moving"
+    ],
+    "summary": "一张极简风格的贪吃蛇游戏截图，玩家需在网格中控制蛇收集苹果并避开障碍物。"
+  }
+}

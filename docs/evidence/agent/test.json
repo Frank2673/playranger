@@ -1,0 +1,691 @@
+{
+  "scenario": "demo-game-bug-001",
+  "goal": "验证重新开始关卡时角色状态被完整重置",
+  "success": true,
+  "defect": {
+    "bug_id": "DEMO-001",
+    "title": "重新开始关卡时 HP 未重置",
+    "scenario": "demo-game-bug-001",
+    "seed": 7,
+    "assertion": {
+      "type": "state_equals",
+      "field": "hp",
+      "expected": 100,
+      "actual": 50,
+      "at_step": 4
+    },
+    "mismatches": [
+      {
+        "step": 4,
+        "step_name": "重新开始",
+        "field": "hp",
+        "expected": 100,
+        "actual": 50
+      }
+    ],
+    "initial_state": {
+      "logic_step": 0,
+      "scene": "menu",
+      "hp": 100,
+      "score": 0,
+      "level": 0,
+      "game_over": false,
+      "victory": false,
+      "win_score_display": null,
+      "available_actions": [
+        "click",
+        "wait",
+        "set_param"
+      ],
+      "interactables": [
+        {
+          "id": "start-btn",
+          "type": "button",
+          "text": "开始游戏",
+          "visible": true,
+          "selector": "#start-btn"
+        }
+      ]
+    },
+    "final_state": {
+      "logic_step": 4,
+      "scene": "level1",
+      "hp": 50,
+      "score": 0,
+      "level": 1,
+      "game_over": false,
+      "victory": false,
+      "win_score_display": null,
+      "available_actions": [
+        "click",
+        "wait",
+        "set_param"
+      ],
+      "interactables": [
+        {
+          "id": "level1-next",
+          "type": "button",
+          "text": "下一关",
+          "visible": true,
+          "selector": "#level1-next"
+        }
+      ]
+    },
+    "action_sequence": [
+      {
+        "action_type": "click",
+        "target": "#start-btn",
+        "params": {},
+        "reason": "按目标文本「开始游戏」解析"
+      },
+      {
+        "action_type": "click",
+        "target": "#level1-next",
+        "params": {},
+        "reason": "按目标文本「下一关」解析"
+      },
+      {
+        "action_type": "set_param",
+        "target": null,
+        "params": {
+          "param": "hp",
+          "value": 50
+        },
+        "reason": ""
+      },
+      {
+        "action_type": "click",
+        "target": "#level2-restart",
+        "params": {},
+        "reason": "按目标文本「重新开始」解析"
+      }
+    ],
+    "reproduction": {
+      "runs": 3,
+      "reproduced": 3,
+      "rate": 1.0,
+      "details": [
+        {
+          "observed": 50,
+          "expected": 100,
+          "reproduced": true
+        },
+        {
+          "observed": 50,
+          "expected": 100,
+          "reproduced": true
+        },
+        {
+          "observed": 50,
+          "expected": 100,
+          "reproduced": true
+        }
+      ]
+    },
+    "created_at": "2026-11-30T05:05:02Z"
+  },
+  "trace": [
+    {
+      "step": 1,
+      "name": "进入关卡1",
+      "action": {
+        "action_type": "click",
+        "target": "#start-btn",
+        "params": {},
+        "reason": "按目标文本「开始游戏」解析"
+      },
+      "state_seen": {
+        "logic_step": 0,
+        "scene": "menu",
+        "hp": 100,
+        "score": 0,
+        "level": 0,
+        "game_over": false,
+        "victory": false,
+        "win_score_display": null,
+        "available_actions": [
+          "click",
+          "wait",
+          "set_param"
+        ],
+        "interactables": [
+          {
+            "id": "start-btn",
+            "type": "button",
+            "text": "开始游戏",
+            "visible": true,
+            "selector": "#start-btn"
+          }
+        ]
+      },
+      "state_after": {
+        "logic_step": 1,
+        "scene": "level1",
+        "hp": 100,
+        "score": 0,
+        "level": 1,
+        "game_over": false,
+        "victory": false,
+        "win_score_display": null,
+        "available_actions": [
+          "click",
+          "wait",
+          "set_param"
+        ],
+        "interactables": [
+          {
+            "id": "level1-next",
+            "type": "button",
+            "text": "下一关",
+            "visible": true,
+            "selector": "#level1-next"
+          }
+        ]
+      },
+      "changed": {
+        "interactables": {
+          "from": [
+            {
+              "id": "start-btn",
+              "type": "button",
+              "text": "开始游戏",
+              "visible": true,
+              "selector": "#start-btn"
+            }
+          ],
+          "to": [
+            {
+              "id": "level1-next",
+              "type": "button",
+              "text": "下一关",
+              "visible": true,
+              "selector": "#level1-next"
+            }
+          ]
+        },
+        "level": {
+          "from": 0,
+          "to": 1
+        },
+        "logic_step": {
+          "from": 0,
+          "to": 1
+        },
+        "scene": {
+          "from": "menu",
+          "to": "level1"
+        }
+      },
+      "ok": true,
+      "error": null,
+      "checks": [
+        {
+          "field": "scene",
+          "expected": "level1",
+          "actual": "level1",
+          "ok": true
+        },
+        {
+          "field": "hp",
+          "expected": 100,
+          "actual": 100,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "name": "进入关卡2",
+      "action": {
+        "action_type": "click",
+        "target": "#level1-next",
+        "params": {},
+        "reason": "按目标文本「下一关」解析"
+      },
+      "state_seen": {
+        "logic_step": 1,
+        "scene": "level1",
+        "hp": 100,
+        "score": 0,
+        "level": 1,
+        "game_over": false,
+        "victory": false,
+        "win_score_display": null,
+        "available_actions": [
+          "click",
+          "wait",
+          "set_param"
+        ],
+        "interactables": [
+          {
+            "id": "level1-next",
+            "type": "button",
+            "text": "下一关",
+            "visible": true,
+            "selector": "#level1-next"
+          }
+        ]
+      },
+      "state_after": {
+        "logic_step": 2,
+        "scene": "level2",
+        "hp": 100,
+        "score": 100,
+        "level": 2,
+        "game_over": false,
+        "victory": false,
+        "win_score_display": null,
+        "available_actions": [
+          "click",
+          "wait",
+          "set_param"
+        ],
+        "interactables": [
+          {
+            "id": "level2-restart",
+            "type": "button",
+            "text": "重新开始",
+            "visible": true,
+            "selector": "#level2-restart"
+          },
+          {
+            "id": "level2-win",
+            "type": "button",
+            "text": "通关",
+            "visible": true,
+            "selector": "#level2-win"
+          }
+        ]
+      },
+      "changed": {
+        "interactables": {
+          "from": [
+            {
+              "id": "level1-next",
+              "type": "button",
+              "text": "下一关",
+              "visible": true,
+              "selector": "#level1-next"
+            }
+          ],
+          "to": [
+            {
+              "id": "level2-restart",
+              "type": "button",
+              "text": "重新开始",
+              "visible": true,
+              "selector": "#level2-restart"
+            },
+            {
+              "id": "level2-win",
+              "type": "button",
+              "text": "通关",
+              "visible": true,
+              "selector": "#level2-win"
+            }
+          ]
+        },
+        "level": {
+          "from": 1,
+          "to": 2
+        },
+        "logic_step": {
+          "from": 1,
+          "to": 2
+        },
+        "scene": {
+          "from": "level1",
+          "to": "level2"
+        },
+        "score": {
+          "from": 0,
+          "to": 100
+        }
+      },
+      "ok": true,
+      "error": null,
+      "checks": [
+        {
+          "field": "scene",
+          "expected": "level2",
+          "actual": "level2",
+          "ok": true
+        },
+        {
+          "field": "score",
+          "expected": 100,
+          "actual": 100,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "name": "模拟受伤",
+      "action": {
+        "action_type": "set_param",
+        "target": null,
+        "params": {
+          "param": "hp",
+          "value": 50
+        },
+        "reason": ""
+      },
+      "state_seen": {
+        "logic_step": 2,
+        "scene": "level2",
+        "hp": 100,
+        "score": 100,
+        "level": 2,
+        "game_over": false,
+        "victory": false,
+        "win_score_display": null,
+        "available_actions": [
+          "click",
+          "wait",
+          "set_param"
+        ],
+        "interactables": [
+          {
+            "id": "level2-restart",
+            "type": "button",
+            "text": "重新开始",
+            "visible": true,
+            "selector": "#level2-restart"
+          },
+          {
+            "id": "level2-win",
+            "type": "button",
+            "text": "通关",
+            "visible": true,
+            "selector": "#level2-win"
+          }
+        ]
+      },
+      "state_after": {
+        "logic_step": 3,
+        "scene": "level2",
+        "hp": 50,
+        "score": 100,
+        "level": 2,
+        "game_over": false,
+        "victory": false,
+        "win_score_display": null,
+        "available_actions": [
+          "click",
+          "wait",
+          "set_param"
+        ],
+        "interactables": [
+          {
+            "id": "level2-restart",
+            "type": "button",
+            "text": "重新开始",
+            "visible": true,
+            "selector": "#level2-restart"
+          },
+          {
+            "id": "level2-win",
+            "type": "button",
+            "text": "通关",
+            "visible": true,
+            "selector": "#level2-win"
+          }
+        ]
+      },
+      "changed": {
+        "hp": {
+          "from": 100,
+          "to": 50
+        },
+        "logic_step": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      "ok": true,
+      "error": null,
+      "checks": [
+        {
+          "field": "hp",
+          "expected": 50,
+          "actual": 50,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "name": "重新开始",
+      "action": {
+        "action_type": "click",
+        "target": "#level2-restart",
+        "params": {},
+        "reason": "按目标文本「重新开始」解析"
+      },
+      "state_seen": {
+        "logic_step": 3,
+        "scene": "level2",
+        "hp": 50,
+        "score": 100,
+        "level": 2,
+        "game_over": false,
+        "victory": false,
+        "win_score_display": null,
+        "available_actions": [
+          "click",
+          "wait",
+          "set_param"
+        ],
+        "interactables": [
+          {
+            "id": "level2-restart",
+            "type": "button",
+            "text": "重新开始",
+            "visible": true,
+            "selector": "#level2-restart"
+          },
+          {
+            "id": "level2-win",
+            "type": "button",
+            "text": "通关",
+            "visible": true,
+            "selector": "#level2-win"
+          }
+        ]
+      },
+      "state_after": {
+        "logic_step": 4,
+        "scene": "level1",
+        "hp": 50,
+        "score": 0,
+        "level": 1,
+        "game_over": false,
+        "victory": false,
+        "win_score_display": null,
+        "available_actions": [
+          "click",
+          "wait",
+          "set_param"
+        ],
+        "interactables": [
+          {
+            "id": "level1-next",
+            "type": "button",
+            "text": "下一关",
+            "visible": true,
+            "selector": "#level1-next"
+          }
+        ]
+      },
+      "changed": {
+        "interactables": {
+          "from": [
+            {
+              "id": "level2-restart",
+              "type": "button",
+              "text": "重新开始",
+              "visible": true,
+              "selector": "#level2-restart"
+            },
+            {
+              "id": "level2-win",
+              "type": "button",
+              "text": "通关",
+              "visible": true,
+              "selector": "#level2-win"
+            }
+          ],
+          "to": [
+            {
+              "id": "level1-next",
+              "type": "button",
+              "text": "下一关",
+              "visible": true,
+              "selector": "#level1-next"
+            }
+          ]
+        },
+        "level": {
+          "from": 2,
+          "to": 1
+        },
+        "logic_step": {
+          "from": 3,
+          "to": 4
+        },
+        "scene": {
+          "from": "level2",
+          "to": "level1"
+        },
+        "score": {
+          "from": 100,
+          "to": 0
+        }
+      },
+      "ok": true,
+      "error": null,
+      "checks": [
+        {
+          "field": "scene",
+          "expected": "level1",
+          "actual": "level1",
+          "ok": true
+        },
+        {
+          "field": "hp",
+          "expected": 100,
+          "actual": 50,
+          "ok": false
+        },
+        {
+          "field": "score",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "initial_state": {
+    "logic_step": 0,
+    "scene": "menu",
+    "hp": 100,
+    "score": 0,
+    "level": 0,
+    "game_over": false,
+    "victory": false,
+    "win_score_display": null,
+    "available_actions": [
+      "click",
+      "wait",
+      "set_param"
+    ],
+    "interactables": [
+      {
+        "id": "start-btn",
+        "type": "button",
+        "text": "开始游戏",
+        "visible": true,
+        "selector": "#start-btn"
+      }
+    ]
+  },
+  "final_state": {
+    "logic_step": 4,
+    "scene": "level1",
+    "hp": 50,
+    "score": 0,
+    "level": 1,
+    "game_over": false,
+    "victory": false,
+    "win_score_display": null,
+    "available_actions": [
+      "click",
+      "wait",
+      "set_param"
+    ],
+    "interactables": [
+      {
+        "id": "level1-next",
+        "type": "button",
+        "text": "下一关",
+        "visible": true,
+        "selector": "#level1-next"
+      }
+    ]
+  },
+  "action_sequence": [
+    {
+      "action_type": "click",
+      "target": "#start-btn",
+      "params": {},
+      "reason": "按目标文本「开始游戏」解析"
+    },
+    {
+      "action_type": "click",
+      "target": "#level1-next",
+      "params": {},
+      "reason": "按目标文本「下一关」解析"
+    },
+    {
+      "action_type": "set_param",
+      "target": null,
+      "params": {
+        "param": "hp",
+        "value": 50
+      },
+      "reason": ""
+    },
+    {
+      "action_type": "click",
+      "target": "#level2-restart",
+      "params": {},
+      "reason": "按目标文本「重新开始」解析"
+    }
+  ],
+  "reproduction": {
+    "runs": 3,
+    "reproduced": 3,
+    "rate": 1.0,
+    "details": [
+      {
+        "observed": 50,
+        "expected": 100,
+        "reproduced": true
+      },
+      {
+        "observed": 50,
+        "expected": 100,
+        "reproduced": true
+      },
+      {
+        "observed": 50,
+        "expected": 100,
+        "reproduced": true
+      }
+    ]
+  },
+  "seed": 7,
+  "notes": []
+}

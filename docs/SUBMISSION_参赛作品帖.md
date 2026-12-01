@@ -82,6 +82,21 @@ Agent 走的是 **ReAct 循环：读状态 → 想一步 → 走一步 → 验�
 - CI 产物：JUnit XML / SARIF / Markdown，附 GitHub Action 与 Jenkins 库；
 - **本地模式**：执行与产物默认保存在本机；启用云端 LLM/VLM 时会发送提示词，视觉请求还会发送截图/图像。
 
+### 5. 三合一 Agent：创作 / 玩法 / 测试共用一套契约（最新）
+
+`playranger agent` 把赛题 A/B/C 三个方向做成可复用组件，共用
+`GameSession / SessionAction / RuleGate`（游戏规则 → 语义校验 → 角色约束）：
+
+| 模式 | 能力 | 一次实测（仓库 demo_game） |
+|---|---|---|
+| `--mode test`（C） | 读状态 → 运行时解析目标 → 执行 → 断言 → 缺陷包（初始状态 / 种子 / 完整动作序列）→ 重放复现 | 种子 7、4 步动作；`hp` 期望 100 实际 50；复现 **3/3** |
+| `--mode play`（B） | 角色设定 + 记忆，动作被游戏规则拒绝后重新决策 | 规则拦截 2 次 → 重决策 2 次 → 通关；真实 LLM 3 步全部 `source=llm` |
+| `--mode create`（A） | 读工程 → 拆任务 → 改码 → 真实跑校验 → 按失败反馈继续改 | 基线两条缺陷 → 1 轮补丁同时修复 → 复验通过 |
+
+- 浏览器与 Windows 原生窗口共用同一会话接口；原生窗口走截屏 + OCR + UI 树，不读内存、不注入进程。
+- 所有试玩目标必须显式授权（`--authorization-file`，basis = fixture / owner / vendor），默认拒绝。
+- 证据快照随仓库提交：`docs/evidence/agent/{test,play,create}.json`；运行时产物在 `output/agent/`。
+
 ---
 
 ## 四、真实数据：MIT 2048 仓库 fixture 实验
@@ -150,6 +165,11 @@ python tools/demo_server.py
 
 # 5. 现场复现 2048 C 组实验
 python tools/run_2048_cgroup.py
+
+# 6. 三合一 Agent（C 测试 / B 玩法 / A 创作）
+playranger agent --mode test   --authorization-file examples/demo_game.auth.fixture.json
+playranger agent --mode play   --policy rule --authorization-file examples/demo_game.auth.fixture.json
+playranger agent --mode create --max-rounds 3 --authorization-file examples/demo_game.auth.fixture.json
 ```
 
 也提供 CLI（`playranger test <url> --authorization-file <path> --goal "..."`，URL 为位置参数）、HTTP API（`/api/v1`）和 Python SDK。
