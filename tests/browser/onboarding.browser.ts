@@ -1,0 +1,34 @@
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { expect, test } from "vitest";
+import { makeStarter, runOnboarding } from "../../packages/runner/src/onboarding-run.ts";
+
+test("the starter independently replays a stable regression and blocks tampered artifacts", async () => {
+  const root = await mkdtemp(join(tmpdir(), "playranger-onboarding-"));
+  const kit = join(root, "starter");
+  await makeStarter(kit);
+  const output = join(root, "runs");
+  await mkdir(output);
+  const doctor = await runOnboarding("doctor", kit, output, { channel: "msedge" });
+  expect(doctor.status).toBe("ready");
+  const captured = await runOnboarding("capture", kit, output, { channel: "msedge" });
+  expect(captured.status).toBe("verified");
+  const bundle = join(captured.directory!, "evidence.json");
+  const artifact = JSON.parse(await readFile(bundle, "utf8"));
+  expect(artifact.evidence.plan.kind).toBe("sample");
+  const retry = artifact.evidence.paths.find((path: { id: string }) => path.id === "repeat-submit");
+  expect(retry.bad.map((row: { failures: string[] }) => row.failures)).toEqual(Array(3).fill(["score-once"]));
+  expect(retry.good.map((row: { failures: string[] }) => row.failures)).toEqual(Array(3).fill([]));
+  const ticket = JSON.parse(await readFile(join(captured.directory!, "tickets.json"), "utf8"));
+  expect(ticket.tickets).toHaveLength(1);
+  expect(ticket.tickets[0].pathId).toBe("repeat-submit");
+  expect(await readFile(join(captured.directory!, "tickets.md"), "utf8")).toContain("repeat-submit");
+  expect((await runOnboarding("replay", kit, output, { channel: "msedge", bundle })).status).toBe("reproduced");
+  const malformed = join(root, "tampered.json");
+  artifact.evidence.paths[0].bad[0].digest = "f".repeat(64);
+  await writeFile(malformed, JSON.stringify(artifact));
+  await expect(runOnboarding("replay", kit, output, { bundle: malformed })).rejects.toThrow("ONBOARDING_EVIDENCE_INVALID");
+  await writeFile(join(kit, "good.html"), "<p>wrong build</p>");
+  await expect(runOnboarding("doctor", kit, output, {})).rejects.toThrow("ONBOARDING_BUILD_HASH_MISMATCH");
+}, 90000);

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "files": [
+    {
+      "path": "actions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "frames/frame-000001.png",
+      "bytes": 62293,
+      "sha256": "d49cbc5958892354dc84200e43ec92e264473ab2a8c5965c121e1cb609bb4bd6"
+    },
+    {
+      "path": "report.json",
+      "bytes": 2055,
+      "sha256": "54c3e78da3db38e64ef9d28ab524463bb9e0997939f6cccdeaf21938c84ea1a0"
+    },
+    {
+      "path": "report.md",
+      "bytes": 1659,
+      "sha256": "21b63966d1b0940157bb54ca562ed1188601c78266d31b0ad3b75726ed4ea4a1"
+    }
+  ],
+  "frames": [
+    {
+      "path": "frames/frame-000001.png",
+      "frameId": "frame-000001",
+      "binding": "grid-lab-browser:008df2cd-bd3c-4666-90fc-33fa5c175b04",
+      "capturedAtMs": 1795982790505,
+      "width": 1440,
+      "height": 1050,
+      "sha256": "d49cbc5958892354dc84200e43ec92e264473ab2a8c5965c121e1cb609bb4bd6"
+    }
+  ],
+  "actionCount": 0,
+  "frameCount": 1,
+  "framesTruncated": false,
+  "droppedFrameCount": 0,
+  "droppedFrames": []
+}

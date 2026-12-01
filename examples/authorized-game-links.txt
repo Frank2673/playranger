@@ -1,0 +1,2 @@
+https://game-one.example.test/demo/
+https://game-two.example.test/demo/

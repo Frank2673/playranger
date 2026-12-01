@@ -1,0 +1,11 @@
+{
+  "version": "0.1",
+  "requirePaths": ["level", "player", "tokens", "gate.pattern", "gate.submitted"],
+  "minArrayLength": [{ "path": "tokens", "min": 6 }],
+  "requireValues": [{ "path": "tokens.station", "values": [0, 1, 2] }],
+  "numericRanges": [
+    { "path": "player.y", "min": -5, "max": 20 },
+    { "path": "player.z", "min": -5, "max": 70 }
+  ],
+  "finiteNumbers": true
+}

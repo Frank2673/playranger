@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "regexrealm-unity",
+  "description": "RegexRealm（正则之地）的配置不变量。只列本项目真实依赖的项，避免把 Unity 默认值当规则。",
+  "requiredTags": ["Enemy"],
+  "requiredLayers": [{ "name": "UI", "minIndex": 5 }],
+  "physics": {
+    "mustCollide": [["Default", "Default"]],
+    "mustNotCollide": []
+  },
+  "stripping": {
+    "requireLinkXml": true,
+    "requiredLinkXmlTokens": [
+      "UnityEngine.UI",
+      "UnityEngine.UIModule",
+      "UnityEngine.TextRenderingModule",
+      "UnityEngine.PhysicsModule",
+      "UnityEngine.AudioModule",
+      "PlayRangerBridge"
+    ]
+  }
+}

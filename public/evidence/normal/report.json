@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "taskId": "visual-1795982728307",
+  "target": "grid-lab-browser:11ec6b1d-d42c-4d4b-aecb-01003088aa16",
+  "startedAt": "2026-11-29T20:05:57.249Z",
+  "endedAt": "2026-11-29T20:06:03.597Z",
+  "elapsedMs": 6348,
+  "status": "PASS",
+  "reason": "VISUAL_REWARD_ONCE_VERIFIED: observed coins 0 -> 15 -> 15 with two processed interactions",
+  "actions": 10,
+  "modelCalls": 0,
+  "provider": {
+    "mode": "baseline",
+    "model": "grid-lab-rule-baseline"
+  },
+  "checks": [
+    {
+      "id": "initial-coins",
+      "status": "pass",
+      "frameIds": [
+        "frame-000001"
+      ],
+      "detail": "visible initial coins=0 and hasKey=false"
+    },
+    {
+      "id": "key-at-zero-coins",
+      "status": "pass",
+      "frameIds": [
+        "frame-000006",
+        "frame-000007"
+      ],
+      "detail": "key acquired with coins 0 -> 0 and tick 5 -> 6"
+    },
+    {
+      "id": "first-reward",
+      "status": "pass",
+      "frameIds": [
+        "frame-000009",
+        "frame-000010"
+      ],
+      "detail": "first interaction visible coins 0 -> 15 with tick 8 -> 9"
+    },
+    {
+      "id": "repeat-reward",
+      "status": "pass",
+      "frameIds": [
+        "frame-000010",
+        "frame-000011"
+      ],
+      "detail": "second interaction kept coins at 15 with tick 9 -> 10"
+    }
+  ],
+  "anomalies": [],
+  "branches": {
+    "branches": [
+      {
+        "id": "normal:no-key:coins-0",
+        "visits": 6,
+        "outcome": "passed",
+        "frameIds": [
+          "frame-000001",
+          "frame-000002",
+          "frame-000003",
+          "frame-000004",
+          "frame-000005",
+          "frame-000006"
+        ]
+      },
+      {
+        "id": "normal:key:coins-0",
+        "visits": 3,
+        "outcome": "passed",
+        "frameIds": [
+          "frame-000007",
+          "frame-000008",
+          "frame-000009"
+        ]
+      },
+      {
+        "id": "normal:key:coins-15",
+        "visits": 2,
+        "outcome": "passed",
+        "frameIds": [
+          "frame-000010",
+          "frame-000011"
+        ]
+      }
+    ]
+  },
+  "evidence": {},
+  "metrics": {
+    "perceptionHz": 1.7328292375551355,
+    "p95ActionLatencyMs": 195,
+    "loopProbability": 0,
+    "anomalyRecall": null
+  },
+  "limitations": [
+    "Observation is screenshot-only; no DOM, accessibility tree, storage, canvas objects, page scripts, game API, memory, SDK, or structured bridge is read.",
+    "OCR and scene recognition are calibrated for the local Grid Lab fixture at 1440x1050 and DPR 1; other games require a new visual profile.",
+    "Physical gamepad, native Windows execution, real VLA inference/training, and VM orchestration are not verified by this run."
+  ]
+}

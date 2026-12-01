@@ -1,0 +1,1845 @@
+{
+  "schemaVersion": 1,
+  "phase": "initial-discovery",
+  "startedAt": "2026-11-29T16:23:01.242Z",
+  "browser": {
+    "type": "chromium",
+    "headless": true,
+    "version": "159.0.8154.6",
+    "executablePath": "C:/Users/hr173/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe",
+    "playwrightVersion": "1.65.0"
+  },
+  "targets": [
+    {
+      "id": "sentinel",
+      "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+      "startedAt": "2026-11-29T16:23:01.466Z",
+      "requestedUrl": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+      "responses": [
+        {
+          "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+          "status": 302,
+          "resourceType": "document"
+        },
+        {
+          "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five",
+          "status": 200,
+          "resourceType": "document"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/vip/havana-login/0.3.2/js/mini-login-embedder-min.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/alilog/mlog/aplus_v2.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://lang.alicdn.com/mcms/modelscope-fe/0.0.271/modelscope-fe.json",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/alilog/",
+          "status": 200,
+          "resourceType": "fetch"
+        },
+        {
+          "url": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://log.mmstat.com/eg.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://log.mmstat.com/v.gif",
+          "status": 200,
+          "resourceType": "image"
+        },
+        {
+          "url": "https://www.googletagmanager.com/gtag/js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/wrappers__CheckProxyRoute__index.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html",
+          "status": 200,
+          "resourceType": "document"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-fe/modelscope-demo-schema-builder/0.0.2/index.json",
+          "status": 200,
+          "resourceType": "xhr"
+        },
+        {
+          "url": "https://xux-web-config.oss-accelerate.aliyuncs.com/aes-config/NsdHRD/qnrForm.json",
+          "status": 200,
+          "resourceType": "fetch"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/43215.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/45014.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/33071.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/86399.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/97723.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://at.alicdn.com/t/a/font_5122478_qy44jmi96aq.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75630.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63613.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53106.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/16140.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81774.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/87310.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/90366.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://at.alicdn.com/t/c/font_3466851_vyj8hof2tva.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/42230.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://xux-web-config.oss-accelerate.aliyuncs.com/aes-config/NsdHRD/qnrForm.json",
+          "status": 200,
+          "resourceType": "fetch"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/85823.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24677.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/22627.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24968.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/96065.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/54399.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/3633.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/33279.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://stats.g.doubleclick.net/g/collect",
+          "status": 204,
+          "resourceType": "ping"
+        },
+        {
+          "url": "https://www.google-analytics.com/g/collect",
+          "status": 204,
+          "resourceType": "fetch"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/31661.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/50263.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/layouts__index.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/97979.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81224.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/7279.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75206.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://ad.doubleclick.net/ccm/s/collect",
+          "status": 204,
+          "resourceType": "fetch"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/6299.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/83.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/62626.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75191.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/76282.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63346.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/84875.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/12389.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81378.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75642.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/96669.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/1942.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/40779.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/77090.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/34210.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/29179.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/86559.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/76150.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/6159.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/20004.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/23193.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/69179.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53000.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/12698.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/16414.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/68018.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/13044.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/59928.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/38632.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/73419.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/99329.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/61921.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/60637.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/77018.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/51146.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/layouts__index.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/30600.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53375.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24968.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/72794.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63138.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/74774.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/51599.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/15329.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/31661.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/50263.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63384.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://at.alicdn.com/t/a/font_4508348_ao4gpor921g.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://at.alicdn.com/t/a/font_4923299_ff1vsn4irn8.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/wrappers__CheckInternationalDisable__index.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://at.alicdn.com/t/c/font_3466851_mbra07fwzxs.js",
+          "status": 200,
+          "resourceType": "script"
+        }
+      ],
+      "redirectChain": [
+        {
+          "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+          "method": "GET",
+          "statuses": [
+            302
+          ]
+        },
+        {
+          "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five",
+          "method": "GET",
+          "statuses": [
+            200
+          ]
+        }
+      ],
+      "console": [
+        {
+          "type": "log",
+          "text": "Mon Nov 30 2026 00:23:03 GMT+0800 (中国标准时间)",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "debug",
+          "text": "Error",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "clear",
+          "text": "{iter: undefined}",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "endGroup",
+          "text": "Array Iterator",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "location": "https://www.google.com/rmkt/collect/16672271323/"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_CONNECTION_RESET",
+          "location": "https://www.google.com/ccm/collect"
+        }
+      ],
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://www.google.com/rmkt/collect/16672271323/",
+          "error": "net::ERR_CONNECTION_RESET"
+        },
+        {
+          "url": "https://www.google.com/ccm/collect",
+          "error": "net::ERR_CONNECTION_RESET"
+        }
+      ],
+      "frames": [
+        {
+          "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+          "title": "创空间详情页 · 魔搭社区",
+          "readyState": "interactive",
+          "bodyText": "",
+          "htmlLang": "zh-CN",
+          "elements": [],
+          "canvases": [],
+          "scripts": [
+            {
+              "src": null,
+              "inlineLength": 118323
+            },
+            {
+              "src": null,
+              "inlineLength": 414
+            },
+            {
+              "src": null,
+              "inlineLength": 911
+            },
+            {
+              "src": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js",
+              "inlineLength": 0
+            },
+            {
+              "src": null,
+              "inlineLength": 4373
+            },
+            {
+              "src": null,
+              "inlineLength": 35
+            },
+            {
+              "src": "https://g.alicdn.com/alilog/mlog/aplus_v2.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/vip/havana-login/0.3.2/js/mini-login-embedder-min.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://lang.alicdn.com/mcms/modelscope-fe/0.0.271/modelscope-fe.json",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://www.googletagmanager.com/gtag/js?id=G-K9CSTSKFC5",
+              "inlineLength": 0
+            },
+            {
+              "src": null,
+              "inlineLength": 172
+            },
+            {
+              "src": "https://log.mmstat.com/eg.js?t=1795969384167",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/16672271323/?random=1795969386476&cv=11&fst=1795969386476&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45je6bh1h1v9194054171za208zd9194054171xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938468~120213116~120385423~120469145~120469153~121246026~121246034~123785234&u_w=1280&u_h=720&url=https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fsentinel.html&rcb=6&frm=0&tiba=ai-game-five%20-%20ModelScope%20%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=864487402.1795969386&uaa=x86&uab=64&uafvl=Chromium%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0&uamb=0&uam=&uap=Windows&uapv=19.0.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/wrappers__CheckInternationalDisable__index.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/c/font_3466851_vyj8hof2tva.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/a/font_5122478_qy44jmi96aq.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/a/font_4508348_ao4gpor921g.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/a/font_4923299_ff1vsn4irn8.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/a/font_4508348_ao4gpor921g.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/c/font_3466851_mbra07fwzxs.js",
+              "inlineLength": 0
+            }
+          ],
+          "candidateKeys": [],
+          "bridges": {}
+        },
+        {
+          "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fsentinel.html%22%2C%22navigationTime%22%3A1795969381502%7D",
+          "title": "",
+          "readyState": "complete",
+          "bodyText": "!function(e){var t={};function r(n){if(t[n])return t[n].exports;var o=t[n]={i:n,l:!1,exports:{}};return e[n].call(o.exports,o,o.exports,r),o.l=!0,o.exports}r.m=e,r.c=t,r.d=function(e,t,n){r.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:n})},r.r=function(e){\"undefined\"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:\"Module\"}),Object.defineProperty(e,\"__esModule\",{value:!0})},r.t=function(e,t){if(1&t&&(e=r(e)),8&t)return e;if(4&t&&\"object\"==typeof e&&e&&e.__esModule)return e;var n=Object.create(null);if(r.r(n),Object.defineProperty(n,\"default\",{enumerable:!0,value:e}),2&t&&\"string\"!=typeof e)for(var o in e)r.d(n,o,function(t){return e[t]}.bind(null,o));return n},r.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return r.d(t,\"a\",t),t},r.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},r.p=\"\",r(r.s=4)}([function(e,t,r){\"use strict\";r.d(t,\"f\",(function(){return o})),r.d(t,\"d\",(function(){return a})),r.d(t,\"b\",(function(){return i})),r.d(t,\"e\",(function(){return c})),r.d(t,\"c\",(function(){return s})),r.d(t,\"a\",(function(){return n}));var n,o=\"__xdomain_storage_\",a=\"__xdomain_session_\",i=\"__xdomain_event\",c=\"__xdomain_sessions\",s=\"__xdomain_message\";!function(e){e[e.MOUNT=0]=\"MOUNT\",e[e.READY=1]=\"READY\",e[e.EVENT=2]=\"EVENT\",e[e.ON_EVENT=3]=\"ON_EVENT\",e[e.UPDATE_SESSION=4]=\"UPDATE_SESSION\",e[e.SET_STORAGE=5]=\"SET_STORAGE\",e[e.GET_STORAGE=6]=\"GET_STORAGE\",e[e.SET_STORAGE_RESPONSE=7]=\"SET_STORAGE_RESPONSE\",e[e.GET_STORAGE_RESPONSE=8]=\"GET_STORAGE_RESPONSE\"}(n||(n={}))},function(e,t,r){\"use strict\";r.d(t,\"b\",(function(){return n})),r.d(t,\"a\",(function(){return o})),r.d(t,\"c\",(function(){return a}));var n=function(){try{var e=window.localStorage;if(!e)return!1;var t=\"__storage_test__\";e.setItem(t,t);var r=t===e.getItem(t);return e.removeItem(t),r}catch(e){return!1}}();n||console.warn(\"XDomainStorage is not working due to absence of LocalStorage.\");var o=function(){return Promise.reject(\"XDomainStorage is not working due to absence of LocalStorage.\")},a=function(e){if(document.body)e();else{setTimeout((function e(){document.body||setTimeout(e,100)}),0)}}},function(e,t,r){\"use strict\";r.d(t,\"a\",(function(){return s}));var n=r(0);function o(e,t){var r=Object.keys(e);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(e);t&&(n=n.filter((function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable}))),r.push.apply(r,n)}return r}function a(e){for(var t=1;t<arguments.length;t++){var r=null!=arguments[t]?arguments[t]:{};t%2?o(Object(r),!0).forEach((function(t){c(e,t,r[t])})):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(r)):o(Object(r)).forEach((function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(r,t))}))}return e}function i(e,t){for(var r=0;r<t.length;r++){var n=t[r];n.enumerable=n.enumerable||!1,n.configurable=!0,\"value\"in n&&(n.writable=!0),Object.defineProperty(e,n.key,n)}}function c(e,t,r){return t in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}var s=function(){function e(t,r,o){var a=this;!function(e,t){if(!(e instanceof t))throw new TypeError(\"Cannot call a class as a function\")}(this,e),c(this,\"_self\",void 0),c(this,\"_target\",void 0),c(this,\"_ready\",void 0),c(this,\"_readyCallback\",void 0),c(this,\"_messageListener\",void 0),c(this,\"onmessage\",(function(){})),this._self=t,this._target=r,this._ready=o||!1,this._readyCallback=[],this._messageListener=function(e){try{var t=JSON.parse(e.data);t[n.c]&&(a._ready||(a._ready=!0,a._readyCallback.forEach((function(e){e()})),a._readyCallback=[]),delete t[n.c],a.onmessage(t))}catch(e){}},this._self.addEventListener(\"message\",this._messageListener)}var t,r,o;return t=e,(r=[{key:\"post\",value:function(e,t){var r=this,o=function(){try{r._target.postMessage(JSON.stringify(a(a({},e),{},c({},n.c,!0))),\"*\")}catch(e){}};this._ready||t?o():this._readyCallback.push(o)}},{key:\"destroy\",value:function(){this._self.removeEventListener(\"message\",this._messageListener)}}])&&i(t.prototype,r),o&&i(t,o),e}()},,function(e,t,r){\"use strict\";r.r(t);var n=r(2),o=r(0),a=r(1);function i(e,t){var r=Object.keys(e);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(e);t&&(n=n.filter((function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable}))),r.push.apply(r,n)}return r}function c(e,t,r){return t in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}var s,u,l=new n.a(window,window.parent,!0),f={};function d(e,t){var r=t;try{r=JSON.parse(e||\"\")}catch(e){}return r}function y(e){console.warn(\"[XDomainStorage]\",e)}function p(e){try{if(!a.b)return;if(!e)try{e=window.parent.location.href.replace(/#.*$/,\"\")}catch(t){e=u}if(u=e,f.emulateSession){var t=d(localStorage.getItem(o.e),{});t[s]={timestamp:+new Date,url:e},localStorage.setItem(o.e,JSON.stringify(t))}}catch(e){y(e)}}l.onmessage=function(e){try{if(!a.b)return;switch(e.type){case o.a.MOUNT:l.post({type:o.a.READY},!0);break;case o.a.UPDATE_SESSION:p(e.url);break;case o.a.SET_STORAGE:if(e.session){var t=\"\".concat(o.d).concat(e.key);if(void 0===e.value?sessionStorage.removeItem(t):sessionStorage.setItem(t,e.value),f.emulateSession&&s){var r=\"\".concat(o.d).concat(s),n=d(localStorage.getItem(r),{});void 0===e.value?delete n[e.key]:n[e.key]=e.value,localStorage.setItem(r,JSON.stringify(n))}}else{var i=\"\".concat(o.f).concat(e.key);void 0===e.value?localStorage.removeItem(i):localStorage.setItem(i,e.value)}l.post({type:o.a.SET_STORAGE_RESPONSE,id:e.id});break;case o.a.GET_STORAGE:var c=\"null\",u=sessionStorage.getItem(\"\".concat(o.d).concat(e.key));if(null!==u)c=u;else if(f.emulateSession&&s){var m=d(localStorage.getItem(\"\".concat(o.d).concat(s)),{});if(m.hasOwnProperty(e.key))c=m[e.key];else{var v=localStorage.getItem(\"\".concat(o.f).concat(e.key));null!==v&&(c=v)}}l.post({type:o.a.GET_STORAGE_RESPONSE,id:e.id,value:c});break;case o.a.EVENT:l.post({type:o.a.ON",
+          "htmlLang": null,
+          "elements": [],
+          "canvases": [],
+          "scripts": [
+            {
+              "src": null,
+              "inlineLength": 7508
+            }
+          ],
+          "candidateKeys": [],
+          "bridges": {}
+        }
+      ],
+      "actions": [],
+      "finishedDiscoveryAt": "2026-11-29T16:23:09.924Z",
+      "finalUrl": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+      "navigationHttpStatus": 200,
+      "navigationError": null,
+      "pageTitle": "魔搭社区",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/sentinel-01-initial.png",
+      "finishedAt": "2026-11-29T16:23:10.073Z"
+    },
+    {
+      "id": "star-ataxx",
+      "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+      "startedAt": "2026-11-29T16:23:10.314Z",
+      "requestedUrl": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+      "responses": [
+        {
+          "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+          "status": 302,
+          "resourceType": "document"
+        },
+        {
+          "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five",
+          "status": 200,
+          "resourceType": "document"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/vip/havana-login/0.3.2/js/mini-login-embedder-min.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/alilog/mlog/aplus_v2.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://lang.alicdn.com/mcms/modelscope-fe/0.0.271/modelscope-fe.json",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/alilog/",
+          "status": 200,
+          "resourceType": "fetch"
+        },
+        {
+          "url": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/wrappers__CheckProxyRoute__index.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-fe/modelscope-demo-schema-builder/0.0.2/index.json",
+          "status": 200,
+          "resourceType": "xhr"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/43215.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/86399.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/45014.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/33071.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75630.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/97723.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/16140.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/87310.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53106.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63613.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/85823.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/97979.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/90366.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81774.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/96065.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24677.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/42230.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/22627.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24968.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/33279.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/54399.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/3633.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/50263.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/layouts__index.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/31661.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81224.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/7279.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/6299.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75206.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/83.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/76282.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/62626.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75191.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63346.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/84875.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/12389.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/81378.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/75642.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/96669.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/1942.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/40779.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/77090.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/29179.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/86559.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/76150.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/6159.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/69179.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/23193.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53000.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/12698.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/77018.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/16414.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/60637.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/68018.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/73419.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/20004.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/99329.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/61921.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/15329.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/13044.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24968.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/30600.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/53375.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/72794.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/63138.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/34210.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/59928.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/38632.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/51146.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/51599.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/layouts__index.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/74774.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/31661.async.js",
+          "status": 200,
+          "resourceType": "script"
+        }
+      ],
+      "redirectChain": [
+        {
+          "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+          "method": "GET",
+          "statuses": [
+            302
+          ]
+        },
+        {
+          "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five",
+          "method": "GET",
+          "statuses": [
+            200
+          ]
+        }
+      ],
+      "console": [
+        {
+          "type": "log",
+          "text": "Mon Nov 30 2026 00:23:39 GMT+0800 (中国标准时间)",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "debug",
+          "text": "Error",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "clear",
+          "text": "{iter: undefined}",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "endGroup",
+          "text": "Array Iterator",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        }
+      ],
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "frames": [
+        {
+          "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fstar-ataxx.html",
+          "title": "ai-game-five - ModelScope 魔搭社区",
+          "readyState": "interactive",
+          "bodyText": "",
+          "htmlLang": "zh-CN",
+          "elements": [],
+          "canvases": [],
+          "scripts": [
+            {
+              "src": null,
+              "inlineLength": 118323
+            },
+            {
+              "src": null,
+              "inlineLength": 414
+            },
+            {
+              "src": null,
+              "inlineLength": 911
+            },
+            {
+              "src": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js",
+              "inlineLength": 0
+            },
+            {
+              "src": null,
+              "inlineLength": 4373
+            },
+            {
+              "src": null,
+              "inlineLength": 35
+            },
+            {
+              "src": "https://g.alicdn.com/alilog/mlog/aplus_v2.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/vip/havana-login/0.3.2/js/mini-login-embedder-min.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://lang.alicdn.com/mcms/modelscope-fe/0.0.271/modelscope-fe.json",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://www.googletagmanager.com/gtag/js?id=G-K9CSTSKFC5",
+              "inlineLength": 0
+            },
+            {
+              "src": null,
+              "inlineLength": 172
+            },
+            {
+              "src": "https://log.mmstat.com/eg.js?t=1795969420809",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/50263.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/63384.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://log.mmstat.com/eg.js?t=1795969423315",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/c/font_3466851_vyj8hof2tva.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/a/font_5122478_qy44jmi96aq.js",
+              "inlineLength": 0
+            }
+          ],
+          "candidateKeys": [],
+          "bridges": {}
+        },
+        {
+          "url": "about:blank",
+          "title": "",
+          "readyState": "complete",
+          "bodyText": "",
+          "htmlLang": null,
+          "elements": [],
+          "canvases": [],
+          "scripts": [],
+          "candidateKeys": [],
+          "bridges": {}
+        }
+      ],
+      "actions": [],
+      "finishedDiscoveryAt": "2026-11-29T16:23:45.476Z",
+      "finalUrl": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fstar-ataxx.html",
+      "navigationHttpStatus": 200,
+      "navigationError": null,
+      "pageTitle": "ai-game-five - ModelScope 魔搭社区",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/star-ataxx-01-initial.png",
+      "finishedAt": "2026-11-29T16:23:45.507Z"
+    },
+    {
+      "id": "shadow-lantern",
+      "url": "https://guanggan-yanling.ms.show/",
+      "startedAt": "2026-11-29T16:23:45.683Z",
+      "requestedUrl": "https://guanggan-yanling.ms.show/",
+      "responses": [
+        {
+          "url": "https://guanggan-yanling.ms.show/",
+          "status": 302,
+          "resourceType": "document"
+        },
+        {
+          "url": "https://www.modelscope.cn/studios/guanggan/yanling",
+          "status": 200,
+          "resourceType": "document"
+        },
+        {
+          "url": "https://g.alicdn.com/vip/havana-login/0.3.2/js/mini-login-embedder-min.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/alilog/mlog/aplus_v2.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://lang.alicdn.com/mcms/modelscope-fe/0.0.271/modelscope-fe.json",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/alilog/",
+          "status": 200,
+          "resourceType": "fetch"
+        },
+        {
+          "url": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/wrappers__CheckProxyRoute__index.async.js",
+          "status": 200,
+          "resourceType": "script"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-fe/modelscope-demo-schema-builder/0.0.2/index.json",
+          "status": 200,
+          "resourceType": "xhr"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/24968.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/50263.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/31661.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://g.alicdn.com/sail-web/maas/2.13.188/layouts__index.chunk.css",
+          "status": 200,
+          "resourceType": "stylesheet"
+        }
+      ],
+      "redirectChain": [
+        {
+          "url": "https://guanggan-yanling.ms.show/",
+          "method": "GET",
+          "statuses": [
+            302
+          ]
+        },
+        {
+          "url": "https://www.modelscope.cn/studios/guanggan/yanling",
+          "method": "GET",
+          "statuses": [
+            200
+          ]
+        }
+      ],
+      "console": [
+        {
+          "type": "log",
+          "text": "Mon Nov 30 2026 00:24:16 GMT+0800 (中国标准时间)",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "debug",
+          "text": "Error",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "clear",
+          "text": "{iter: undefined}",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        },
+        {
+          "type": "endGroup",
+          "text": "Array Iterator",
+          "location": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js"
+        }
+      ],
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "frames": [
+        {
+          "url": "https://www.modelscope.cn/studios/guanggan/yanling?mode=full",
+          "title": "yanling - ModelScope 魔搭社区",
+          "readyState": "interactive",
+          "bodyText": "",
+          "htmlLang": "zh-CN",
+          "elements": [],
+          "canvases": [],
+          "scripts": [
+            {
+              "src": null,
+              "inlineLength": 118323
+            },
+            {
+              "src": null,
+              "inlineLength": 375
+            },
+            {
+              "src": null,
+              "inlineLength": 911
+            },
+            {
+              "src": "https://o.alicdn.com/frontend-lib/common-lib/jquery.min.js",
+              "inlineLength": 0
+            },
+            {
+              "src": null,
+              "inlineLength": 4050
+            },
+            {
+              "src": null,
+              "inlineLength": 35
+            },
+            {
+              "src": "https://g.alicdn.com/alilog/mlog/aplus_v2.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/vip/havana-login/0.3.2/js/mini-login-embedder-min.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://lang.alicdn.com/mcms/modelscope-fe/0.0.271/modelscope-fe.json",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://www.googletagmanager.com/gtag/js?id=G-K9CSTSKFC5",
+              "inlineLength": 0
+            },
+            {
+              "src": null,
+              "inlineLength": 172
+            },
+            {
+              "src": "https://log.mmstat.com/eg.js?t=1795969457238",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/43215.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/86399.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/45014.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/33071.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/75630.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/97723.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/63613.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/53106.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/87310.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/16140.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/90366.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/81774.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/97979.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/42230.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/85823.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/96065.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/24677.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/22627.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/24968.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/54399.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/3633.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/33279.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/13044.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/81224.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/30600.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/53375.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/75191.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/7279.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/6299.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/75206.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/83.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/62626.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/63346.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/1942.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/76282.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/40779.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/84875.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/72794.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/81378.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/75642.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/12389.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/77090.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/63138.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/96669.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/74774.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/34210.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/59928.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/29179.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/50263.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/86559.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/63384.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/76150.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/6159.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/38632.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/23193.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/53000.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/69179.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/51146.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/12698.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/16414.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/20004.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/68018.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/61921.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/77018.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/99329.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/51599.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/60637.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/73419.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/31661.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/15329.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/layouts__index.async.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://log.mmstat.com/eg.js?t=1795969459793",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://g.alicdn.com/sail-web/maas/2.13.188/umi.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/c/font_3466851_vyj8hof2tva.js",
+              "inlineLength": 0
+            },
+            {
+              "src": "https://at.alicdn.com/t/a/font_5122478_qy44jmi96aq.js",
+              "inlineLength": 0
+            }
+          ],
+          "candidateKeys": [],
+          "bridges": {}
+        },
+        {
+          "url": "about:blank",
+          "title": "",
+          "readyState": "complete",
+          "bodyText": "",
+          "htmlLang": null,
+          "elements": [],
+          "canvases": [],
+          "scripts": [],
+          "candidateKeys": [],
+          "bridges": {}
+        }
+      ],
+      "actions": [],
+      "finishedDiscoveryAt": "2026-11-29T16:24:22.302Z",
+      "finalUrl": "https://www.modelscope.cn/studios/guanggan/yanling?mode=full",
+      "navigationHttpStatus": 200,
+      "navigationError": null,
+      "pageTitle": "yanling - ModelScope 魔搭社区",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/shadow-lantern-01-initial.png",
+      "finishedAt": "2026-11-29T16:24:22.347Z"
+    }
+  ]
+}

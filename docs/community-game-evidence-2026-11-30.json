@@ -1,0 +1,2163 @@
+{
+  "schemaVersion": 1,
+  "title": "PlayRanger 社区游戏真实 Chromium 测试证据",
+  "testDate": "2026-11-30",
+  "generatedAt": "2026-11-29T16:46:50.920Z",
+  "scope": {
+    "mode": "只读研究/测试；未修改产品源码、未修改外部站点、未登录账号、未读取 cookie/localStorage/凭证、未提交 git。",
+    "browser": {
+      "type": "chromium",
+      "version": "159.0.8154.6",
+      "headless": true,
+      "executablePath": "C:/Users/hr173/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe",
+      "playwrightVersion": "1.65.0"
+    },
+    "driver": "research-only Playwright DOM/canvas interactions; PlayRanger automatic play was not invoked",
+    "playwrightPackage": "D:/ai_project/Codex workspace/playranger/node_modules/playwright",
+    "chromiumNote": "使用本机已安装的真实 Chromium 159.0.8154.6（headless），不是 DOM 模拟或 curl。"
+  },
+  "playrangerContract": {
+    "expectedBridge": {
+      "key": "playranger",
+      "methods": [
+        "observe",
+        "act",
+        "checkpoint",
+        "restore"
+      ],
+      "observationRequirement": "legalActions 非空"
+    },
+    "codeEvidence": [
+      {
+        "file": "D:/ai_project/Codex workspace/playranger/packages/protocol/src/bridge.ts",
+        "lines": "9-22",
+        "finding": "桥名与 observe/act/checkpoint/restore 契约"
+      },
+      {
+        "file": "D:/ai_project/Codex workspace/playranger/packages/runner/src/webgl-adapter.ts",
+        "lines": "146-175",
+        "finding": "给顶层 URL 加 playranger=1，并只在顶层 page 等待/调用 window.playranger.observe"
+      },
+      {
+        "file": "D:/ai_project/Codex workspace/playranger/packages/runner/src/external-session.ts",
+        "lines": "112-127",
+        "finding": "无桥时 blocked / BRIDGE_NOT_FOUND，不冒充执行"
+      },
+      {
+        "file": "D:/ai_project/Codex workspace/playranger/packages/protocol/src/index.ts",
+        "lines": "49-62",
+        "finding": "Observation 需要 legalActions"
+      }
+    ],
+    "conclusion": "三个目标的游戏 frame 均没有 window.playranger，也没有通用 observe/listActions/step/replay；现有 WebGlAdapter 预期无法直接控制。ModelScope 还把游戏放在跨域 iframe，而当前 adapter 只检查顶层 window。"
+  },
+  "summary": {
+    "testedTargets": 3,
+    "loadedTargets": 3,
+    "targetsWithVerifiedVisibleStateChange": 3,
+    "playrangerControlledTargets": 0,
+    "overall": "页面加载与真实 DOM/canvas 交互已验证；外部游戏存在自定义结构化接口，但不满足 PlayRanger 现有桥契约。"
+  },
+  "targets": [
+    {
+      "id": "sentinel",
+      "name": "试玩哨兵",
+      "verification": "已验证",
+      "requestedUrl": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+      "navigation": {
+        "redirectChain": [
+          {
+            "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+            "method": "GET",
+            "statuses": [
+              302,
+              200
+            ]
+          },
+          {
+            "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+            "method": "GET",
+            "statuses": [
+              200
+            ]
+          }
+        ],
+        "requestHttpStatus": 302,
+        "finalUrl": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+        "finalHttpStatus": 200,
+        "gameFrameUrl": "https://wang928596708-ai-game-five.ms.show/sentinel.html?t=1795970420143&__theme=light&backend_url=/",
+        "gameFrameHttpStatus": 200,
+        "gameFrameHttpStatuses": [
+          302,
+          200
+        ],
+        "initialShortWait": {
+          "result": "包装页空白/加载动画，未见到游戏",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/sentinel-01-initial.png"
+        },
+        "retryNotes": [
+          "包装页约 10 秒后注入游戏 iframe；延长等待后完成测试。"
+        ]
+      },
+      "pageTitles": {
+        "top": "AI 造游戏 · 五款参赛作品 · 创空间",
+        "game": "试玩哨兵 · Playtest Sentinel"
+      },
+      "firstScreenElements": [
+        {
+          "tag": "button",
+          "text": "🔊",
+          "id": "muteBtn",
+          "ariaLabel": "声音开关",
+          "role": null,
+          "bbox": {
+            "x": 1230,
+            "y": 12,
+            "width": 38,
+            "height": 38
+          }
+        },
+        {
+          "tag": "button",
+          "text": "合成方块",
+          "id": null,
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 116,
+            "y": 216,
+            "width": 82,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "回声搭档",
+          "id": null,
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 206,
+            "y": 216,
+            "width": 82,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "地牢掘进",
+          "id": null,
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 296,
+            "y": 216,
+            "width": 82,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "星域棋",
+          "id": null,
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 386,
+            "y": 216,
+            "width": 69,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "赛博咖啡馆",
+          "id": null,
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 463,
+            "y": 216,
+            "width": 95,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "▶ 跑逻辑断言",
+          "id": "btnLogic",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 116,
+            "y": 265,
+            "width": 110,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "▶ 渲染活性检测",
+          "id": "btnAlive",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 234,
+            "y": 265,
+            "width": 123,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "🎲 未见种子泛化",
+          "id": "btnSeed",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 365,
+            "y": 265,
+            "width": 129,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "⚡ 全部游戏一键全检",
+          "id": "btnAll",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 502,
+            "y": 265,
+            "width": 155,
+            "height": 35
+          }
+        },
+        {
+          "tag": "button",
+          "text": "⬇ 导出 CI 工件",
+          "id": "btnCI",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 666,
+            "y": 265,
+            "width": 113,
+            "height": 35
+          }
+        }
+      ],
+      "structuredInterfaces": [
+        {
+          "frameUrl": "https://wang928596708-ai-game-five.ms.show/sentinel.html?t=1795970420143&__theme=light&backend_url=/",
+          "windowKeys": [
+            "__sentinel"
+          ],
+          "objectKeys": [
+            "runLogic",
+            "runAlive",
+            "runSeedSweep",
+            "buildArtifact",
+            "results",
+            "games"
+          ],
+          "methods": [
+            "runLogic",
+            "runAlive",
+            "runSeedSweep",
+            "buildArtifact"
+          ],
+          "stateLikeProperties": [
+            "results",
+            "games"
+          ],
+          "playrangerBridgePresent": false,
+          "absentKeys": [
+            "playranger",
+            "__game",
+            "observe",
+            "listActions",
+            "step",
+            "replay"
+          ]
+        }
+      ],
+      "playrangerActualAutomaticControl": false,
+      "controlAttribution": "本次动作由研究用 Playwright 脚本通过 DOM/canvas 执行；未调用 PlayRanger 自动试玩。",
+      "actions": [
+        {
+          "sequence": 0,
+          "action": "动作前",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/sentinel-07-before-verified.png",
+          "capturedAt": "2026-11-29T16:40:22.896Z",
+          "visibleState": "🔊\n试玩哨兵\nPLAYTEST SENTINEL · 自动试玩与测试 Agent\n自动试玩与测试 Agent 的运行台：对单文件 HTML 游戏执行逻辑断言（headless harness 流式日志）与渲染活性检测（真实帧哈希对比），并归档已发现/已修复的真实缺陷案例。\n被测游戏通过 window.__xx 结构化状态/动作接口接入；本页面静态部署即可运行，无需后端。\n合成方块\n回声搭档\n地牢掘进\n星域棋\n赛博咖啡馆\n▶ 跑逻辑断言\n▶ 渲染活性检测\n🎲 未见种子泛化\n⚡ 全部游戏一键全检\n⬇ 导出 CI 工件\n待命：选择游戏后点击「跑逻辑断言」「渲染活性检测」或「全部游戏一键全检」。\n逻辑断言（harness 流式日志）\n选择游戏后点击「跑逻辑断言」…\n渲染活性 / 缺陷案例\n点击「渲染活性检测」：开始后对比两个时刻的画面哈希，哈希变化 = rAF 渲染循环活着。\n真实缺陷 #1（已修复）首帧渲染崩溃杀死 rAF 主循环\n初始状态：页面加载完成、开始遮罩显示、未点击开始。\n复现序列（修复前）：打开 star-ataxx.html / dig-deep.html → 点击「开始」→ 任意输入 → 画面冻结、截图帧哈希不变。\n根因：render() 首帧访问未初始化的 board/grid 抛异常，异常位于 rAF 回调内，循环第一帧永久死亡；逻辑 hook 绕过渲染故逻辑测试全绿。\n修复：渲染入口状态守卫；并把「帧哈希变化」列为回归必检项（即本页面右侧检测）。\n真实缺陷 #2（已修复）回声搭档门闩语义错误\n复现序列：loadLevel(1) → 玩家与影子各踩同字母板之一 → 门错误开启。\n根因：latch 用 Set 语义（踩任一块即开），正确语义为同字母全部板同时被踩；另有机能板大小写未归一。\n修复：按字母计数 + toLowerCase 归一；harness-echo 以固定动作序列 SEQ1–SEQ8 验证两章八关可解。\n接入约定：游戏暴露 state() / 动作 hook / reset()；复制 harness 模板改断言、复制 CDP 回归脚本改按键表即可复用本工作流。五款被测游戏与全部 harness 源码随作品开源：ModelScope 创空间仓库 ai-game-five。",
+          "structuredState": {
+            "sentinelResults": {}
+          },
+          "statusNodes": {
+            "verdict": {
+              "text": "待命：选择游戏后点击「跑逻辑断言」「渲染活性检测」或「全部游戏一键全检」。",
+              "hidden": false,
+              "className": ""
+            }
+          },
+          "changedFromPrevious": false
+        },
+        {
+          "sequence": 1,
+          "action": "点击「▶ 跑逻辑断言」（默认选中星域棋），等待断言完成",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/sentinel-08-logic-complete.png",
+          "capturedAt": "2026-11-29T16:41:14.871Z",
+          "visibleState": "🔊\n试玩哨兵\nPLAYTEST SENTINEL · 自动试玩与测试 Agent\n自动试玩与测试 Agent 的运行台：对单文件 HTML 游戏执行逻辑断言（headless harness 流式日志）与渲染活性检测（真实帧哈希对比），并归档已发现/已修复的真实缺陷案例。\n被测游戏通过 window.__xx 结构化状态/动作接口接入；本页面静态部署即可运行，无需后端。\n合成方块\n回声搭档\n地牢掘进\n星域棋\n赛博咖啡馆\n▶ 跑逻辑断言\n▶ 渲染活性检测\n🎲 未见种子泛化\n⚡ 全部游戏一键全检\n⬇ 导出 CI 工件\n逻辑断言通过 ✓：星域棋\n逻辑断言（harness 流式日志）\nrunning...\nP0 started counts 3/3: true turn ME(1): 1\nP0 legal moves exist: true\nDBG guard/plies/waits/noop: 143/59/83/0\nDBG movesCount: 141 empties: 6 running: false\nP1 plies played: 59\nP1 conversion seen(expect true): true\nP1 copy growth seen(expect true): true\nP1 game ended(expect true): true\nP1 end reason: 连续 24 手无人扩张，判僵局 stale 24/24 movesCount 141\nP1 overlay shown: true\nP1 title: AI 赢了\nP1 text: 红方 30 : 13 蓝方 · 共 141 手 · 连续 24 手无人扩张，判僵局\nP4 undo-after-end history>0(expect true): true\nP4 undo-after-end running(expect true): true\nP4 undo-after-end overlay hidden(expect false): false\nP4 undo-after-end turn ME(expect 1): 1\nP2 restart running(expect true): true counts 3/3\nP3 setDiff(3) reflected(expect 3): 3\nP3 setDiff(1) reflected(expect 1): 1\nP5 fresh history 0(expect 0): 0\nP5 undoBtn disabled(expect true): true\nP5 hint is legal ME move(expect true): true\nP5 hintInfo nonempty(expect true): true\nP5 AI responded moves>=2(expect true): true\nP5 history 1(expect 1): 1\nP5 undo restores board(expect true): true\nP5 undo restores moves 0(expect 0): 0\nP5 undo turn ME(expect 1): 1\nP5 undo-cancels-AI moves stays 0(expect 0): 0\nP5 undo-cancels-AI turn ME(expect 1): 1\nP5 empty undo no-op(expect 0): 0\nDONE\n── 汇总：断言通过 13 条，失败 0 条 ──\n渲染活性 / 缺陷案例\n点击「渲染活性检测」：开始后对比两个时刻的画面哈希，哈希变化 = rAF 渲染循环活着。\n真实缺陷 #1（已修复）首帧渲染崩溃杀死 rAF 主循环\n初始状态：页面加载完成、开始遮罩显示、未点击开始。\n复现序列（修复前）：打开 star-ataxx.html / dig-deep.html → 点击「开始」→ 任意输入 → 画面冻结、截图帧哈希不变。\n根因：render() 首帧访问未初始化的 board/grid 抛异常，异常位于 rAF 回调内，循环第一帧永久死亡；逻辑 hook 绕过渲染故逻辑测试全绿。\n修复：渲染入口状态守卫；并把「帧哈希变化」列为回归必检项（即本页面右侧检测）。\n真实缺陷 #2（已修复）回声搭档门闩语义错误\n复现序列：loadLevel(1) → 玩家与影子各踩同字母板之一 → 门错误开启。\n根因：latch 用 Set 语义（踩任一块即开），正确语义为同字母全部板同时被踩；另有机能板大小写未归一。\n修复：按字母计数 + toLowerCase 归一；harness-echo 以固定动作序列 SEQ1–SEQ8 验证两章八关可解。\n接入约定：游戏暴露 state() / 动作 hook / reset()；复制 harness 模板改断言、复制 CDP 回归脚本改按键表即可复用本工作流。五款被测游戏与全部 harness 源码随作品开源：ModelScope 创空间仓库 ai-game-five。",
+          "structuredState": {
+            "sentinelResults": {
+              "ataxx": {
+                "logic": {
+                  "ok": 13,
+                  "bad": 0,
+                  "pass": true
+                }
+              }
+            }
+          },
+          "statusNodes": {
+            "verdict": {
+              "text": "逻辑断言通过 ✓：星域棋",
+              "hidden": false,
+              "className": "pass"
+            }
+          },
+          "changedFromPrevious": true
+        }
+      ],
+      "nestedFrames": [
+        {
+          "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fsentinel.html",
+          "title": "AI 造游戏 · 五款参赛作品 · 创空间",
+          "keys": []
+        },
+        {
+          "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fsentinel.html%22%2C%22navigationTime%22%3A1795970406679%7D",
+          "title": "",
+          "keys": []
+        },
+        {
+          "url": "https://wang928596708-ai-game-five.ms.show/harness-ataxx.html",
+          "title": "Harness: star-ataxx",
+          "keys": []
+        },
+        {
+          "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+          "title": "星域棋 · Star Ataxx",
+          "keys": [
+            "__ax"
+          ]
+        }
+      ],
+      "diagnostics": {
+        "console": [
+          {
+            "type": "log",
+            "text": "Mon Nov 30 2026 00:40:10 GMT+0800 (中国标准时间)"
+          },
+          {
+            "type": "debug",
+            "text": "Error"
+          },
+          {
+            "type": "clear",
+            "text": "{iter: undefined}"
+          },
+          {
+            "type": "endGroup",
+            "text": "Array Iterator"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "error",
+            "text": "Permissions policy violation: unload is not allowed in this document."
+          },
+          {
+            "type": "log",
+            "text": "Mon Nov 30 2026 00:40:20 GMT+0800 (中国标准时间)"
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'ambient-light-sensor'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'battery'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'document-domain'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'layout-animations'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'legacy-image-formats'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'oversized-images'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'vr'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'wake-lock'."
+          },
+          {
+            "type": "warning",
+            "text": "Allow attribute will take precedence over 'allowfullscreen'."
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_TIMED_OUT"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          },
+          {
+            "type": "endGroup",
+            "text": "Error"
+          }
+        ],
+        "pageErrors": [],
+        "requestFailures": [
+          {
+            "url": "https://www.google.com/rmkt/collect/16672271323/",
+            "error": "net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "url": "https://www.google.com/ccm/collect",
+            "error": "net::ERR_CONNECTION_RESET"
+          },
+          {
+            "url": "https://www.google.com/rmkt/collect/16672271323/",
+            "error": "net::ERR_CONNECTION_TIMED_OUT"
+          },
+          {
+            "url": "https://www.google.com/ccm/collect",
+            "error": "net::ERR_TIMED_OUT"
+          }
+        ],
+        "httpErrors": [
+          {
+            "url": "https://www.modelscope.cn/api/v1/users/login/info",
+            "status": 401,
+            "resourceType": "xhr"
+          }
+        ],
+        "keyResponses": [
+          {
+            "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+            "status": 302,
+            "resourceType": "document"
+          },
+          {
+            "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five",
+            "status": 200,
+            "resourceType": "document"
+          },
+          {
+            "url": "https://wang928596708-ai-game-five.ms.show/sentinel.html",
+            "status": 200,
+            "resourceType": "document"
+          }
+        ]
+      },
+      "rawEvidencePaths": [
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/verified-interactions.json",
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/loaded-discovery.json",
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/initial-discovery.json"
+      ]
+    },
+    {
+      "id": "star-ataxx",
+      "name": "星域棋",
+      "verification": "已验证",
+      "requestedUrl": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+      "navigation": {
+        "redirectChain": [
+          {
+            "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+            "method": "GET",
+            "statuses": [
+              302
+            ]
+          },
+          {
+            "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fstar-ataxx.html",
+            "method": "GET",
+            "statuses": [
+              200
+            ]
+          }
+        ],
+        "requestHttpStatus": 302,
+        "finalUrl": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fstar-ataxx.html",
+        "finalHttpStatus": 200,
+        "gameFrameUrl": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html?t=1795970520925&__theme=light&backend_url=/",
+        "gameFrameHttpStatus": 200,
+        "gameFrameHttpStatuses": [
+          302,
+          200
+        ],
+        "initialShortWait": {
+          "result": "包装页空白/加载动画，未见到游戏",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/star-ataxx-01-initial.png"
+        },
+        "retryNotes": [
+          "首次加载游戏 frame 请求 net::ERR_ABORTED；重试后成功加载。",
+          "ModelScope 包装页存在延迟，不能把 3.5 秒空白快照当作最终失败。"
+        ]
+      },
+      "pageTitles": {
+        "top": "AI 造游戏 · 五款参赛作品 · 创空间",
+        "game": "星域棋 · Star Ataxx"
+      },
+      "firstScreenElements": [
+        {
+          "tag": "button",
+          "text": "🔊",
+          "id": "muteBtn",
+          "ariaLabel": "声音开关",
+          "role": null,
+          "bbox": {
+            "x": 1230,
+            "y": 12,
+            "width": 38,
+            "height": 38
+          }
+        },
+        {
+          "tag": "button",
+          "text": "简单",
+          "id": null,
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 265,
+            "y": 173,
+            "width": 54,
+            "height": 32
+          }
+        },
+        {
+          "tag": "button",
+          "text": "标准",
+          "id": null,
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 325,
+            "y": 173,
+            "width": 54,
+            "height": 32
+          }
+        },
+        {
+          "tag": "button",
+          "text": "困难",
+          "id": null,
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 385,
+            "y": 173,
+            "width": 54,
+            "height": 32
+          }
+        },
+        {
+          "tag": "button",
+          "text": "↩ 悔棋 (U)",
+          "id": "undoBtn",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 265,
+            "y": 331,
+            "width": 84,
+            "height": 32
+          }
+        },
+        {
+          "tag": "button",
+          "text": "💡 AI 提示 (H)",
+          "id": "hintBtn",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 355,
+            "y": 331,
+            "width": 84,
+            "height": 32
+          }
+        },
+        {
+          "tag": "canvas",
+          "text": "",
+          "id": "game",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 468,
+            "y": 80,
+            "width": 560,
+            "height": 560
+          }
+        },
+        {
+          "tag": "button",
+          "text": "开始对局",
+          "id": "ovBtn",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 684,
+            "y": 405,
+            "width": 128,
+            "height": 43
+          }
+        }
+      ],
+      "structuredInterfaces": [
+        {
+          "frameUrl": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html?t=1795970520925&__theme=light&backend_url=/",
+          "windowKeys": [
+            "__ax"
+          ],
+          "objectKeys": [
+            "play",
+            "state",
+            "setDiff",
+            "undo",
+            "hint",
+            "historyLen",
+            "hintInfo"
+          ],
+          "methods": [
+            "play",
+            "state",
+            "setDiff",
+            "undo",
+            "hint",
+            "historyLen",
+            "hintInfo"
+          ],
+          "stateKeys": [
+            "running",
+            "turn",
+            "movesCount",
+            "diff",
+            "stale",
+            "staleLimit",
+            "endReason",
+            "board",
+            "legal",
+            "my",
+            "ai"
+          ],
+          "playrangerBridgePresent": false,
+          "absentKeys": [
+            "playranger",
+            "__game",
+            "observe",
+            "listActions",
+            "step",
+            "replay"
+          ]
+        }
+      ],
+      "playrangerActualAutomaticControl": false,
+      "controlAttribution": "本次动作由研究用 Playwright 脚本通过 DOM/canvas 执行；未调用 PlayRanger 自动试玩。",
+      "actions": [
+        {
+          "sequence": 0,
+          "action": "动作前",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/star-ataxx-07-before-verified.png",
+          "capturedAt": "2026-11-29T16:42:14.474Z",
+          "visibleState": "🔊\n星域势力\n你（蓝）\n2\nAI（红）\n2\n回合\n你的回合\n手数\n0\nAI 难度\n简单\n标准\n困难\n简单=贪心一层；标准=两层预判；困难=三层 α-β 搜索。\n对局助手\n↩ 悔棋 (U)\n💡 AI 提示 (H)\n悔棋退回你上一手之前；提示用同一套 α-β 搜索找最优落点。快捷键：U 悔棋 · H 提示 · R 重开。\n规则\n点自己的棋子：\n· 相邻格 = 复制（多一子）\n· 隔一格 = 跳跃（原格清空）\n落点周围敌方棋子全部策反。\n棋子归零或无处可走即败。\n填满星域时多者胜。\n连续 24 手无人扩张 = 僵局，按棋子多寡定胜负。\nR 重开。\n无扩张\n0 / 24\n星域棋\nSTAR ATAXX · 策反流策略棋\n\n策反流策略棋：复制、跳跃、包围策反，与 AI 争夺星域。内置悔棋与 AI 提示，边下边学。\n\n开始对局",
+          "structuredState": {
+            "axError": {
+              "name": "TypeError",
+              "message": "Cannot read properties of undefined (reading 'map')"
+            }
+          },
+          "statusNodes": {
+            "turn": {
+              "text": "你的回合",
+              "hidden": false,
+              "className": ""
+            },
+            "ovTitle": {
+              "text": "星域棋",
+              "hidden": false,
+              "className": ""
+            }
+          },
+          "changedFromPrevious": false
+        },
+        {
+          "sequence": 1,
+          "action": "点击「开始对局」",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/star-ataxx-08-started.png",
+          "capturedAt": "2026-11-29T16:42:15.258Z",
+          "visibleState": "🔊\n星域势力\n你（蓝）\n3\nAI（红）\n3\n回合\n你的回合\n手数\n0\nAI 难度\n简单\n标准\n困难\n简单=贪心一层；标准=两层预判；困难=三层 α-β 搜索。\n对局助手\n↩ 悔棋 (U)\n💡 AI 提示 (H)\n悔棋退回你上一手之前；提示用同一套 α-β 搜索找最优落点。快捷键：U 悔棋 · H 提示 · R 重开。\n规则\n点自己的棋子：\n· 相邻格 = 复制（多一子）\n· 隔一格 = 跳跃（原格清空）\n落点周围敌方棋子全部策反。\n棋子归零或无处可走即败。\n填满星域时多者胜。\n连续 24 手无人扩张 = 僵局，按棋子多寡定胜负。\nR 重开。\n无扩张\n0 / 24",
+          "structuredState": {
+            "axState": {
+              "running": true,
+              "turn": 1,
+              "movesCount": 0,
+              "diff": 2,
+              "stale": 0,
+              "staleLimit": 24,
+              "endReason": "",
+              "board": [
+                [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "legal": [
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 0,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 0,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 0,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 0,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 0,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 3,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 3,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 4,
+                  "ty": 4,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 5,
+                  "ty": 4,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 6,
+                  "ty": 4,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 4,
+                  "ty": 5,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 5,
+                  "ty": 5,
+                  "copy": true
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 6,
+                  "ty": 5,
+                  "copy": true
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 4,
+                  "ty": 6,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 5,
+                  "ty": 6,
+                  "copy": true
+                }
+              ],
+              "my": 3,
+              "ai": 3
+            }
+          },
+          "statusNodes": {
+            "turn": {
+              "text": "你的回合",
+              "hidden": false,
+              "className": ""
+            },
+            "ovTitle": {
+              "text": "星域棋",
+              "hidden": false,
+              "className": ""
+            }
+          },
+          "changedFromPrevious": true
+        },
+        {
+          "sequence": 2,
+          "action": "canvas 点击己方棋子 (0,0)，坐标 (508,120)",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/star-ataxx-09-piece-selected.png",
+          "capturedAt": "2026-11-29T16:42:15.655Z",
+          "visibleState": "🔊\n星域势力\n你（蓝）\n3\nAI（红）\n3\n回合\n你的回合\n手数\n0\nAI 难度\n简单\n标准\n困难\n简单=贪心一层；标准=两层预判；困难=三层 α-β 搜索。\n对局助手\n↩ 悔棋 (U)\n💡 AI 提示 (H)\n悔棋退回你上一手之前；提示用同一套 α-β 搜索找最优落点。快捷键：U 悔棋 · H 提示 · R 重开。\n规则\n点自己的棋子：\n· 相邻格 = 复制（多一子）\n· 隔一格 = 跳跃（原格清空）\n落点周围敌方棋子全部策反。\n棋子归零或无处可走即败。\n填满星域时多者胜。\n连续 24 手无人扩张 = 僵局，按棋子多寡定胜负。\nR 重开。\n无扩张\n0 / 24",
+          "structuredState": {
+            "axState": {
+              "running": true,
+              "turn": 1,
+              "movesCount": 0,
+              "diff": 2,
+              "stale": 0,
+              "staleLimit": 24,
+              "endReason": "",
+              "board": [
+                [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "legal": [
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 0,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 0,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 0,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 0,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 0,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 3,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 3,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 4,
+                  "ty": 4,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 5,
+                  "ty": 4,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 6,
+                  "ty": 4,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 4,
+                  "ty": 5,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 5,
+                  "ty": 5,
+                  "copy": true
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 6,
+                  "ty": 5,
+                  "copy": true
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 4,
+                  "ty": 6,
+                  "copy": false
+                },
+                {
+                  "fx": 6,
+                  "fy": 6,
+                  "tx": 5,
+                  "ty": 6,
+                  "copy": true
+                }
+              ],
+              "my": 3,
+              "ai": 3
+            }
+          },
+          "statusNodes": {
+            "turn": {
+              "text": "你的回合",
+              "hidden": false,
+              "className": ""
+            },
+            "ovTitle": {
+              "text": "星域棋",
+              "hidden": false,
+              "className": ""
+            }
+          },
+          "changedFromPrevious": false
+        },
+        {
+          "sequence": 3,
+          "action": "canvas 点击相邻空格 (1,0) 执行复制，等待 AI 应手；坐标 (588,120)",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/star-ataxx-10-move-complete.png",
+          "capturedAt": "2026-11-29T16:42:18.321Z",
+          "visibleState": "🔊\n星域势力\n你（蓝）\n3\nAI（红）\n4\n回合\n你的回合\n手数\n2\nAI 难度\n简单\n标准\n困难\n简单=贪心一层；标准=两层预判；困难=三层 α-β 搜索。\n对局助手\n↩ 悔棋 (U)\n💡 AI 提示 (H)\n悔棋退回你上一手之前；提示用同一套 α-β 搜索找最优落点。快捷键：U 悔棋 · H 提示 · R 重开。\n规则\n点自己的棋子：\n· 相邻格 = 复制（多一子）\n· 隔一格 = 跳跃（原格清空）\n落点周围敌方棋子全部策反。\n棋子归零或无处可走即败。\n填满星域时多者胜。\n连续 24 手无人扩张 = 僵局，按棋子多寡定胜负。\nR 重开。\n无扩张\n1 / 24",
+          "structuredState": {
+            "axState": {
+              "running": true,
+              "turn": 1,
+              "movesCount": 2,
+              "diff": 2,
+              "stale": 1,
+              "staleLimit": 24,
+              "endReason": "",
+              "board": [
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              "legal": [
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 0,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 0,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 0,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 0,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 0,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 3,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 0,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 1,
+                  "fy": 0,
+                  "tx": 3,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 0,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 0,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 3,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 1,
+                  "copy": true
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 1,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 1,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 2,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 3,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 4,
+                  "ty": 2,
+                  "copy": false
+                },
+                {
+                  "fx": 3,
+                  "fy": 0,
+                  "tx": 5,
+                  "ty": 2,
+                  "copy": false
+                }
+              ],
+              "my": 3,
+              "ai": 4
+            }
+          },
+          "statusNodes": {
+            "turn": {
+              "text": "你的回合",
+              "hidden": false,
+              "className": ""
+            },
+            "ovTitle": {
+              "text": "星域棋",
+              "hidden": false,
+              "className": ""
+            }
+          },
+          "changedFromPrevious": true
+        }
+      ],
+      "nestedFrames": [
+        {
+          "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five?mode=full&app_path=%2Fstar-ataxx.html",
+          "title": "AI 造游戏 · 五款参赛作品 · 创空间",
+          "keys": []
+        },
+        {
+          "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fwang928596708%2Fai-game-five%3Fmode%3Dfull%26app_path%3D%252Fstar-ataxx.html%22%2C%22navigationTime%22%3A1795970475122%7D",
+          "title": "",
+          "keys": []
+        }
+      ],
+      "diagnostics": {
+        "console": [
+          {
+            "type": "log",
+            "text": "Mon Nov 30 2026 00:41:36 GMT+0800 (中国标准时间)"
+          },
+          {
+            "type": "debug",
+            "text": "Error"
+          },
+          {
+            "type": "clear",
+            "text": "{iter: undefined}"
+          },
+          {
+            "type": "endGroup",
+            "text": "Array Iterator"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'ambient-light-sensor'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'battery'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'document-domain'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'layout-animations'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'legacy-image-formats'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'oversized-images'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'vr'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'wake-lock'."
+          },
+          {
+            "type": "warning",
+            "text": "Allow attribute will take precedence over 'allowfullscreen'."
+          }
+        ],
+        "pageErrors": [],
+        "requestFailures": [
+          {
+            "url": "https://log.mmstat.com/v.gif",
+            "error": "net::ERR_ABORTED"
+          },
+          {
+            "url": "https://www.google.com/rmkt/collect/16672271323/",
+            "error": "net::ERR_CONNECTION_RESET"
+          },
+          {
+            "url": "https://www.google.com/ccm/collect",
+            "error": "net::ERR_CONNECTION_RESET"
+          },
+          {
+            "url": "https://www.google.com/rmkt/collect/16672271323/",
+            "error": "net::ERR_CONNECTION_RESET"
+          }
+        ],
+        "httpErrors": [
+          {
+            "url": "https://www.modelscope.cn/api/v1/users/login/info",
+            "status": 401,
+            "resourceType": "xhr"
+          }
+        ],
+        "keyResponses": [
+          {
+            "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+            "status": 302,
+            "resourceType": "document"
+          },
+          {
+            "url": "https://www.modelscope.cn/studios/wang928596708/ai-game-five",
+            "status": 200,
+            "resourceType": "document"
+          },
+          {
+            "url": "https://wang928596708-ai-game-five.ms.show/star-ataxx.html",
+            "status": 200,
+            "resourceType": "document"
+          }
+        ]
+      },
+      "rawEvidencePaths": [
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/verified-interactions.json",
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/star-ataxx-retry-discovery.json",
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/initial-discovery.json"
+      ]
+    },
+    {
+      "id": "shadow-lantern",
+      "name": "影灯谜",
+      "verification": "已验证",
+      "requestedUrl": "https://guanggan-yanling.ms.show/",
+      "navigation": {
+        "redirectChain": [
+          {
+            "url": "https://guanggan-yanling.ms.show/",
+            "method": "GET",
+            "statuses": [
+              302,
+              200
+            ]
+          },
+          {
+            "url": "https://www.modelscope.cn/studios/guanggan/yanling?mode=full",
+            "method": "GET",
+            "statuses": [
+              200
+            ]
+          }
+        ],
+        "requestHttpStatus": 302,
+        "finalUrl": "https://www.modelscope.cn/studios/guanggan/yanling?mode=full",
+        "finalHttpStatus": 200,
+        "gameFrameUrl": "https://guanggan-yanling.ms.show/?t=1795970546527&__theme=light&backend_url=/",
+        "gameFrameHttpStatus": 200,
+        "gameFrameHttpStatuses": [
+          302,
+          200
+        ],
+        "initialShortWait": {
+          "result": "包装页空白/加载动画，未见到游戏",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/shadow-lantern-01-initial.png"
+        },
+        "retryNotes": [
+          "入局成功；首次用 button 角色定位“搜查此处”超时，因为该控件不是 button 角色；改用真实文本节点后完成搜证。"
+        ]
+      },
+      "pageTitles": {
+        "top": "影灯谜 · 创空间",
+        "game": "影灯谜 · 民国雨夜灯会推理"
+      },
+      "firstScreenElements": [
+        {
+          "tag": "button",
+          "text": "设置",
+          "id": "btn-settings",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 1198,
+            "y": 13,
+            "width": 66,
+            "height": 36
+          }
+        },
+        {
+          "tag": "button",
+          "text": "提灯入局",
+          "id": "btn-start",
+          "ariaLabel": null,
+          "role": null,
+          "bbox": {
+            "x": 551,
+            "y": 533,
+            "width": 178,
+            "height": 51
+          }
+        }
+      ],
+      "structuredInterfaces": [
+        {
+          "frameUrl": "https://guanggan-yanling.ms.show/?t=1795970546527&__theme=light&backend_url=/",
+          "windowKeys": [
+            "__yanling"
+          ],
+          "objectKeys": [
+            "state"
+          ],
+          "methods": [],
+          "statePropertyType": "object",
+          "stateKeys": [
+            "phase",
+            "seed",
+            "culpritId",
+            "clueIds",
+            "brokenLies",
+            "trust",
+            "askCount"
+          ],
+          "redactedStateValues": [
+            "culpritId"
+          ],
+          "playrangerBridgePresent": false,
+          "absentKeys": [
+            "playranger",
+            "__game",
+            "observe",
+            "listActions",
+            "step",
+            "replay"
+          ]
+        }
+      ],
+      "playrangerActualAutomaticControl": false,
+      "controlAttribution": "本次动作由研究用 Playwright 脚本通过 DOM/canvas 执行；未调用 PlayRanger 自动试玩。",
+      "actions": [
+        {
+          "sequence": 0,
+          "action": "动作前",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/shadow-lantern-07-before-verified.png",
+          "capturedAt": "2026-11-29T16:42:31.158Z",
+          "visibleState": "影灯谜\n\n民国廿三年 · 上元雨夜\n\n设置\n\n上元灯会 · 雨夜失窃\n\n影灯谜\n\n民国廿三年，上元雨夜。江南灯会正盛，镇店之宝走马灯「影中缘」忽于黑暗中失窃。你是守夜人，唯一目击者是灯中灵体阿影——灯灭之前，她不可直言窃者之名。\n\n「灯影摇曳，我便是阿影。那一夜的雨、那一瞬的黑，我都记得。只是名字二字，重逾千斤。你肯耐心听，肯用心查，我终会把真相交到你手上。」\n\n提灯入局\n\n搜证 → 询问 → 对质 → 指认 · 每局真相随机",
+          "structuredState": {
+            "yanlingState": {
+              "phase": "intro",
+              "seed": 4082083620,
+              "clueIds": [],
+              "brokenLies": [],
+              "trust": 30,
+              "askCount": 0
+            }
+          },
+          "statusNodes": {},
+          "changedFromPrevious": false
+        },
+        {
+          "sequence": 1,
+          "action": "点击「提灯入局」",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/shadow-lantern-08-started.png",
+          "capturedAt": "2026-11-29T16:42:32.126Z",
+          "visibleState": "影灯谜\n\n民国廿三年 · 上元雨夜\n\n设置\n指认窃者\n地点 · 搜证\n灯铺大堂\n「影中缘」原悬于此。灯架空了，红烛泪凝了一地，雨丝从门缝里斜进来。\n搜查此处\n后巷\n一线后巷黑沉沉的，檐水砸在青石上。巷尾河埠的乌篷船晃着一点灯火。\n搜查此处\n戏台后台\n戏箱半开，枪架森然。粉墨气味混着雨水腥气，一幕之隔便是锣鼓场。\n搜查此处\n账房\n案头账册摞得齐整，算盘珠停在账尾。窗纸透出昏黄灯影，茶盏搁在手边。\n搜查此处\n物证栏\n\n尚无物证。点击左侧地点搜查。\n\n阿影 · 灯灵\n\n雨夜灯会，「影中缘」失窃。搜证、询问、对质，而后指认。\n\n阿影\n\n灯影摇曳，我便是阿影。那一夜的雨、那一瞬的黑，我都记得。只是名字二字，重逾千斤。你肯耐心听，\n\n时辰\n人影\n宝灯\n后巷\n夜雨\n响动\n气味\n沈墨\n韩霜\n小唐\n动机\n咒缚\n真相\n求助\n问\n手账\n30 /100\n戒备\n\n灯芯愈高，阿影愈肯吐露深层真相。\n\n嫌疑人\n沈墨\n账房先生\n韩霜\n戏班武生\n小唐\n灯铺学徒\n已破谎言 0 / 3\n\n尚未戳穿任何谎言。出示关键物证试试。\n\n证词记录\n\n阿影的话会记在这里。",
+          "structuredState": {
+            "yanlingState": {
+              "phase": "play",
+              "seed": 4082083620,
+              "clueIds": [],
+              "brokenLies": [],
+              "trust": 30,
+              "askCount": 0
+            }
+          },
+          "statusNodes": {},
+          "changedFromPrevious": true
+        },
+        {
+          "sequence": 2,
+          "action": "点击首个地点「灯铺大堂」的「搜查此处」",
+          "screenshot": "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/shadow-lantern-09-searched.png",
+          "capturedAt": "2026-11-29T16:42:33.067Z",
+          "visibleState": "影灯谜\n\n民国廿三年 · 上元雨夜\n\n设置\n指认窃者\n地点 · 搜证\n灯铺大堂\n「影中缘」原悬于此。灯架空了，红烛泪凝了一地，雨丝从门缝里斜进来。\n已搜尽\n后巷\n一线后巷黑沉沉的，檐水砸在青石上。巷尾河埠的乌篷船晃着一点灯火。\n搜查此处\n戏台后台\n戏箱半开，枪架森然。粉墨气味混着雨水腥气，一幕之隔便是锣鼓场。\n搜查此处\n账房\n案头账册摞得齐整，算盘珠停在账尾。窗纸透出昏黄灯影，茶盏搁在手边。\n搜查此处\n物证栏\n2 件\n泥印算盘珠\n出示\n\n一串湿脚印自账房门槛直通大堂灯架，窄长布鞋底；泥水里嵌着一枚磨得发亮的算盘珠。\n\n剪落的灯芯\n出示\n\n灯芯断口齐整，是被剪子铰去的；芯头蜡油未凝，铰它的人刚走不远。\n\n阿影 · 灯灵\n\n雨夜灯会，「影中缘」失窃。搜证、询问、对质，而后指认。\n\n阿影\n\n灯影摇曳，我便是阿影。那一夜的雨、那一瞬的黑，我都记得。只是名字二字，重逾千斤。你肯耐心听，肯用心查，我终会把真相交到你手上。\n\n搜获物证「泥印算盘珠」——你提灯照向门槛，雨水洇出的脚印赫然入目——账房到大堂，一步不少。泥里那点白光，是枚算盘珠。\n\n搜获物证「剪落的灯芯」——灯座下躺着半截灯芯，断口齐得像裁纸。不是雨打灭的——是有人一剪子铰暗了整间大堂。\n\n时辰\n人影\n宝灯\n后巷\n夜雨\n响动\n气味\n沈墨\n韩霜\n小唐\n动机\n咒缚\n真相\n求助\n问\n手账\n30 /100\n戒备\n\n灯芯愈高，阿影愈肯吐露深层真相。\n\n嫌疑人\n沈墨\n账房先生\n韩霜\n戏班武生\n小唐\n灯铺学徒\n已破谎言 0 / 3\n\n尚未戳穿任何谎言。出示关键物证试试。\n\n证词记录\n\n阿影的话会记在这里。",
+          "structuredState": {
+            "yanlingState": {
+              "phase": "play",
+              "seed": 4082083620,
+              "clueIds": [
+                "clue_beads",
+                "clue_wick"
+              ],
+              "brokenLies": [],
+              "trust": 30,
+              "askCount": 0
+            }
+          },
+          "statusNodes": {},
+          "changedFromPrevious": true
+        }
+      ],
+      "nestedFrames": [
+        {
+          "url": "https://www.modelscope.cn/studios/guanggan/yanling?mode=full",
+          "title": "影灯谜 · 创空间",
+          "keys": []
+        },
+        {
+          "url": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3A%22https%3A%2F%2Fwww.modelscope.cn%2Fstudios%2Fguanggan%2Fyanling%3Fmode%3Dfull%22%2C%22navigationTime%22%3A1795970538542%7D",
+          "title": "",
+          "keys": []
+        }
+      ],
+      "diagnostics": {
+        "console": [
+          {
+            "type": "log",
+            "text": "Mon Nov 30 2026 00:42:20 GMT+0800 (中国标准时间)"
+          },
+          {
+            "type": "debug",
+            "text": "Error"
+          },
+          {
+            "type": "clear",
+            "text": "{iter: undefined}"
+          },
+          {
+            "type": "endGroup",
+            "text": "Array Iterator"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_CONNECTION_RESET"
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'ambient-light-sensor'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'battery'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'document-domain'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'layout-animations'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'legacy-image-formats'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'oversized-images'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'vr'."
+          },
+          {
+            "type": "warning",
+            "text": "Unrecognized feature: 'wake-lock'."
+          },
+          {
+            "type": "warning",
+            "text": "Allow attribute will take precedence over 'allowfullscreen'."
+          }
+        ],
+        "pageErrors": [],
+        "requestFailures": [
+          {
+            "url": "https://www.google.com/rmkt/collect/16672271323/",
+            "error": "net::ERR_CONNECTION_RESET"
+          },
+          {
+            "url": "https://www.google.com/ccm/collect",
+            "error": "net::ERR_CONNECTION_RESET"
+          },
+          {
+            "url": "https://www.google.com/rmkt/collect/16672271323/",
+            "error": "net::ERR_CONNECTION_RESET"
+          }
+        ],
+        "httpErrors": [
+          {
+            "url": "https://www.modelscope.cn/api/v1/users/login/info",
+            "status": 401,
+            "resourceType": "xhr"
+          }
+        ],
+        "keyResponses": [
+          {
+            "url": "https://guanggan-yanling.ms.show/",
+            "status": 302,
+            "resourceType": "document"
+          },
+          {
+            "url": "https://www.modelscope.cn/studios/guanggan/yanling",
+            "status": 200,
+            "resourceType": "document"
+          },
+          {
+            "url": "https://guanggan-yanling.ms.show/",
+            "status": 200,
+            "resourceType": "document"
+          }
+        ]
+      },
+      "rawEvidencePaths": [
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/verified-interactions.json",
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/loaded-discovery.json",
+        "D:/ai_project/Codex workspace/playranger/docs/evidence/community-games-2026-11-30/initial-discovery.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "未运行 PlayRanger CLI/自动试玩，因此 PlayRanger 端到端自动控制未验证；现有代码与桥探测结果均预期为 blocked。",
+    "未验证 checkpoint/restore/replay 闭环：三个目标均未暴露对应 PlayRanger 方法。",
+    "星域棋首次加载出现 net::ERR_ABORTED，重试成功；稳定性只能算部分验证。",
+    "按要求二选一，本次测试 star-ataxx；echo-duet 未测试。",
+    "ModelScope 包装页的登录信息接口返回 401，但公开游戏无需登录并成功加载；不能把该 401 当成游戏失败。",
+    "控制台中的 Analytics/Permissions Policy/外部统计请求错误已记录，pageerror 均为 0。"
+  ]
+}

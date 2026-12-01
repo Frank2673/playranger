@@ -1,0 +1,31 @@
+{
+  "version": "pilot-0.1",
+  "target": { "projectId": "replace-authorized-project", "buildId": "replace-frozen-build", "kind": "real-game", "url": "http://127.0.0.1:4500/" },
+  "authorization": {
+    "status": "pending", "reference": "replace-with-owner-approval-record-id",
+    "approvedAt": null, "expiresAt": null, "rightsConfirmed": false, "syntheticDataOnly": false,
+    "browserExecution": false, "modelDataSharing": false
+  },
+  "dataScope": { "allowedFacts": ["started", "rewardCount", "restarted"], "allowedActions": ["start", "claim", "restart"] },
+  "budgetPerArm": { "maxActions": 8, "maxModelCalls": 8, "maxMs": 60000, "maxTokensPerCall": 1000 },
+  "paths": [
+    {
+      "id": "start-path", "objective": "Template only: start the authorized test game; replace with the owner's real acceptance criteria.",
+      "goal": [{ "id": "start-goal", "fact": "started", "op": "eq", "value": true }],
+      "invariants": [{ "id": "reward-limit", "fact": "rewardCount", "op": "lte", "value": 1 }],
+      "baselinePriority": ["start", "claim", "restart"]
+    },
+    {
+      "id": "reward-path", "objective": "Template only: reach the authorized reward checkpoint; reaching this goal does not prove repeat-claim protection.",
+      "goal": [{ "id": "reward-goal", "fact": "rewardCount", "op": "eq", "value": 1 }],
+      "invariants": [{ "id": "reward-limit", "fact": "rewardCount", "op": "lte", "value": 1 }],
+      "baselinePriority": ["claim", "start", "restart"]
+    },
+    {
+      "id": "restart-path", "objective": "Template only: restart a synthetic test session, never a production save or account.",
+      "goal": [{ "id": "restart-goal", "fact": "restarted", "op": "eq", "value": true }],
+      "invariants": [{ "id": "reward-limit", "fact": "rewardCount", "op": "lte", "value": 1 }],
+      "baselinePriority": ["restart", "start", "claim"]
+    }
+  ]
+}

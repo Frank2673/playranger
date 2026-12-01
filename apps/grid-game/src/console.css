@@ -1,0 +1,153 @@
+.control-main { max-width: 1320px; }
+.back-link { color: #52715b; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.console-links { display: flex; align-items: center; gap: 18px; font-size: 12px; }
+.console-links a { color: #52715b; text-decoration: none; }
+.console-links a:hover { color: #23452e; text-decoration: underline; }
+.control-grid { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.5fr); margin-top: 24px; border: 1px solid var(--line); background: #f9fbf7; }
+.control-grid > section { min-width: 0; }
+.control-grid > section + section { border-left: 1px solid var(--line); }
+.sessions { padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--muted); }
+.session-row { width: 100%; align-items: start; text-align: left; flex-direction: column; border-radius: 4px; min-height: 64px; }
+.session-row strong { font-size: 12px; font-weight: 500; }
+.session-row span { font-size: 11px; color: #74836f; }
+.session-row.active { border-color: #72936b; background: #edf3e7; }
+.session-summary { display: grid; grid-template-columns: 80px minmax(0,1fr); padding: 0 18px; font-size: 12px; gap: 10px; min-height: 190px; }
+.session-summary dt { color: #76836f; }
+.session-summary dd { margin: 0; overflow-wrap: anywhere; font-family: Consolas, monospace; }
+.events { margin: 0 18px 20px; padding: 0; list-style: none; max-height: 250px; overflow: auto; min-height: 50px; }
+.events li { padding: 8px 0; border-bottom: 1px solid var(--line); font: 11px/1.7 Consolas, monospace; overflow-wrap: anywhere; }
+.control-grid .result-toolbar { padding: 0 18px 18px; }
+.control-main input { height: 36px; border: 1px solid #cfd9d0; padding: 0 10px; border-radius: 4px; width: 280px; max-width: 100%; background: #fafcf9; font-size: 12px; }
+#visual-seed { width: 96px; }
+.review-output { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.9 "Microsoft YaHei", sans-serif; max-height: 700px; overflow: auto; }
+
+/* ===== 纯视觉 Agent 面板：真实截图 + 感知/规划/Oracle ===== */
+.visual-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(220px, .8fr); border: 1px solid var(--line); background: #f9fbf7; }
+.visual-grid > section { min-width: 0; }
+.visual-grid > section + section { border-left: 1px solid var(--line); }
+.visual-grid .section-title { padding: 10px 14px; min-height: 42px; border-bottom: 1px solid var(--line); }
+.visual-grid h3 { margin: 0; font-size: 12px; font-weight: 600; }
+.visual-frame { padding: 14px; min-height: 120px; }
+.visual-frame img { display: block; max-width: 100%; max-height: 420px; height: auto; border: 1px solid var(--line); background: #fff; }
+.visual-summary { min-height: 120px; padding: 10px 14px; }
+.visual-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+.visual-panels section { border: 1px solid var(--line); background: #f9fbf7; padding: 12px 14px; min-width: 0; }
+.visual-panels h3 { margin: 0 0 10px; font-size: 12px; font-weight: 600; }
+.visual-panels .review-output { margin: 0; max-height: 360px; }
+.oracle-checks { margin: 0; padding-left: 18px; font: 11px/1.7 Consolas, monospace; max-height: 360px; overflow: auto; overflow-wrap: anywhere; }
+.oracle-checks li[data-check-status="pass"] { color: #236c4d; }
+.oracle-checks li[data-check-status="fail"] { color: #b55440; font-weight: 600; }
+.oracle-checks li[data-check-status="unknown"], .oracle-checks li[data-check-status="not-reached"] { color: #74836f; }
+.visual-note { margin: 0 0 18px; font-size: 11px; line-height: 1.8; color: #74836f; }
+
+/* ===== 进入动效：低饱和仪表盘风，全部一次性、无循环 ===== */
+/* 1. 证据格逐格落位：dt/dd 按行 60ms 错位淡入上移，圆点由 muted 点亮为绿。
+   11 行 delay 0→600ms，单次 180ms，整段约 780ms（≤800ms）。签名不变不重建。 */
+.session-summary dt, .session-summary dd {
+  --land-delay: 0ms;
+  opacity: 0;
+  animation: cellLand .18s ease-out var(--land-delay) both;
+}
+.session-summary dt::before, .session-summary dd::before {
+  content: ""; display: inline-block;
+  width: 5px; height: 5px; margin-right: 7px;
+  border-radius: 50%; vertical-align: middle;
+  background: var(--muted);
+  animation: dotLight .18s ease-out both;
+  animation-delay: inherit;
+}
+.session-summary dt:nth-child(1), .session-summary dd:nth-child(2) { --land-delay: 0ms; }
+.session-summary dt:nth-child(3), .session-summary dd:nth-child(4) { --land-delay: 60ms; }
+.session-summary dt:nth-child(5), .session-summary dd:nth-child(6) { --land-delay: 120ms; }
+.session-summary dt:nth-child(7), .session-summary dd:nth-child(8) { --land-delay: 180ms; }
+.session-summary dt:nth-child(9), .session-summary dd:nth-child(10) { --land-delay: 240ms; }
+.session-summary dt:nth-child(11), .session-summary dd:nth-child(12) { --land-delay: 300ms; }
+.session-summary dt:nth-child(13), .session-summary dd:nth-child(14) { --land-delay: 360ms; }
+.session-summary dt:nth-child(15), .session-summary dd:nth-child(16) { --land-delay: 420ms; }
+.session-summary dt:nth-child(17), .session-summary dd:nth-child(18) { --land-delay: 480ms; }
+.session-summary dt:nth-child(19), .session-summary dd:nth-child(20) { --land-delay: 540ms; }
+.session-summary dt:nth-child(21), .session-summary dd:nth-child(22) { --land-delay: 600ms; }
+@keyframes cellLand { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dotLight { from { background: var(--muted); } to { background: var(--green); } }
+
+/* 2. 状态机流转点亮：2px 竖轨 + 状态色节点，仅真实 state 变化时一次性点亮。
+   running=绿 / failed·cancelled=#b55440 / completed=深绿；静止不闪。 */
+.session-row { position: relative; padding-left: 16px; }
+.session-row::before {
+  content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px;
+  width: 2px; background: var(--line); border-radius: 1px;
+}
+.session-row::after {
+  content: ""; position: absolute; left: 2px; top: 12px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--state-color, var(--muted));
+}
+.session-row.state-running { --state-color: #236c4d; }
+.session-row.state-completed { --state-color: #164a32; }
+.session-row.state-failed, .session-row.state-cancelled { --state-color: #b55440; }
+.session-row.state-flash::after { animation: stateLight .26s ease-out both; }
+@keyframes stateLight {
+  from { transform: scale(.6); box-shadow: 0 0 0 0 rgba(115,128,120,.35); }
+  to { transform: scale(1); box-shadow: 0 0 0 5px rgba(115,128,120,0); }
+}
+
+/* 3. 缺陷发现路径：事件按 sequence 逐条走线淡入，真实失败事件一次性红标。
+   前 8 条 50ms 错位，之后封顶 400ms；单次 200ms，整段约 600ms（≤800ms）。 */
+.events li {
+  --trace-delay: 0ms;
+  opacity: 0;
+  animation: eventTrace .2s ease-out var(--trace-delay) both;
+}
+.events li::before {
+  content: ""; display: inline-block;
+  width: 14px; height: 1px; margin-right: 8px;
+  background: #9fb49f; vertical-align: middle;
+  transform: scaleX(0); transform-origin: left center;
+  animation: traceLine .2s ease-out both;
+  animation-delay: inherit;
+}
+.events li:nth-child(1) { --trace-delay: 0ms; }
+.events li:nth-child(2) { --trace-delay: 50ms; }
+.events li:nth-child(3) { --trace-delay: 100ms; }
+.events li:nth-child(4) { --trace-delay: 150ms; }
+.events li:nth-child(5) { --trace-delay: 200ms; }
+.events li:nth-child(6) { --trace-delay: 250ms; }
+.events li:nth-child(7) { --trace-delay: 300ms; }
+.events li:nth-child(8) { --trace-delay: 350ms; }
+.events li:nth-child(n+9) { --trace-delay: 400ms; }
+@keyframes eventTrace { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes traceLine { from { transform: scaleX(0); opacity: .3; } to { transform: scaleX(1); opacity: 1; } }
+.events li.event-fail { border-left: 2px solid #b55440; padding-left: 8px; }
+.events li.event-fail::after {
+  content: ""; display: inline-block;
+  width: 6px; height: 6px; margin-left: 8px;
+  border-radius: 50%; background: #b55440; vertical-align: middle;
+  animation: failMark .3s ease-out both;
+  animation-delay: inherit;
+}
+@keyframes failMark { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* 4. 反幻觉硬门拒绝反馈：错误提示短促 jolt（±2~3px）+ 红边，原文案保留。
+   成功提示不加 msg-jolt，不 jolt。280ms 一次性。 */
+.notice.msg-jolt {
+  border-left-color: #b55440;
+  background: #f7e9e3;
+  animation: msgJolt .28s ease-out both;
+}
+@keyframes msgJolt {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+@media (max-width: 790px) {
+  .control-grid { grid-template-columns: 1fr; }
+  .control-grid > section + section { border-left: 0; border-top: 1px solid var(--line); }
+  .control-main .config-bar label { flex-basis: 100%; min-width: 0; }
+  .control-main .config-bar input { width: 100%; }
+  .control-main .section-title { flex-wrap: wrap; }
+  .visual-grid { grid-template-columns: 1fr; }
+  .visual-grid > section + section { border-left: 0; border-top: 1px solid var(--line); }
+  .visual-panels { grid-template-columns: 1fr; }
+}

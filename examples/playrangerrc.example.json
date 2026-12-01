@@ -1,0 +1,10 @@
+{
+  "game": "grid-fixture",
+  "scenario": "duplicate-reward",
+  "provider": "baseline",
+  "budgets": {
+    "maxActions": 40,
+    "maxModelCalls": 40,
+    "maxMs": 120000
+  }
+}
